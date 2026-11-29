@@ -564,6 +564,15 @@ html:not(.dsk) #dPage{display:none!important}
  .zalf{font-size:11.5px;font-weight:700;color:#f0a35b;margin-left:6px;white-space:nowrap}
  .zalL{display:block;width:100%;text-align:left;border:1px solid color-mix(in srgb,#f0a35b 45%,transparent);background:color-mix(in srgb,#f0a35b 10%,transparent);color:#f0a35b;border-radius:10px;padding:9px 12px;font-weight:700;margin:0 0 10px;cursor:pointer}
 .dcopy{font-size:11px;color:var(--mut);opacity:.7;text-align:center;padding:6px 0 0}
+/* v61 barve lokacij (računalnik): plava skala, prepolno svetlo rdeča */
+html.dsk:not([data-theme="light"]) .tile.lv1{background:#1A2130!important;border-color:#7FAAF255!important}html.dsk:not([data-theme="light"]) .tile.lv1 .n small{color:#7FAAF2!important}html.dsk:not([data-theme="light"]) .tile.lv1 .meter::after{background:#7FAAF2!important}
+html.dsk:not([data-theme="light"]) .tile.lv2{background:#1A2440!important;border-color:#4F86EA55!important}html.dsk:not([data-theme="light"]) .tile.lv2 .n small{color:#4F86EA!important}html.dsk:not([data-theme="light"]) .tile.lv2 .meter::after{background:#4F86EA!important}
+html.dsk:not([data-theme="light"]) .tile.lv3{background:#172650!important;border-color:#2F66D655!important}html.dsk:not([data-theme="light"]) .tile.lv3 .n small{color:#2F66D6!important}html.dsk:not([data-theme="light"]) .tile.lv3 .meter::after{background:#2F66D6!important}
+html.dsk:not([data-theme="light"]) .tile.over{background:#3A1F22!important;border-color:#FF7A7A99!important}html.dsk:not([data-theme="light"]) .tile.over .n small{color:#FF7A7A!important}html.dsk:not([data-theme="light"]) .tile.over .meter::after{background:#FF7A7A!important}
+html.dsk[data-theme="light"] .tile.lv1{background:#F1F6FE!important;border-color:#5B8DEF55!important}html.dsk[data-theme="light"] .tile.lv1 .n small{color:#5B8DEF!important}html.dsk[data-theme="light"] .tile.lv1 .meter::after{background:#5B8DEF!important}
+html.dsk[data-theme="light"] .tile.lv2{background:#E6EEFD!important;border-color:#3A72E055!important}html.dsk[data-theme="light"] .tile.lv2 .n small{color:#3A72E0!important}html.dsk[data-theme="light"] .tile.lv2 .meter::after{background:#3A72E0!important}
+html.dsk[data-theme="light"] .tile.lv3{background:#D9E5FB!important;border-color:#1F56C455!important}html.dsk[data-theme="light"] .tile.lv3 .n small{color:#1F56C4!important}html.dsk[data-theme="light"] .tile.lv3 .meter::after{background:#1F56C4!important}
+html.dsk[data-theme="light"] .tile.over{background:#FDECEC!important;border-color:#E5484D99!important}html.dsk[data-theme="light"] .tile.over .n small{color:#E5484D!important}html.dsk[data-theme="light"] .tile.over .meter::after{background:#E5484D!important}
 #devChip{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;border:1px solid var(--blue,#82c6ff);background:var(--card,#14223a);color:var(--blue,#82c6ff);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 
 @media (min-width:1000px){
@@ -1377,7 +1386,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='60',APP_DATE='29.11.2026';
+const APP_VER='61',APP_DATE='29.11.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
