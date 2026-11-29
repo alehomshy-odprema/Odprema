@@ -563,6 +563,7 @@ html:not(.dsk) #dPage{display:none!important}
  .zalc{font-size:12.5px;color:var(--mut);margin:3px 0}.zalc.ov{color:#f0a35b;font-weight:700}
  .zalf{font-size:11.5px;font-weight:700;color:#f0a35b;margin-left:6px;white-space:nowrap}
  .zalL{display:block;width:100%;text-align:left;border:1px solid color-mix(in srgb,#f0a35b 45%,transparent);background:color-mix(in srgb,#f0a35b 10%,transparent);color:#f0a35b;border-radius:10px;padding:9px 12px;font-weight:700;margin:0 0 10px;cursor:pointer}
+.dcopy{font-size:11px;color:var(--mut);opacity:.7;text-align:center;padding:6px 0 0}
 #devChip{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;border:1px solid var(--blue,#82c6ff);background:var(--card,#14223a);color:var(--blue,#82c6ff);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 
 @media (min-width:1000px){
@@ -2010,7 +2011,7 @@ function openSettings(){if(isDesk()&&typeof renderSetPage==='function'){closeShe
   if(canReports())h+='<div class="sgt">&nbsp;</div>'+mi('sRep','📈',t('repT'));
   try{if(canNadPr()){const n=nzPending().length;h+=mi('sNad','👁','Nadzor',n?n+' za pregled':'pregled vnosov po osebi')}}catch(e){}
   if(!own&&!canFirms()&&!canLoc())h+='<p class="mut">'+t('onlyOwner')+'</p>';
-  h+='<button class="btn" id="xB">'+t('close')+'</button><p class="ver">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+'</p>';
+  h+='<button class="btn" id="xB">'+t('close')+'</button><p class="ver">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+'<br>© Mr Music · lastnik aplikacije</p>';
   openSheet(h,'set');wireLang(()=>openSettings());
   $('#xB').onclick=()=>{closeSheet();if(!me&&!cloud)pickProfile()};
   const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
@@ -2654,7 +2655,7 @@ function renderDNav(){const el=$('#dNav');if(!el||!DN_IC)return;if(!isDesk()){el
   h+='<div class="dnsp"></div>';if(!ku&&vis('bSet'))h+=it('set','Nastavitve');
   const nm=me||'—',ini=nm.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
   h+='<div class="dme"><i style="background:'+avCol(nm)+'">'+esc(ini)+'</i><div><b>'+esc(nm)+'</b><small>'+(view?'Samo pregled':'Urejanje')+'</small></div>'+(myEmail?(view&&kioGet()?'<button id="dnIn">🔑 Prijava</button>':'<button id="dnOut">Odjava</button>'):'')+'</div>';
-  el.innerHTML=h;
+  h+='<div class="dcopy">ODPREMA '+APP_VER+' · © Mr Music</div>';el.innerHTML=h;
   const lv=f=>()=>{if(SETINL){window._noRe=true;try{closeSheet(true)}finally{window._noRe=false}}f()};const A={grid:()=>goPage('grid'),rep:()=>goPage('rep'),hist:()=>goPage('hist'),nav:()=>goPage('nav'),msg:()=>goPage('msg'),foto:()=>goPage('foto'),pred:()=>goPage('pred'),nad:()=>goPage('nad'),set:()=>goPage('set')};
   el.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>A[b.dataset.dn]&&A[b.dataset.dn]());
   if($('#dnIn'))$('#dnIn').onclick=openKioskLogin;if($('#dnOut'))$('#dnOut').onclick=()=>{try{firebase.auth().signOut()}catch(e){}};
@@ -2902,7 +2903,7 @@ function renderSetPage(open){const el=$('#dPage');if(!el)return;{const SH=$('#sh
     own?['ČLANI',[['mem',t('memT'),cloud?state.clani.length:(state.post.radnici||[]).length]]]:null,own?['UPRAVLJANJE',[['con',t('conT')],['old',t('oldT'),oldDocs().length||'']]]:null].filter(g=>g&&g[1].length);
   if(!G.some(g=>g[1].some(x=>x[0]===SETSEC)))SETSEC='prof';
   const nm=me||'—',ini=nm.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
-  el.innerHTML='<div class="rpTop"><h1>'+t('set')+'</h1><span class="per" style="margin-left:auto">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+'</span></div><div class="stW"><div class="stL">'+
+  el.innerHTML='<div class="rpTop"><h1>'+t('set')+'</h1><span class="per" style="margin-left:auto">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+' · © Mr Music</span></div><div class="stW"><div class="stL">'+
     '<div class="stMe"><i style="background:'+avCol(nm)+'">'+esc(ini)+'</i><div><b>'+esc(nm)+'</b>'+(cloud?'<small>'+esc(myEmail||'')+'</small>':'')+'<small><span class="stDot"></span>'+esc(cloud?nazivOf({naziv:myNaziv,uloga:myRole}):t('nzDef'))+' · '+stTxt()+'</small></div></div>'+
     G.map(([g,L])=>'<div class="stSec">'+g+'</div>'+L.map(([k,l,c])=>'<button class="stI'+(SETSEC===k?' on':'')+'" data-ss="'+k+'"><svg viewBox="0 0 24 24">'+SET_IC[k]+'</svg>'+esc(l)+(c?'<span class="stC">'+c+'</span>':'')+'</button>').join('')).join('')+
     '</div><div class="stR" id="stR"></div></div>';
