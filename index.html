@@ -557,6 +557,24 @@ html:not(.dsk) #dPage{display:none!important}
  .nzR input{width:20px;height:20px;flex:none}.nzM{flex:1;min-width:0}.nzT{font-size:15.5px}.nzS{font-size:13px;margin-top:2px}.nzD{font-weight:800}.nzD.p{color:var(--green,#34c27a)}.nzD.m{color:var(--l3,#ef5d5d)}
  .nzA{display:flex;gap:6px}.nzA button{min-width:38px;height:36px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--ink);font-size:16px;cursor:pointer}.nzA button.u{color:var(--l3,#ef5d5d)}
  @media (max-width:600px){.nzK{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* v60 arhiv, popravki, na zalogi */
+ .fxn{font-size:12.5px;margin-top:3px;color:var(--gold,#e3b341)!important}
+ .zalb{position:absolute;right:6px;bottom:8px;font-size:11.5px;font-weight:700;color:#f0a35b;background:color-mix(in srgb,#f0a35b 16%,transparent);border-radius:6px;padding:1px 6px;z-index:2}
+ .zalc{font-size:12.5px;color:var(--mut);margin:3px 0}.zalc.ov{color:#f0a35b;font-weight:700}
+ .zalf{font-size:11.5px;font-weight:700;color:#f0a35b;margin-left:6px;white-space:nowrap}
+ .zalL{display:block;width:100%;text-align:left;border:1px solid color-mix(in srgb,#f0a35b 45%,transparent);background:color-mix(in srgb,#f0a35b 10%,transparent);color:#f0a35b;border-radius:10px;padding:9px 12px;font-weight:700;margin:0 0 10px;cursor:pointer}
+.dcopy{font-size:11px;color:var(--mut);opacity:.7;text-align:center;padding:6px 0 0}
+/* v61 barve lokacij (računalnik): plava skala, prepolno svetlo rdeča */
+html.dsk:not([data-theme="light"]) .tile.lv1{background:#1A2130!important;border-color:#7FAAF255!important}html.dsk:not([data-theme="light"]) .tile.lv1 .n small{color:#7FAAF2!important}html.dsk:not([data-theme="light"]) .tile.lv1 .meter::after{background:#7FAAF2!important}
+html.dsk:not([data-theme="light"]) .tile.lv2{background:#1A2440!important;border-color:#4F86EA55!important}html.dsk:not([data-theme="light"]) .tile.lv2 .n small{color:#4F86EA!important}html.dsk:not([data-theme="light"]) .tile.lv2 .meter::after{background:#4F86EA!important}
+html.dsk:not([data-theme="light"]) .tile.lv3{background:#172650!important;border-color:#2F66D655!important}html.dsk:not([data-theme="light"]) .tile.lv3 .n small{color:#2F66D6!important}html.dsk:not([data-theme="light"]) .tile.lv3 .meter::after{background:#2F66D6!important}
+html.dsk:not([data-theme="light"]) .tile.over{background:#3A1F22!important;border-color:#FF7A7A99!important}html.dsk:not([data-theme="light"]) .tile.over .n small{color:#FF7A7A!important}html.dsk:not([data-theme="light"]) .tile.over .meter::after{background:#FF7A7A!important}
+html.dsk[data-theme="light"] .tile.lv1{background:#F1F6FE!important;border-color:#5B8DEF55!important}html.dsk[data-theme="light"] .tile.lv1 .n small{color:#5B8DEF!important}html.dsk[data-theme="light"] .tile.lv1 .meter::after{background:#5B8DEF!important}
+html.dsk[data-theme="light"] .tile.lv2{background:#E6EEFD!important;border-color:#3A72E055!important}html.dsk[data-theme="light"] .tile.lv2 .n small{color:#3A72E0!important}html.dsk[data-theme="light"] .tile.lv2 .meter::after{background:#3A72E0!important}
+html.dsk[data-theme="light"] .tile.lv3{background:#D9E5FB!important;border-color:#1F56C455!important}html.dsk[data-theme="light"] .tile.lv3 .n small{color:#1F56C4!important}html.dsk[data-theme="light"] .tile.lv3 .meter::after{background:#1F56C4!important}
+html.dsk[data-theme="light"] .tile.over{background:#FDECEC!important;border-color:#E5484D99!important}html.dsk[data-theme="light"] .tile.over .n small{color:#E5484D!important}html.dsk[data-theme="light"] .tile.over .meter::after{background:#E5484D!important}
+#slpOv{position:fixed;inset:0;z-index:9000;background:rgba(8,12,20,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;cursor:pointer}#slpOv[hidden]{display:none}
+.slpB{background:var(--card,#14223a);border:1px solid var(--line,#2c3a52);border-radius:16px;padding:26px 30px;max-width:420px;margin:16px;text-align:center;display:flex;flex-direction:column;gap:8px;color:var(--ink,#eef2f7)}.slpZ{font-size:44px}.slpB b{font-size:20px}.slpB span{color:var(--mut,#9aa6b8);font-size:14.5px;line-height:1.45}.slpB .slpH{color:var(--blue,#82c6ff);font-weight:700}
 #devChip{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;border:1px solid var(--blue,#82c6ff);background:var(--card,#14223a);color:var(--blue,#82c6ff);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 
 @media (min-width:1000px){
@@ -1055,7 +1073,7 @@ let onChangeCb=()=>{};
 const LocalStore={
   mode:'local',
   init(cb){onChangeCb=cb;const d=LS.get('lk_data',null);if(d){Object.assign(state,d);state.post={...clone(DEFAULT_POST),...d.post}}syncMe();cb()},
-  persist(){LS.set('lk_data',{post:state.post,lok:state.lok,hist:state.hist.slice(0,400),handover:state.handover,dod:(state.dod||[]).slice(0,200),cil:state.cil||[],nav:(state.nav||[]).slice(0,200),rek:(state.rek||[]).slice(0,1000)});onChangeCb()},
+  persist(){LS.set('lk_data',{post:state.post,lok:state.lok,hist:state.hist.slice(0,400),handover:state.handover,dod:(state.dod||[]).slice(0,200),cil:state.cil||[],nav:(state.nav||[]).slice(0,200),rek:(state.rek||[]).slice(0,1000),popr:state.popr||[]});onChangeCb()},
   _arr(n){return state[n]=state[n]||[]},
   _set(x,o){Object.keys(o).forEach(k=>{const ps=k.split('.');let t=x;for(let i=0;i<ps.length-1;i++)t=t[ps[i]]=t[ps[i]]||{};const l=ps[ps.length-1];if(o[k]===null)delete t[l];else t[l]=o[k]})},
   async cilAdd(o){const x={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),...o};this._arr('cil').unshift(x);this.persist();return x},
@@ -1066,6 +1084,9 @@ const LocalStore={
   async navDel(id){state.nav=this._arr('nav').filter(d=>d.id!==id);this.persist()},
   async rekAdd(o){const x={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),...o};this._arr('rek').unshift(x);this.persist();return x},
   async rekDel(id){state.rek=this._arr('rek').filter(d=>d.id!==id);this.persist()},
+  async popAdd(o){const x={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),...o};this._arr('popr').push(x);this.persist();return x},
+  async popSet(id,o){const i=this._arr('popr').findIndex(d=>d.id===id);if(i>=0)state.popr[i]={id,...o};this.persist()},
+  async popDel(id){state.popr=this._arr('popr').filter(d=>d.id!==id);this.persist()},
   async rekSet(id,o){const x=this._arr('rek').find(d=>d.id===id);if(x)this._set(x,o);this.persist()},
   async dodAdd(o){const x={id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),...o};(state.dod=state.dod||[]).unshift(x);this.persist();return x},
   async dodSet(id,o){const x=(state.dod||[]).find(d=>d.id===id);if(x){Object.keys(o).forEach(k=>{if(o[k]===null)delete x[k];else x[k]=o[k]})}this.persist()},
@@ -1115,6 +1136,7 @@ const FireStore={
       state.lok=l;this.pend=pd;updPending();setSync(s.metadata.fromCache&&!Object.keys(pd).length?'wait':'on');cb()},e=>setSync('err',e.message)));
     this.unsub.push(this.root.collection('historija').orderBy('kad','desc').limit(isDesk()?400:200).onSnapshot(s=>{state.hist=s.docs.map(d=>({id:d.id,...d.data()}));cb()},()=>{}));
     this.unsub.push(this.root.collection('dodatki').orderBy('kad','desc').limit(200).onSnapshot(s=>{state.dod=s.docs.map(d=>({id:d.id,...d.data()}));dodClean();cb()},()=>{}));
+    this.unsub.push(this.root.collection('popravki').onSnapshot(s=>{state.popr=s.docs.map(d=>({id:d.id,...d.data()}));cb()},()=>{}));
     this.unsub.push(this.root.collection('cilji').onSnapshot(s=>{state.cil=s.docs.map(d=>({id:d.id,...d.data()}));cb()},()=>{}));
     if(isDesk())this.unsub.push(this.root.collection('reklamacije').orderBy('kad','desc').limit(1500).onSnapshot(s=>{state.rek=s.docs.map(d=>({id:d.id,...d.data()}));cb()},()=>{}));
     this.unsub.push(this.root.collection('navodila').orderBy('kad','desc').limit(150).onSnapshot(s=>{state.nav=s.docs.map(d=>({id:d.id,...d.data()}));navClean();cb()},()=>{}));
@@ -1129,6 +1151,9 @@ const FireStore={
   async rekAdd(o){const r=this.root.collection('reklamacije').doc();r.set(o).catch(e=>toast(t('error')+(e.message||e)));return{id:r.id,...o}},
   async rekSet(id,o){return this.root.collection('reklamacije').doc(id).update(this._u(o)).catch(e=>toast(t('error')+(e.message||e)))},
   async rekDel(id){return this.root.collection('reklamacije').doc(id).delete().catch(e=>toast(t('error')+(e.message||e)))},
+  async popAdd(o){if(typeof TEST!=='undefined'&&TEST){(state.popr=state.popr||[]).push({id:'tp'+Date.now(),...o});return}const r=this.root.collection('popravki').doc();r.set(o).catch(e=>toast(t('error')+(e.message||e)));return{id:r.id,...o}},
+  async popSet(id,o){if(typeof TEST!=='undefined'&&TEST){const x=(state.popr||[]).find(p=>p.id===id);if(x)Object.assign(x,o);return}return this.root.collection('popravki').doc(id).set(o).catch(e=>toast(t('error')+(e.message||e)))},
+  async popDel(id){if(typeof TEST!=='undefined'&&TEST){state.popr=(state.popr||[]).filter(p=>p.id!==id);return}return this.root.collection('popravki').doc(id).delete().catch(e=>toast(t('error')+(e.message||e)))},
   stop(){this.unsub.forEach(u=>u());this.unsub=[];if(this.presUn){this.presUn();this.presUn=null}state.pris={};(this.msgUn||[]).forEach(u=>u());this.msgUn=[];this.msgKey=''},
   msgSync(){if(!this.root)return;const own=state.vlasnik===myEmail;const on=own||mySadm||myMsg;const key=on&&myMid?((own||mySadm)?'A':'U')+myMid:'';if(key===this.msgKey)return;
     this.msgKey=key;(this.msgUn||[]).forEach(u=>u());this.msgUn=[];state.msgs=[];if(!key){updMsg();return}
@@ -1139,7 +1164,7 @@ const FireStore={
   presSync(){if(!this.root)return;const on=state.vlasnik===myEmail||myOnl;if(on===!!this.presUn)return;
     if(this.presUn){this.presUn();this.presUn=null;state.pris={}}
     if(on)this.presUn=this.root.collection('prisotnost').onSnapshot(s=>{const o={};s.forEach(d=>o[d.id]=d.data());state.pris=o;updPres()},()=>{})},
-  beat(force){if(!this.root||!myEmail||document.visibilityState!=='visible')return;const n=Date.now();if(!force&&n-(this.lastBeat||0)<60e3)return;if(force&&n-(this.lastBeat||0)<20e3)return;this.lastBeat=n;
+  beat(force){if(!this.root||!myEmail||document.visibilityState!=='visible'||(window.SLP&&SLP.on))return;const n=Date.now();if(!force&&n-(this.lastBeat||0)<60e3)return;if(force&&n-(this.lastBeat||0)<20e3)return;this.lastBeat=n;
     this.root.collection('prisotnost').doc(myEmail).set({kad:n,ime:me||myEmail.split('@')[0]}).catch(()=>{});
     if(!this.beatT){this.beatT=setInterval(()=>this.beat(),120e3);document.addEventListener('visibilitychange',()=>this.beat(true))}},
   async older(before){const s=await this.root.collection('historija').where('kad','<',before).orderBy('kad','desc').limit(200).get();return s.docs.map(d=>({id:d.id,...d.data()}))},
@@ -1316,7 +1341,7 @@ function render(){
     const hit=q&&(st.some(s=>itHit(s,S))||(!S.k&&!sxOn(S)&&norm(l).includes(q)));
     const cls='tile'+(isSp(l)?' sp':'')+(st.length?' full':'')+(cap&&pl>cap?' over':cap&&pl===cap?' atcap':'')+(q?(hit?' hit':' dim'):'');const pdg=FireStore.pend&&FireStore.pend[idOf(l)]&&store.mode==='cloud'?'<span class="pd">⏳</span>':'';
     const mx=isSp(l)?5:3;const lines=st.slice(0,mx).map(s=>'<div class="f"><span class="fn">'+esc(s.firma)+tagH(s.k)+'</span> <b>'+s.palete+'</b>'+(s.dup?' <span class="mut">('+s.dup+'×2)</span>':'')+'</div>').join('')+(st.length>mx?'<div class="f mut">+'+(st.length-mx)+'</div>':'');
-    const dd=dodAt(l);const dodB=(dd.length?'<span class="pinb">📌 '+(dd.reduce((a,d)=>a+(+d.n||0),0)||dd.length)+'</span>':'')+(st.some(x=>lockAt(l,x.firma))?'<span class="lkb2">🔒</span>':'');
+    const dd=dodAt(l);const dodB=(dd.length?'<span class="pinb">📌 '+(dd.reduce((a,d)=>a+(+d.n||0),0)||dd.length)+'</span>':'')+(st.some(x=>lockAt(l,x.firma))?'<span class="lkb2">🔒</span>':'')+zalTile(l,st);
     const fr=cap?pl/cap:(sum?.5:0);const lv=!st.length?0:fr>=1?3:fr>=.6?2:1;
     return '<button class="'+cls+(dd.length?' pin':'')+' lv'+lv+'" data-lok="'+esc(l)+'" style="--fill:'+Math.min(100,Math.round(fr*100))+'%">'+dodB+'<div class="n">'+esc(l)+pdg+(cap?'<small>'+pl+'/'+cap+(pl!==sum?' · '+sum+'p':'')+'</small>':(sum?'<small>'+sum+'</small>':''))+'</div>'+lines+'<i class="meter"></i></button>';
   }).join('')+'</div>').join('');
@@ -1361,7 +1386,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='58',APP_DATE='28.11.2026';
+const APP_VER='62',APP_DATE='29.11.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -1448,7 +1473,7 @@ function renderLocBody(){
   const b=$('#locBody');if(!b)return;
   {const dl=$('#locDod');if(dl){const D=dodAt(lok);dl.innerHTML=dodBanner(D,lok);wireDod(dl,()=>renderLocBody())}}
   const ed=canEdit();if(!ed){b.innerHTML=voBody(lok,st,info,cap);b.querySelectorAll('[data-pt]').forEach(x=>x.onclick=()=>{const k=x.dataset.pt;if(PAL_OPEN.has(k))PAL_OPEN.delete(k);else PAL_OPEN.add(k);renderLocBody()});return}
-  b.innerHTML=st.length?st.map((s,i)=>'<div class="lrow"><div class="lrn"><span class="nm">'+esc(s.firma)+tagH(s.k)+'</span>'+(ed?'<button class="nob dnb" data-nd="'+i+'">📌 Dodatek</button><button class="nob" data-no="'+i+'">'+(s.o?'✏️':'📝 Opomba')+'</button>':'')+'</div>'+cilChip(s.firma,lok)+(s.dup?'<div class="mut">'+t('dupN',s.dup)+'</div>':'')+(s.o?'<div class="lno" data-no="'+i+'">📝 '+esc(s.o)+'</div>':'')+
+  b.innerHTML=st.length?st.map((s,i)=>'<div class="lrow"><div class="lrn"><span class="nm">'+esc(s.firma)+tagH(s.k)+'</span>'+(ed?'<button class="nob dnb" data-nd="'+i+'">📌 Dodatek</button><button class="nob" data-no="'+i+'">'+(s.o?'✏️':'📝 Opomba')+'</button>':'')+'</div>'+cilChip(s.firma,lok)+zalChip(lok,s)+(s.dup?'<div class="mut">'+t('dupN',s.dup)+'</div>':'')+(s.o?'<div class="lno" data-no="'+i+'">📝 '+esc(s.o)+'</div>':'')+
       '<div class="lrc">'+(ed?'<button class="sq big" data-i="'+i+'" data-d="-1">−</button>':'')+'<span class="cnt big">'+s.palete+'</span>'+(ed?'<button class="sq big" data-i="'+i+'" data-d="1">+</button><span class="sp"></span><button class="sq big dpb" data-i="'+i+'" data-dp="1" title="Dodaj dvojno paleto (paleta na paleti)"><svg class="dpic" viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="3" width="18" height="7" rx="1.2" fill="currentColor" opacity=".9"/><rect x="3" y="10.5" width="22" height="2" rx=".6" fill="currentColor"/><rect x="4" y="12.5" width="3" height="2" fill="currentColor"/><rect x="12.5" y="12.5" width="3" height="2" fill="currentColor"/><rect x="21" y="12.5" width="3" height="2" fill="currentColor"/><rect x="5" y="15" width="18" height="7" rx="1.2" fill="currentColor" opacity=".55"/><rect x="3" y="22.5" width="22" height="2" rx=".6" fill="currentColor"/><rect x="4" y="24.5" width="3" height="2" fill="currentColor"/><rect x="12.5" y="24.5" width="3" height="2" fill="currentColor"/><rect x="21" y="24.5" width="3" height="2" fill="currentColor"/></svg><small>+1</small></button><button class="sq big act" data-i="'+i+'" data-m="1" title="'+t('moveAllB')+'">⇄</button><button class="sq big act" data-i="'+i+'" data-x="1" title="'+t('loadedB')+'">🚚</button>':'')+'</div></div>'+palBlock(s,i,ed)).join('')+
     '<div class="mut" style="margin-top:6px">'+t('total')+': '+pal(sumOf(st))+(cap?' · <span'+(isOwner()?' class="capl" id="capL"':'')+'>'+placesOf(st)+'/'+cap+(isOwner()?' ✎':'')+'</span>':'')+(info?.ko?' · '+t('last')+': '+esc(info.ko)+', '+fdt(info.kad):'')+'</div>'
     :'<p class="mut">'+t('isEmpty')+'</p>';
@@ -1505,10 +1530,10 @@ function histLine(x){const U=undoneSet();const un=x.id&&U.has(x.id);
   if(x.tip==='undo')return '<div class="mut">'+fdt(x.kad)+' · '+esc(KO(x))+' · '+t('undoFix')+': '+histText(x)+'</div>';
   const FN=fName(x.firma)+tagH(x.k);const body=x.do?'<b>'+esc(x.lok)+'</b> → <b>'+esc(x.do)+'</b> '+FN+' <span class="mv">⇄ '+x.delta+'</span>':'<b>'+esc(x.lok)+'</b> '+FN+' <span class="'+(x.delta>0?'plus':'minus')+'">'+(x.delta>0?'+':'')+x.delta+'</span>'+(x.opis?' <span class="mut">('+opisTxt(x)+')</span>':'');
   const d=x.dup?' <span class="mut">('+t('dupN',Math.abs(x.dup))+')</span>':'';
-  return '<div class="hl"><div class="'+(un?'strike':'')+'"><span class="mut">'+fdt(x.kad)+'</span> · '+esc(KO(x))+(x.nz&&canNadPr()?' 👁':'')+' · '+body+d+(un?' <span class="mut">('+t('undone')+')</span>':'')+'</div>'+(canUndo(x,U)?'<button class="ub" data-undo="'+esc(x.id)+'">'+t('undo')+'</button>':'')+'</div>'}
+  return '<div class="hl"><div class="'+(un?'strike':'')+'"><span class="mut">'+fdt(x.kad)+'</span> · '+esc(KO(x))+(x.nz&&canNadPr()?' 👁':'')+' · '+body+d+(un?' <span class="mut">('+t('undone')+')</span>':'')+'</div>'+(typeof fixNote==='function'?fixNote(x):'')+(canUndo(x,U)?'<button class="ub" data-undo="'+esc(x.id)+'">'+t('undo')+'</button>':'')+'</div>'}
 function wireUndo(el){el.querySelectorAll('[data-undo]').forEach(b=>b.onclick=e=>{if(e)e.stopPropagation();const x=state.hist.find(y=>y.id===b.dataset.undo)||hOld.find(y=>y.id===b.dataset.undo);if(!x)return;const lk=sheetState.lok,tp=sheetState.type;const back=tp==='loc'?()=>openLoc(lk):tp==='hist'?openHist:closeSheet;
   ask(t('undoQ',histText(x).replace(/<[^>]+>/g,'')),async()=>{doUndo(x);back()},back)})}
-function doUndo(x){if(!writable())return;const lg={kad:Date.now(),ko:me,tip:'undo',ref:x.id,lok:x.lok,firma:x.firma,delta:x.delta};if(x.do)lg.do=x.do;if(x.dup)lg.dup=x.dup;if(x.k)lg.k=x.k;
+function doUndo(x){if(!writable())return;try{if(x.kad<dayStart(Date.now())&&store.popAdd)store.popAdd({tip:'undo',ref:x.id,rk:x.kad,by:me||'',at:Date.now()})}catch(e){}const lg={kad:Date.now(),ko:me,tip:'undo',ref:x.id,lok:x.lok,firma:x.firma,delta:x.delta};if(x.do)lg.do=x.do;if(x.dup)lg.dup=x.dup;if(x.k)lg.k=x.k;
   const K=x.k||'',F=curName(x.firma);const ch=x.do?[{lok:x.do,firma:F,k:K,d:-x.delta,dd:-(x.dup||0)},{lok:x.lok,firma:F,k:K,d:x.delta,dd:x.dup||0}]:[{lok:x.lok,firma:F,k:K,d:-x.delta,dd:-(x.dup||0)}];if(!x.do&&x.delta<0&&x.pd&&x.pd.length)ch[0].pdAdd=x.pd;
   if(doWrite(ch,[lg]))toast(t('undoDone'))}
 
@@ -1995,7 +2020,7 @@ function openSettings(){if(isDesk()&&typeof renderSetPage==='function'){closeShe
   if(canReports())h+='<div class="sgt">&nbsp;</div>'+mi('sRep','📈',t('repT'));
   try{if(canNadPr()){const n=nzPending().length;h+=mi('sNad','👁','Nadzor',n?n+' za pregled':'pregled vnosov po osebi')}}catch(e){}
   if(!own&&!canFirms()&&!canLoc())h+='<p class="mut">'+t('onlyOwner')+'</p>';
-  h+='<button class="btn" id="xB">'+t('close')+'</button><p class="ver">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+'</p>';
+  h+='<button class="btn" id="xB">'+t('close')+'</button><p class="ver">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+'<br>© Mr Music · lastnik aplikacije</p>';
   openSheet(h,'set');wireLang(()=>openSettings());
   $('#xB').onclick=()=>{closeSheet();if(!me&&!cloud)pickProfile()};
   const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
@@ -2639,7 +2664,7 @@ function renderDNav(){const el=$('#dNav');if(!el||!DN_IC)return;if(!isDesk()){el
   h+='<div class="dnsp"></div>';if(!ku&&vis('bSet'))h+=it('set','Nastavitve');
   const nm=me||'—',ini=nm.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
   h+='<div class="dme"><i style="background:'+avCol(nm)+'">'+esc(ini)+'</i><div><b>'+esc(nm)+'</b><small>'+(view?'Samo pregled':'Urejanje')+'</small></div>'+(myEmail?(view&&kioGet()?'<button id="dnIn">🔑 Prijava</button>':'<button id="dnOut">Odjava</button>'):'')+'</div>';
-  el.innerHTML=h;
+  h+='<div class="dcopy">ODPREMA '+APP_VER+' · © Mr Music</div>';el.innerHTML=h;
   const lv=f=>()=>{if(SETINL){window._noRe=true;try{closeSheet(true)}finally{window._noRe=false}}f()};const A={grid:()=>goPage('grid'),rep:()=>goPage('rep'),hist:()=>goPage('hist'),nav:()=>goPage('nav'),msg:()=>goPage('msg'),foto:()=>goPage('foto'),pred:()=>goPage('pred'),nad:()=>goPage('nad'),set:()=>goPage('set')};
   el.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>A[b.dataset.dn]&&A[b.dataset.dn]());
   if($('#dnIn'))$('#dnIn').onclick=openKioskLogin;if($('#dnOut'))$('#dnOut').onclick=()=>{try{firebase.auth().signOut()}catch(e){}};
@@ -2647,7 +2672,8 @@ function renderDNav(){const el=$('#dNav');if(!el||!DN_IC)return;if(!isDesk()){el
 function renderSideFirms(el){const byF={};allLocs().forEach(l=>locItems(l).forEach(x=>{const f=curName(x.firma);byF[f]=byF[f]||{n:0,l:[]};byF[f].n+=x.palete;byF[f].l.push([l,x.palete,x.k])}));
   const dF={};openDods().forEach(d=>{const f=Object.keys(byF).find(x=>norm(x)===norm(d.firma))||curName(d.firma);(dF[f]=dF[f]||[]).push(d);if(!byF[f])byF[f]={n:0,l:[]}});
   const fl=Object.entries(byF).sort((a,b)=>b[1].n-a[1].n);
-  el.innerHTML=fl.length?fl.map(([f,v])=>'<div class="sfr" data-sff="'+esc(f)+'"><div class="sft"><span class="sfn">'+esc(f)+'</span>'+palBadge(f,true)+(dF[f]?'<button class="sfd" data-dods="'+dF[f].map(d=>d.id).join(',')+'">📌 '+dodCnt(dF[f])+'</button>':'')+'<b class="sfc">'+v.n+'</b></div><div class="sfl">'+v.l.map(([l,n,k])=>'<button class="sfo" data-l="'+esc(l)+'">'+esc(l)+(k?tagH(k):'')+' <b>'+n+'</b></button>').join('')+'</div></div>').join(''):'<div class="sdem">Skladišče je prazno.</div>';
+  const ZL=zalList(),zf=f=>{const x=ZL.filter(z=>norm(z.f)===norm(f));return x.length?'<span class="zalf" title="Dolgo na zalogi">⏳ '+x[0].d+' d</span>':''};
+  el.innerHTML=(ZL.length?'<button class="zalL" id="zalL">⏳ Dolgo na zalogi · '+ZL.length+'</button>':'')+(fl.length?fl.map(([f,v])=>'<div class="sfr" data-sff="'+esc(f)+'"><div class="sft"><span class="sfn">'+esc(f)+'</span>'+zf(f)+palBadge(f,true)+(dF[f]?'<button class="sfd" data-dods="'+dF[f].map(d=>d.id).join(',')+'">📌 '+dodCnt(dF[f])+'</button>':'')+'<b class="sfc">'+v.n+'</b></div><div class="sfl">'+v.l.map(([l,n,k])=>'<button class="sfo" data-l="'+esc(l)+'">'+esc(l)+(k?tagH(k):'')+' <b>'+n+'</b></button>').join('')+'</div></div>').join(''):'<div class="sdem">Skladišče je prazno.</div>');if($('#zalL'))$('#zalL').onclick=openZalList;
   el.querySelectorAll('.sfn').forEach(r=>r.onclick=()=>{const f=r.closest('.sfr').dataset.sff;SX=f;$('#search').value=f;render()});
   el.querySelectorAll('.sfo[data-l]').forEach(b=>b.onclick=()=>openLoc(b.dataset.l));
   el.querySelectorAll('[data-dods]').forEach(b=>b.onclick=()=>openDodSome(b.dataset.dods.split(',')));
@@ -2886,7 +2912,7 @@ function renderSetPage(open){const el=$('#dPage');if(!el)return;{const SH=$('#sh
     own?['ČLANI',[['mem',t('memT'),cloud?state.clani.length:(state.post.radnici||[]).length]]]:null,own?['UPRAVLJANJE',[['con',t('conT')],['old',t('oldT'),oldDocs().length||'']]]:null].filter(g=>g&&g[1].length);
   if(!G.some(g=>g[1].some(x=>x[0]===SETSEC)))SETSEC='prof';
   const nm=me||'—',ini=nm.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase();
-  el.innerHTML='<div class="rpTop"><h1>'+t('set')+'</h1><span class="per" style="margin-left:auto">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+'</span></div><div class="stW"><div class="stL">'+
+  el.innerHTML='<div class="rpTop"><h1>'+t('set')+'</h1><span class="per" style="margin-left:auto">ODPREMA · '+t('verL')+' '+APP_VER+' · '+APP_DATE+' · © Mr Music</span></div><div class="stW"><div class="stL">'+
     '<div class="stMe"><i style="background:'+avCol(nm)+'">'+esc(ini)+'</i><div><b>'+esc(nm)+'</b>'+(cloud?'<small>'+esc(myEmail||'')+'</small>':'')+'<small><span class="stDot"></span>'+esc(cloud?nazivOf({naziv:myNaziv,uloga:myRole}):t('nzDef'))+' · '+stTxt()+'</small></div></div>'+
     G.map(([g,L])=>'<div class="stSec">'+g+'</div>'+L.map(([k,l,c])=>'<button class="stI'+(SETSEC===k?' on':'')+'" data-ss="'+k+'"><svg viewBox="0 0 24 24">'+SET_IC[k]+'</svg>'+esc(l)+(c?'<span class="stC">'+c+'</span>':'')+'</button>').join('')).join('')+
     '</div><div class="stR" id="stR"></div></div>';
@@ -2900,11 +2926,18 @@ function renderSetPage(open){const el=$('#dPage');if(!el)return;{const SH=$('#sh
       row(t('thT'),'videz na tem računalniku','<div class="rkSeg stSeg" id="spTh"><button data-v="dark"'+(th!=='light'?' class="on"':'')+'>🌙 '+t('thDark')+'</button><button data-v="light"'+(th==='light'?' class="on"':'')+'>☀️ '+t('thLight')+'</button></div>')+
       row(t('fsT'),'če je besedilo premajhno ali preveliko','<div class="rkSeg stSeg" id="spZ">'+[[.85,'Manjša'],[1,t('fsN')],[1.12,t('fsB')],[1.25,t('fsX')]].map(([v,l])=>'<button data-v="'+v+'"'+(Math.abs(z-v)<.01?' class="on"':'')+'>'+l+'</button>').join('')+'</div>')+
       row('Izgled na tej napravi','Samodejno: računalnik z miško dobi izgled za računalnik, tablica in telefon izgled za telefon.','<div class="rkSeg stSeg" id="spDv">'+[['auto','Samodejno'],['tel','Telefon'],['pc','Računalnik']].map(([v,l])=>'<button data-v="'+v+'"'+(LS.get('lk_dev','auto')===v?' class="on"':'')+'>'+l+'</button>').join('')+'</div>')+
+      (own?row('Opozorilo »dolgo na zalogi«','na računalniku se pokaže ⏳, ko roba stoji dlje kot izbrano število dni','<div class="rkSeg stSeg" id="spZd">'+[14,20,30,45,60].map(v=>'<button data-v="'+v+'"'+(zalDni()===v?' class="on"':'')+'>'+v+' dni</button>').join('')+'</div>'):'')+
+      (own?row('Spanje aplikacije','ko nihče ne uporablja aplikacije, se po izbranem času ustavi in ne bere iz baze; premik miške ali dotik jo zbudi','<div class="rkSeg stSeg" id="spSl">'+[10,15,20,30,60].map(v=>'<button data-v="'+v+'"'+(slpMin()===v?' class="on"':'')+'>'+v+' min</button>').join('')+'</div>'):'')+
+      (own&&cloud?row('Arhiv zgodovine (dnevni paketi)','<span id="spPk">…</span>','<button class="dkB" id="spPk30" style="margin:0 6px 6px 0">Obnovi 30 dni</button><button class="dkB" id="spPkA" style="margin:0 6px 6px 0">Obnovi vse</button><button class="dkB" id="spPkX" style="margin:0">📥 Izvozi kopijo</button>'):'')+
       (cloud?row('Ta računalnik je za pregled',k?'vklopljeno · račun '+esc(k.e)+' · samodejna odjava po 15 min':'za računalnik na rampi – samodejna prijava na račun za pregled','<button class="dkB" id="spK" style="margin:0">'+(k?'Uredi':'Vklopi')+'</button>'):'')+
       (!cloud&&me?row('Uporabnik','kdo dela na tej napravi','<button class="dkB" id="spMe" style="margin:0">'+esc(t('changeMe',me))+'</button>'):'')+
       (cloud?row(t('logout'),'odjavi se s tega računalnika','<button class="dkB r" id="spOut" style="margin:0">'+t('logout')+'</button>'):'')+'</div>';
     R.querySelectorAll('#spTh button').forEach(b=>b.onclick=()=>{LS.set('lk_dtheme',b.dataset.v);applyTheme();renderSetPage()});
     R.querySelectorAll('#spZ button').forEach(b=>b.onclick=()=>{LS.set('lk_zoom',+b.dataset.v);applyTheme();renderSetPage()});
+    R.querySelectorAll('#spSl button').forEach(b=>b.onclick=()=>{const np=clone(state.post);np.spanje=+b.dataset.v;store.savePost(np).then(()=>{state.post.spanje=np.spanje;renderSetPage()})});
+    R.querySelectorAll('#spZd button').forEach(b=>b.onclick=()=>{const np=clone(state.post);np.zalDni=+b.dataset.v;store.savePost(np).then(()=>{state.post.zalDni=np.zalDni;renderSetPage();try{render();renderSide()}catch(e){}})});
+    if($('#spPk')){pkInfo().then(x=>{const e=$('#spPk');if(e)e.textContent=x});$('#spPk30').onclick=()=>ask('Obnovim pakete za zadnjih 30 dni? (približno '+(30*350).toLocaleString('sl')+' branj)',()=>{closeSheet();pkRebuild(30)},()=>closeSheet());
+      $('#spPkA').onclick=()=>ask('Obnovim celoten arhiv od prvega dne? Porabi toliko branj, kolikor je vseh vnosov – uporabi samo, če je kaj narobe.',()=>{closeSheet();pkRebuild(0)},()=>closeSheet());$('#spPkX').onclick=pkExport}
     R.querySelectorAll('#spDv button').forEach(b=>b.onclick=()=>devSet(b.dataset.v));
     if($('#spK'))$('#spK').onclick=()=>{SETINL=true;openKioskSet()};if($('#spMe'))$('#spMe').onclick=pickProfile;if($('#spOut'))$('#spOut').onclick=()=>{try{firebase.auth().signOut()}catch(e){}};
   }else if(SETSEC==='mem'){
@@ -3243,8 +3276,8 @@ async function renderNad(box,page){if(!box)return;const z=nzObj();const NE=Objec
   if(!L.length)h+='<div class="rpEm">'+(NZ.k==='rev'?'✓ Ni ničesar za pregled.':'Ni vnosov v tem obdobju.')+'</div>';
   else h+='<div class="nzL">'+L.map(x=>{const k=nzKind(x),un=U.has(x.id),ok=!!z.ok[x.id],cu=!un&&canUndo(x,U);
     return '<div class="nzR'+(un?' un':'')+'"><input type="checkbox" data-ns="'+esc(x.id)+'"'+(NZ.sel.has(x.id)?' checked':'')+(un?' disabled':'')+'><div class="nzM"><div class="nzT"><b>'+esc(x.lok)+(x.do?' → '+esc(x.do):'')+'</b> · '+esc(curName(x.firma||''))+(x.k?' '+esc(x.k):'')+' <span class="nzD '+(x.delta>0?'p':'m')+'">'+(x.delta>0&&!x.do?'+':'')+(x.do?Math.abs(x.delta):x.delta)+'</span></div>'+
-      '<div class="mut nzS">'+dmy(x.kad)+' '+ft(x.kad)+' · '+(NZ.p?'':esc(KO(x))+' · ')+NZ_K[k]+(x.nz?' · 👁':'')+(un?' · <b>razveljavljeno</b>':ok?' · ✓ pregledano':'')+'</div></div>'+
-      '<div class="nzA">'+(!un&&x.nz&&!ok?'<button data-nok="'+esc(x.id)+'" title="Pregledano">✓</button>':'')+(cu?'<button data-nun="'+esc(x.id)+'" class="u" title="Razveljavi">↩</button>':'')+'</div></div>'}).join('')+'</div>';
+      '<div class="mut nzS">'+dmy(x.kad)+' '+ft(x.kad)+' · '+(NZ.p?'':esc(KO(x))+' · ')+NZ_K[k]+(x.nz?' · 👁':'')+(un?' · <b>razveljavljeno</b>':ok?' · ✓ pregledano':'')+(popOf(x.id)?' · ✎ popravljeno':'')+'</div>'+fixNote(x)+'</div>'+
+      '<div class="nzA">'+(isOwner()&&!un&&(k==='o'||k==='g'||k==='b')?'<button data-nfx="'+esc(x.id)+'" title="Popravi datum ali osebo">✎</button>':'')+(!un&&x.nz&&!ok?'<button data-nok="'+esc(x.id)+'" title="Pregledano">✓</button>':'')+(cu?'<button data-nun="'+esc(x.id)+'" class="u" title="Razveljavi">↩</button>':'')+'</div></div>'}).join('')+'</div>';
   box.innerHTML=h;
   const re=()=>renderNad(box,page);
   $('#nzP').onchange=e=>{NZ.p=e.target.value;NZ.sel.clear();re()};
@@ -3256,9 +3289,135 @@ async function renderNad(box,page){if(!box)return;const z=nzObj();const NE=Objec
     const back=()=>{if(page)closeSheet();else openNadzor()};
     ask('Razveljavim '+X.length+' '+(X.length===1?'vnos':X.length<5?'vnose':'vnosov')+'? Stanje na lokacijah se vrne nazaj.',()=>{let n=0;X.forEach(x=>{if(doUndo(x)!==false)n++});NZ.sel.clear();NZ.key='';back();toast('↩ Razveljavljeno: '+X.length);setTimeout(()=>{if(page)renderNadPage()},300)},back)};
   $('#nzOk').onclick=()=>okIds([...NZ.sel]);$('#nzUn').onclick=()=>undoIds([...NZ.sel]);if($('#nzAllOk'))$('#nzAllOk').onclick=()=>okIds(L.map(x=>x.id));
-  box.querySelectorAll('[data-nok]').forEach(b=>b.onclick=()=>okIds([b.dataset.nok]));box.querySelectorAll('[data-nun]').forEach(b=>b.onclick=()=>undoIds([b.dataset.nun]))}
+  box.querySelectorAll('[data-nok]').forEach(b=>b.onclick=()=>okIds([b.dataset.nok]));box.querySelectorAll('[data-nun]').forEach(b=>b.onclick=()=>undoIds([b.dataset.nun]));
+  box.querySelectorAll('[data-nfx]').forEach(b=>b.onclick=()=>{const x=L.find(y=>y.id===b.dataset.nfx);if(x)openFix(x,()=>{if(page)closeSheet();else openNadzor();setTimeout(()=>{if(page)renderNadPage()},250)})})}
 /* opomnik ob zagonu */
 var NZ_TOLD=false;function nzTell(){if(NZ_TOLD||!canNadPr()||!state.hist.length)return;const n=nzPending().length;if(!n)return;NZ_TOLD=true;toast('👁 '+n+' '+(n===1?'vnos':n<5?'vnosi':'vnosov')+' za pregled – Nadzor')}
+
+/* ================= v60: zajednički arhiv (dnevni paketi), popravki, na zalogi ================= */
+state.popr=state.popr||[];
+const PK={st:null,idb:null,mem:{},busy:false,auto:false,done:false,saved:0,err:''};
+const PK_LAG=2;/* zadnja 2 dneva ostaneta »živa« (telefoni brez signala) */
+const pkAdd=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return ymd(+x)};
+const pkStart=d=>+new Date(d+'T00:00');
+const pkLast=()=>pkAdd(ymd(Date.now()),-PK_LAG);
+const pkTest=()=>typeof TEST!=='undefined';
+function pkOn(){return store.mode==='cloud'&&!!FireStore.root}
+function pkFirst(){const f=LS.get('lk_pk0',null);return f&&f.k===(FireStore.root&&FireStore.root.id)?f.d:null}
+function pkSaved(n){if(!n)return;const k='lk_pkSv',d=ymd(Date.now());let v=LS.get(k,null);if(!v||v.d!==d)v={d,n:0};v.n+=n;LS.set(k,v);PK.saved=v.n}
+function pkIdb(){if(PK.idb!==null)return Promise.resolve(PK.idb);return new Promise(res=>{if(!window.indexedDB){PK.idb=false;return res(false)}
+  let r;try{r=indexedDB.open((pkTest()?'T_':'')+'odprema-paketi-'+FireStore.root.id,1)}catch(e){PK.idb=false;return res(false)}
+  r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('p'))r.result.createObjectStore('p',{keyPath:'d'})};r.onsuccess=()=>{PK.idb=r.result;res(PK.idb)};r.onerror=()=>{PK.idb=false;res(false)}})}
+async function pkIdbGet(d){const db=await pkIdb();if(!db)return null;return new Promise(res=>{try{const q=db.transaction('p').objectStore('p').get(d);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+async function pkIdbPut(o){const db=await pkIdb();if(!db)return;return new Promise(res=>{try{const tx=db.transaction('p','readwrite');tx.objectStore('p').put(o);tx.oncomplete=tx.onerror=()=>res()}catch(e){res()}})}
+async function pkIdbAll(){const db=await pkIdb();if(!db)return [];return new Promise(res=>{try{const q=db.transaction('p').objectStore('p').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+async function pkIdbClear(){const db=await pkIdb();if(!db)return;return new Promise(res=>{try{const tx=db.transaction('p','readwrite');tx.objectStore('p').clear();tx.oncomplete=tx.onerror=()=>res()}catch(e){res()}})}
+/* en dan: iz spomina → iz naprave → s strežnika (1 branje) */
+async function pkGet(d,net){if(PK.mem[d])return PK.mem[d].rows;const c=await pkIdbGet(d);if(c&&c.rows){PK.mem[d]=c;return c.rows}
+  if(net===false||pkTest())return null;
+  try{const s=await FireStore.root.collection('arhiv').doc(d).get();if(!s.exists)return null;const x=s.data();if(!x||typeof x.j!=='string')return null;const rows=JSON.parse(x.j);const o={d,rows,ts:x.ts||0};PK.mem[d]=o;await pkIdbPut(o);return rows}catch(e){PK.err=String(e.message||e);return null}}
+async function pkBuild(d){const rows=await _pkRaw(pkStart(d),pkStart(pkAdd(d,1)));const j=JSON.stringify(rows);const o={d,rows,ts:Date.now()};
+  if(j.length<900000){PK.mem[d]=o;await pkIdbPut(o);if(!pkTest()){try{await FireStore.root.collection('arhiv').doc(d).set({d,j,n:rows.length,ts:o.ts,by:me||''})}catch(e){PK.err=String(e.message||e)}}}
+  return rows}
+const _pkRaw=FireStore.query.bind(FireStore);
+/* poročila: zaprti dnevi iz paketov, zadnja 2 dneva sveže */
+FireStore.query=async function(from,to){if(!pkOn())return popApply(await _pkRaw(from,to),from,to);
+  const lastEnd=pkStart(pkAdd(pkLast(),1)),f0=pkFirst(),firstStart=f0?pkStart(f0):0;const rows=[],raw=[],days=[];
+  let cur=from;while(cur<to){const dk=ymd(cur),de=pkStart(pkAdd(dk,1)),se=Math.min(de,to);if(de<=firstStart){cur=se;continue}if(de<=lastEnd)days.push([dk,cur,se]);else raw.push([cur,se]);cur=se}
+  for(let i=0;i<days.length;i+=25){const B=days.slice(i,i+25);const R=await Promise.all(B.map(([dk])=>pkGet(dk)));
+    B.forEach(([dk,a,b],j)=>{if(R[j]){rows.push(...R[j].filter(x=>x.kad>=a&&x.kad<b));pkSaved(Math.max(0,R[j].length-1))}else raw.push([a,b])})}
+  raw.sort((a,b)=>a[0]-b[0]);const M=[];raw.forEach(r=>{const l=M[M.length-1];if(l&&l[1]===r[0])l[1]=r[1];else M.push([...r])});
+  for(const[a,b]of M)rows.push(...await _pkRaw(a,b));
+  return popApply(rows,from,to)};
+{const _lq=LocalStore.query.bind(LocalStore);LocalStore.query=async function(from,to){return popApply(await _lq(from,to),from,to)}}
+/* popravki: razveljavljeno kasneje + popravljen datum/oseba */
+function popOf(id){return (state.popr||[]).find(p=>p.tip==='fix'&&p.ref===id)||null}
+function popApply(rows,from,to){const P=state.popr||[];if(!P.length)return rows;const ids=new Set(rows.map(x=>x.id));const out=[];
+  P.forEach(p=>{if(p.tip==='undo'&&ids.has(p.ref)&&!rows.some(x=>x.tip==='undo'&&x.ref===p.ref))out.push({id:'pu_'+p.id,tip:'undo',ref:p.ref,kad:p.rk||from,ko:p.by||''})});
+  const F={};P.forEach(p=>{if(p.tip==='fix')F[p.ref]=p});
+  const fixd=x=>{const p=F[x.id];const y={...x};if(p.dat){const d=new Date(x.kad),n=new Date(p.dat+'T12:00');n.setHours(d.getHours(),d.getMinutes(),d.getSeconds());y.kad=+n}if(p.ko)y.ko=p.ko;y._fix=p;return y};
+  rows.forEach(x=>{if(F[x.id]){const y=fixd(x);if(y.kad>=from&&y.kad<to)out.push(y)}else out.push(x)});
+  Object.values(F).forEach(p=>{if(p.orig&&!ids.has(p.ref)){const y=fixd({...p.orig,id:p.ref});if(y.kad>=from&&y.kad<to)out.push(y)}});
+  return out.sort((a,b)=>a.kad-b.kad)}
+/* samodejno: prvi urejevalnik zjutraj naredi manjkajoče pakete */
+async function pkAuto(){if(PK.auto||!pkOn()||!canEdit())return;PK.auto=true;PK.busy=true;
+  try{await pkStanje();let f=pkFirst();if(!f){const s=await FireStore.root.collection('historija').orderBy('kad').limit(1).get();if(s.empty){PK.done=true;return}f=ymd(s.docs[0].data().kad);LS.set('lk_pk0',{k:FireStore.root.id,d:f})}
+    const last=pkLast();if(f>last){PK.done=true;return}
+    const own=isOwner(),lim=own?31:3,bk='lk_pkB',td=ymd(Date.now());let v=LS.get(bk,null);if(!v||v.d!==td)v={d:td,n:0};
+    let ok=LS.get('lk_pkOK',null);ok=ok&&ok.k===FireStore.root.id?ok.d:null;
+    let d=own?(ok&&ok>=f?pkAdd(ok,1):f):(()=>{const x=pkAdd(last,-4);return x<f?f:x})();
+    let contiguous=true;
+    for(;d<=last;d=pkAdd(d,1)){let r=await pkGet(d);if(!r){if(v.n>=lim){contiguous=false;break}await pkBuild(d);v.n++;LS.set(bk,v)}if(own&&contiguous)LS.set('lk_pkOK',{k:FireStore.root.id,d})}
+    PK.done=contiguous;if(own&&contiguous&&!pkTest()&&(!PK.st||PK.st.ok!==last)){try{await FireStore.root.collection('arhiv').doc('_stanje').set({ok:last,first:f,ts:Date.now()});PK.st={ok:last,first:f}}catch(e){}}}
+  catch(e){PK.err=String(e.message||e);console.warn('arhiv',e)}finally{PK.busy=false;try{if(isDesk()&&DPAGE==='set')renderSetPage()}catch(e){}}}
+var PK_T=setInterval(()=>{if(store&&store.mode==='cloud'&&FireStore.root&&state.hist&&state.hist.length){clearInterval(PK_T);setTimeout(()=>{pkAuto();setTimeout(zalCalc,1500)},4000)}
+  else if(store&&store.mode==='local'&&state.hist){clearInterval(PK_T);setTimeout(zalCalc,1500)}},3000);
+async function pkRebuild(days){if(!isOwner()||!pkOn())return;PK.busy=true;let n=0;try{const f=pkFirst()||pkAdd(ymd(Date.now()),-days);const last=pkLast();let d=days?pkAdd(last,-days+1):f;if(d<f)d=f;
+  for(;d<=last;d=pkAdd(d,1)){delete PK.mem[d];await pkBuild(d);n++}if(!days)LS.set('lk_pkOK',{k:FireStore.root.id,d:last})}catch(e){PK.err=String(e.message||e)}finally{PK.busy=false}toast('✓ Arhiv obnovljen: '+n+' dni');try{renderSetPage()}catch(e){}}
+async function pkInfo(){if(!pkOn())return 'Arhiv deluje samo v oblaku.';const f=pkFirst(),last=pkLast(),all=await pkIdbAll();
+  const sv=LS.get('lk_pkSv',null);PK.saved=sv&&sv.d===ymd(Date.now())?sv.n:0;
+  return (f?'Evidenca od '+dmy(pkStart(f))+' · ':'')+'zaprti dnevi do '+dmy(pkStart(last))+' · v paketih na tej napravi: '+all.length+' dni'+(PK.busy?' · pripravljam …':PK.done?' · ✓ vse urejeno':' · dopolnjujem postopoma')+' · danes prihranjenih branj: '+(PK.saved||0)+(PK.err?' · ⚠ '+PK.err:'')}
+async function pkExport(){if(!pkOn())return;toast('Pripravljam kopijo …');const f=pkFirst()||ymd(Date.now()-90*864e5);const r=await store.query(pkStart(f),Date.now()+6e4);
+  const bl=new Blob([JSON.stringify({app:'ODPREMA',kod:FireStore.root.id,izvoz:Date.now(),od:f,historija:r,popravki:state.popr||[]})],{type:'application/json'});
+  const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='Odprema-arhiv-'+ymd(Date.now())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);toast('📥 Kopija arhiva prenesena')}
+/* ✎ popravi naklad – samo vlasnik */
+function openFix(x,back){if(!isOwner())return;const p=popOf(x.id);const names=[...new Set([...(state.clani||[]).map(c=>c.ime).filter(Boolean),...(state.post.radnici||[]),...state.hist.map(h=>h.ko).filter(Boolean),x.ko].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const cd=p&&p.dat?p.dat:ymd(x.kad),ck=p&&p.ko?p.ko:x.ko;
+  openSheet('<h2>✎ Popravi vnos</h2><p class="mut">'+esc(x.lok)+(x.do?' → '+esc(x.do):'')+' · '+esc(curName(x.firma||''))+' · '+Math.abs(x.delta)+' · vnesel '+esc(x.ko||'')+' '+dmy(x.kad)+' '+ft(x.kad)+'</p>'+
+    '<label>Pravi datum</label><input class="in" type="date" id="fxD" value="'+cd+'" max="'+ymd(Date.now())+'">'+
+    '<label>Kdo je to naredil</label><select class="in" id="fxK">'+names.map(n=>'<option'+(n===ck?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'+
+    '<p class="mut">Velja za poročila, primerjavo z lani in arhiv. Originalni vnos ostane zapisan.</p>'+
+    '<button class="btn p" id="fxS">✓ Shrani popravek</button>'+(p?'<button class="btn" id="fxR">Odstrani popravek</button>':'')+'<button class="btn" id="fxX">'+t('back')+'</button>','fix');
+  const bk=back||(()=>closeSheet());$('#fxX').onclick=bk;
+  $('#fxS').onclick=async()=>{const dat=$('#fxD').value,ko=$('#fxK').value;if(!dat){toast('Izberi datum');return}const o={tip:'fix',ref:x.id,dat:dat!==ymd(x.kad)?dat:null,ko:ko!==x.ko?ko:null,by:me||'',at:Date.now()};
+    if(!o.dat&&!o.ko){if(p)await store.popDel(p.id);toast('Ni sprememb');bk();return}
+    const {id,nz,...orig}=x;o.orig=orig;if(p)await store.popSet(p.id,o);else await store.popAdd(o);NZ.key='';toast('✎ Popravek shranjen');bk()};
+  if($('#fxR'))$('#fxR').onclick=async()=>{await store.popDel(p.id);NZ.key='';toast('Popravek odstranjen');bk()}}
+function fixNote(x){const p=popOf(x.id);if(!p)return '';return '<div class="mut fxn">✎ popravek: '+(p.dat?'datum '+dmy(pkStart(p.dat))+' ':'')+(p.ko?'· naredil '+esc(p.ko)+' ':'')+'(popravil '+esc(p.by||'')+' '+dmy(p.at)+')</div>'}
+/* ================= na zalogi X dni (samo računalnik) ================= */
+var ZAL={m:null,at:0,busy:false,p0:0};
+function zalDni(){return +(state.post.zalDni||30)}
+const zalKey=(l,f,k)=>l+'|'+norm(curName(f||''))+'|'+norm(k||'');
+async function zalCalc(){if(!isDesk()||ZAL.busy)return;ZAL.busy=true;try{
+  let p0=pkFirst()?pkStart(pkFirst()):0;if(!p0){const h=state.hist;p0=h.length?Math.min(...h.map(x=>x.kad)):Date.now()}
+  if(store.mode==='cloud'){await pkStanje();const st=PK.st,lastOk=st&&st.ok?st.ok:null;if(!lastOk||lastOk<pkAdd(pkLast(),-1))p0=Math.max(p0,Date.now()-21*864e5)}
+  const rows=await store.query(p0,Date.now()+6e4);const U=new Set(rows.filter(x=>x.tip==='undo'&&x.ref).map(x=>x.ref));state.hist.forEach(x=>{if(x.tip==='undo'&&x.ref)U.add(x.ref)});
+  const S={};const add=(k,n,kad,inh)=>{const s=S[k]||(S[k]={n:0,od:null});const was=s.n;s.n+=n;if(s.n<=0){s.n=0;s.od=null}else if(was<=0)s.od=inh||kad};
+  rows.forEach(x=>{if(x.tip||U.has(x.id)||!x.lok)return;const n=+x.delta||0;
+    if(x.do){const a=zalKey(x.lok,x.firma,x.k),b=zalKey(x.do,x.firma,x.k);const od=S[a]&&S[a].od;add(a,-Math.abs(n),x.kad);add(b,Math.abs(n),x.kad,od)}
+    else add(zalKey(x.lok,x.firma,x.k),n,x.kad)});
+  ZAL.m=S;ZAL.p0=p0;ZAL.at=Date.now();try{render();renderSide()}catch(e){}}catch(e){console.warn('zaloga',e)}finally{ZAL.busy=false}}
+setInterval(()=>{if(isDesk()&&!(window.SLP&&SLP.on)&&Date.now()-ZAL.at>15*60e3)zalCalc()},60e3);
+function zalOf(l,it){if(!(window.ZAL&&ZAL.m))return null;const s=ZAL.m[zalKey(l,it.firma,it.k)];if(s&&s.od&&s.n>=it.palete)return{od:s.od,pre:false};return{od:s&&s.od?Math.min(s.od,ZAL.p0):ZAL.p0,pre:true}}
+const zalDays=od=>Math.floor((Date.now()-od)/864e5);
+function zalTile(l,st){if(!isDesk()||!(window.ZAL&&ZAL.m)||!st.length)return '';let mx=0;st.forEach(it=>{const z=zalOf(l,it);if(z)mx=Math.max(mx,zalDays(z.od))});return mx>zalDni()?'<span class="zalb">⏳ '+mx+' d</span>':''}
+function zalChip(l,it){if(!isDesk()||!(window.ZAL&&ZAL.m))return '';const z=zalOf(l,it);if(!z)return '';const d=zalDays(z.od),ov=d>zalDni();
+  return '<div class="zalc'+(ov?' ov':'')+'">⏳ na zalogi '+(z.pre?'od začetka evidence ('+dmy(z.od)+') · več kot ':'od '+dmy(z.od)+' · ')+d+' '+(d===1?'dan':'dni')+'</div>'}
+function zalList(){if(!(window.ZAL&&ZAL.m))return [];const L=[];allLocs().forEach(l=>locItems(l).forEach(it=>{const z=zalOf(l,it);if(!z)return;const d=zalDays(z.od);if(d>zalDni())L.push({l,f:curName(it.firma),k:it.k||'',n:it.palete,od:z.od,pre:z.pre,d})}));return L.sort((a,b)=>b.d-a.d)}
+function openZalList(){const L=zalList();
+  openSheet('<h2>⏳ Dolgo na zalogi</h2><p class="mut">Več kot '+zalDni()+' dni na lokaciji · '+L.length+' '+(L.length===1?'vnos':'vnosov')+'</p>'+(L.length?'<table class="rpT"><thead><tr><th>Lokacija</th><th>Firma</th><th class="n">Palet</th><th>Od</th><th class="n">Dni</th></tr></thead><tbody>'+
+    L.map(x=>'<tr class="ck" data-zl="'+esc(x.l)+'"><td><b>'+esc(x.l)+'</b></td><td>'+esc(x.f)+(x.k?tagH(x.k):'')+'</td><td class="n">'+x.n+'</td><td class="m">'+(x.pre?'pred '+dmy(x.od):dmy(x.od))+'</td><td class="n b">'+(x.pre?'>':'')+x.d+'</td></tr>').join('')+'</tbody></table>':'<div class="rpEm">Nič ne stoji dlje kot '+zalDni()+' dni.</div>')+
+    '<button class="btn p" id="zlX" style="margin-top:12px">📊 Izvozi v Excel</button><button class="btn" id="zlB">'+t('back')+'</button>','zal');
+  $('#zlB').onclick=()=>closeSheet();$('#sheet').querySelectorAll('[data-zl]').forEach(r=>r.onclick=()=>openLoc(r.dataset.zl));
+  $('#zlX').onclick=()=>{const HD={b:1,c:'FFFFFF',bg:'1F3A5F',al:'center',w:1},z=i=>i%2?{bg:'F3F6FA'}:{};const rows=[[{v:'Dolgo na zalogi',s:{b:1,sz:15,c:'1F3A5F'}}],[{v:'več kot '+zalDni()+' dni · stanje '+dmyF(Date.now())+' '+ft(Date.now())+' · ODPREMA',s:{c:'667085'}}],null,{h:26,c:['Lokacija','Firma','Kontejner','Palet','Na zalogi od','Dni'].map(v=>({v,s:HD}))}];
+    L.forEach((x,i)=>rows.push([{v:x.l,s:{bb:1,b:1,...z(i)}},{v:x.f,s:{bb:1,...z(i)}},{v:x.k,s:{bb:1,...z(i)}},{v:x.n,s:{bb:1,al:'center',...z(i)}},{v:x.pre?'pred '+dmy(x.od):xlD(x.od),s:{bb:1,al:'center',f:x.pre?undefined:'d',...z(i)}},{v:x.d,s:{bb:1,b:1,al:'center',...z(i)}}]));
+    const bl=xlsxBlob([{n:'Dolgo na zalogi',w:[12,28,12,8,14,8],rows,fz:4,af:L.length?'A4:F'+(4+L.length):null}]),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='Odprema-dolgo-na-zalogi-'+ymd(Date.now())+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);toast('📥 Excel datoteka prenesena')}}
+
+/* stanje arhiva na strežniku (do katerega dne so paketi popolni) – 1 branje na sejo */
+async function pkStanje(){if(PK.st!==null||!pkOn())return PK.st;try{const s=await FireStore.root.collection('arhiv').doc('_stanje').get();PK.st=s.exists?s.data():false;
+  if(PK.st&&PK.st.first&&!pkFirst())LS.set('lk_pk0',{k:FireStore.root.id,d:PK.st.first})}catch(e){PK.st=false}return PK.st}
+
+/* ================= v62: spanje – ko aplikacije nihče ne uporablja, ne bere iz baze ================= */
+var SLP={on:false,last:Date.now()};
+function slpMin(){return +(state.post.spanje||15)}
+function slpOk(){return store&&store.mode==='cloud'&&FireStore.db&&!(typeof TEST!=='undefined'&&TEST)}
+function slpSleep(){if(SLP.on||!slpOk())return;SLP.on=true;try{FireStore.db.disableNetwork().catch(()=>{})}catch(e){}
+  let o=document.getElementById('slpOv');if(!o){o=document.createElement('div');o.id='slpOv';o.innerHTML='<div class="slpB"><div class="slpZ">💤</div><b>Pregled zaustavljen</b><span>Aplikacija počiva, ker je nihče ne uporablja – tako ne porablja branj iz baze.</span><span class="slpH">Premakni miško ali se dotakni zaslona.</span></div>';document.body.appendChild(o)}o.hidden=false}
+function slpWake(){if(!SLP.on)return;SLP.on=false;const o=document.getElementById('slpOv');if(o)o.hidden=true;try{FireStore.db.enableNetwork().catch(()=>{})}catch(e){}try{render()}catch(e){}}
+function slpAct(){SLP.last=Date.now();if(SLP.on)slpWake()}
+['pointerdown','pointermove','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,slpAct,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')slpAct()});
+setInterval(()=>{if(!SLP.on&&slpOk()&&Date.now()-SLP.last>slpMin()*60e3&&!(FireStore.pend&&Object.keys(FireStore.pend).length))slpSleep()},30e3);
 
 setTimeout(()=>{try{renderDNav();renderSide()}catch(e){}},0);
 /* ---- računalnik za pregled (kiosk) ---- */
@@ -3364,7 +3523,7 @@ function openDayRepMail(){let wW=false;const ml=mailList();const sel=new Set(ml.
 
 function voBody(lok,st,info,cap){const sum=sumOf(st),pl=placesOf(st);const fr=cap?pl/cap:0;const lv=!st.length?0:fr>=1?3:fr>=.6?2:1;
   const head='<div class="voh lv'+lv+'"><div class="vot"><span class="vos">'+(st.length?pal(sum):'Prazna lokacija')+'</span>'+(cap?'<span class="voc">'+pl+' / '+cap+' mest'+(pl>cap?' · prepolna':pl===cap?' · polna':'')+'</span>':'')+'</div>'+(cap?'<div class="vom"><i style="width:'+Math.min(100,Math.round(fr*100))+'%"></i></div>':'')+'</div>';
-  const rows=st.map((s,i)=>'<div class="vor"><div class="von"><b>'+esc(s.firma)+tagH(s.k)+'</b>'+(s.dup?'<span class="mut">'+t('dupN',s.dup)+'</span>':'')+(s.o?'<div class="lno">📝 '+esc(s.o)+'</div>':'')+'</div><div class="voq">'+s.palete+'<small>'+(s.palete===1?'paleta':s.palete===2?'paleti':s.palete<5?'palete':'palet')+'</small></div></div>'+palBlock(s,i,false)).join('');
+  const rows=st.map((s,i)=>'<div class="vor"><div class="von"><b>'+esc(s.firma)+tagH(s.k)+'</b>'+(s.dup?'<span class="mut">'+t('dupN',s.dup)+'</span>':'')+(s.o?'<div class="lno">📝 '+esc(s.o)+'</div>':'')+zalChip(lok,s)+'</div><div class="voq">'+s.palete+'<small>'+(s.palete===1?'paleta':s.palete===2?'paleti':s.palete<5?'palete':'palet')+'</small></div></div>'+palBlock(s,i,false)).join('');
   return head+rows+'<div class="vof">👁 Samo pregled'+(info&&info.ko?' · zadnja sprememba: '+esc(canNames()?info.ko:'Odpremnik')+', '+fdt(info.kad):'')+'</div>'}
 
 try{document.documentElement.classList.remove('lt')}catch(e){}
