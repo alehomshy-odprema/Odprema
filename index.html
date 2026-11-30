@@ -1203,9 +1203,14 @@ const FireStore={
     return b.commit();
   },
   async query(from,to){const C=this._qc||(this._qc=[]),now=Date.now();
-    for(const c of C){if(now-c.at<30*60e3&&c.from<=from&&(c.to>=to||c.to>=c.at-5000)){const r=c.rows.filter(x=>x.kad>=from&&x.kad<to),ids=new Set(r.map(x=>x.id));state.hist.forEach(x=>{if(x.kad>=from&&x.kad<to&&x.kad>=c.at-120e3&&!ids.has(x.id))r.push(x)});return r.sort((a,b)=>a.kad-b.kad)}}
+    const pick=c=>{const r=c.rows.filter(x=>x.kad>=from&&x.kad<to),ids=new Set(r.map(x=>x.id));state.hist.forEach(x=>{if(x.kad>=from&&x.kad<to&&!ids.has(x.id)){r.push(x);ids.add(x.id)}});return r.sort((a,b)=>a.kad-b.kad)};
+    for(const c of C){if(c.from>from)continue;const open=c.to>=c.at-5000;
+      if(now-c.at<30*60e3&&(c.to>=to||open))return pick(c);
+      /* v63.1: namesto ponovnega branja vsega preberi samo nove vnose od zadnjič */
+      if(open&&c.full&&now-c.full<4*3600e3){const a=c.at-15*60e3,b=Math.max(to,now+60e3);const s=await this.root.collection('historija').where('kad','>=',a).where('kad','<',b).orderBy('kad').limit(10000).get();
+        const m=new Map(c.rows.map(x=>[x.id,x]));s.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));c.rows=[...m.values()].sort((x,y)=>x.kad-y.kad);c.at=now;c.to=b;return pick(c)}}
     const s=await this.root.collection('historija').where('kad','>=',from).where('kad','<',to).orderBy('kad').limit(10000).get();const rows=s.docs.map(d=>({id:d.id,...d.data()}));
-    C.push({from,to,at:now,rows});C.sort((a,b)=>(b.to-b.from)-(a.to-a.from));if(C.length>6)C.length=6;return rows
+    C.push({from,to,at:now,full:now,rows});C.sort((a,b)=>(b.to-b.from)-(a.to-a.from));if(C.length>6)C.length=6;return rows
   },
   async savePost(p){await this.root.update({post:p})},
   async setHandover(h){await this.root.update({handover:h})},
@@ -1386,7 +1391,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='63',APP_DATE='29.11.2026';
+const APP_VER='63.1',APP_DATE='30.11.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -3386,7 +3391,7 @@ async function zalCalc(){if(!isDesk()||ZAL.busy)return;ZAL.busy=true;try{
   rows.forEach(x=>{if(x.tip||U.has(x.id)||!x.lok)return;const n=+x.delta||0;
     if(x.do){const a=zalKey(x.lok,x.firma,x.k),b=zalKey(x.do,x.firma,x.k);const od=S[a]&&S[a].od;add(a,-Math.abs(n),x.kad);add(b,Math.abs(n),x.kad,od)}
     else add(zalKey(x.lok,x.firma,x.k),n,x.kad)});
-  ZAL.m=S;ZAL.p0=p0;ZAL.at=Date.now();try{render();renderSide()}catch(e){}}catch(e){console.warn('zaloga',e)}finally{ZAL.busy=false}}
+  const zk=JSON.stringify(S)+p0,ch=zk!==ZAL.k;ZAL.k=zk;ZAL.m=S;ZAL.p0=p0;ZAL.at=Date.now();if(ch)try{render();renderSide()}catch(e){}}catch(e){console.warn('zaloga',e)}finally{ZAL.busy=false}}
 setInterval(()=>{if(isDesk()&&!(window.SLP&&SLP.on)&&Date.now()-ZAL.at>15*60e3)zalCalc()},60e3);
 function zalOf(l,it){if(!(window.ZAL&&ZAL.m))return null;const s=ZAL.m[zalKey(l,it.firma,it.k)];if(s&&s.od&&s.n>=it.palete)return{od:s.od,pre:false};return{od:s&&s.od?Math.min(s.od,ZAL.p0):ZAL.p0,pre:true}}
 const zalDays=od=>Math.floor((Date.now()-od)/864e5);
@@ -3415,9 +3420,16 @@ function slpSleep(){if(SLP.on||!slpOk())return;SLP.on=true;try{FireStore.db.disa
   let o=document.getElementById('slpOv');if(!o){o=document.createElement('div');o.id='slpOv';o.innerHTML='<div class="slpB"><div class="slpZ">💤</div><b>Pregled zaustavljen</b><span>Aplikacija počiva, ker je nihče ne uporablja – tako ne porablja branj iz baze.</span><span class="slpH">Premakni miško ali se dotakni zaslona.</span></div>';document.body.appendChild(o)}o.hidden=false}
 function slpWake(){if(!SLP.on)return;SLP.on=false;const o=document.getElementById('slpOv');if(o)o.hidden=true;try{FireStore.db.enableNetwork().catch(()=>{})}catch(e){}try{render()}catch(e){}}
 function slpAct(){SLP.last=Date.now();if(SLP.on)slpWake()}
-['pointerdown','pointermove','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,slpAct,{passive:true,capture:true}));
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,slpAct,{passive:true,capture:true}));
+/* v63.1: Chrome pošlje »premik miške«, ko se zaslon pod mirujočo miško spremeni – šteje samo pravi premik */
+var SLP_XY=null;document.addEventListener('pointermove',e=>{const k=e.screenX+','+e.screenY;if(k===SLP_XY)return;const was=SLP_XY;SLP_XY=k;if(was!==null)slpAct()},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{SLP.hid=document.visibilityState==='hidden'?Date.now():0});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')slpAct()});
-setInterval(()=>{if(!SLP.on&&slpOk()&&Date.now()-SLP.last>slpMin()*60e3&&!(FireStore.pend&&Object.keys(FireStore.pend).length))slpSleep()},30e3);
+setInterval(()=>{if(!SLP.on&&slpOk()&&(Date.now()-SLP.last>slpMin()*60e3||(SLP.hid&&Date.now()-SLP.hid>3*60e3))&&!(FireStore.pend&&Object.keys(FireStore.pend).length))slpSleep()},30e3);
+/* v63.1: odprti zasloni se sami posodobijo na novo različico (brez dodatnih branj) */
+var AV_W=0;setInterval(()=>{try{if(store.mode!=='cloud'||!FireStore.root||!state.post||(typeof TEST!=='undefined'&&TEST))return;const av=parseFloat(state.post.av||0),mv=parseFloat(APP_VER);
+  if(isOwner()&&av<mv&&!AV_W){AV_W=1;FireStore.root.update({'post.av':APP_VER}).catch(()=>{AV_W=0})}
+  if(av>mv&&!SLP.on&&Date.now()-SLP.last>120e3&&$('#ov').hidden&&!Object.keys(FireStore.pend||{}).length){let p=0;try{p=+sessionStorage.getItem('lk_avTry')||0}catch(e){}if(Date.now()-p<30*60e3)return;try{sessionStorage.setItem('lk_avTry',Date.now())}catch(e){}location.reload()}}catch(e){}},60e3);
 
 setTimeout(()=>{try{renderDNav();renderSide()}catch(e){}},0);
 /* ---- računalnik za pregled (kiosk) ---- */
