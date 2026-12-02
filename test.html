@@ -620,7 +620,7 @@ html.dsk[data-theme="light"] .tile.over{background:#FDECEC!important;border-colo
 .nkFr2{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
 .nkOkI{width:84px;height:84px;border-radius:50%;background:var(--green,#34c27a);color:#0b1626;font-size:46px;font-weight:900;display:grid;place-items:center;margin:40px auto 14px}
 .nkAsk{position:fixed;inset:0;background:rgba(5,10,18,.75);display:grid;place-items:center;z-index:2}.nkAsk>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:360px;margin:16px;display:grid;gap:10px}.nkAsk b{font-size:18px}.nkAsk p{margin:0;color:var(--mut)}
-#nkChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7000;background:#3d8bfd;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer}
+#nkChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7000;display:flex;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45);overflow:hidden}#nkChip button{background:#3d8bfd;color:#fff;border:0;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}#nkChip .nkCx{padding:12px 14px;background:#2f6fd8;border-left:1px solid rgba(255,255,255,.3)}
 .nkb{font-size:19px}
 /* računalnik (rampa) */
 #nkOv.nkPc .nkW{max-width:none}#nkOv.nkPc .nkS{max-width:720px}
@@ -2828,7 +2828,7 @@ window.addEventListener('resize',()=>{clearTimeout(window._rsT);window._rsT=setT
 /* ================= RAČUNALNIK v44: meni, desni stolpec, poročila, reklamacije ================= */
 var DPAGE='grid';
 var SL_DAN=['nedelja','ponedeljek','torek','sreda','četrtek','petek','sobota'],SL_MES=['januar','februar','marec','april','maj','junij','julij','avgust','september','oktober','november','december'];
-function goPage(p){if(p!=='grid'&&!isDesk())p='grid';if(p!=='nak'&&isDesk()&&typeof NK!=='undefined'&&NK&&NK.on){if(NK.step==='done'){NK=null;nkSave()}else if(!NK.hid){NK.hid=true;nkSave();setTimeout(nkChip,0)}}if(!$('#ov').hidden||$('#sheet').classList.contains('inl')){window._noRe=true;try{closeSheet(true)}finally{window._noRe=false}}SETINL=false;PGINL=false;DPAGE=p;document.documentElement.classList.toggle('pg',p!=='grid');renderDNav();if(p==='rep')renderRepPage(true);if(p==='hist')renderHistPage();if(p==='set')renderSetPage(true);if(p==='msg')renderMsgPage();if(p==='foto')renderFotoPage();if(p==='pred')renderPredPage();if(p==='nav')renderNavPage();if(p==='nad')renderNadPage();if(p==='kon')renderKonPage();if(p==='nal')renderNalPage();const dp=$('#dPage');if(dp)dp.classList.toggle('nkPage',p==='nak');if(p==='nak')renderNakPage()}
+function goPage(p){if(p!=='grid'&&!isDesk())p='grid';if(p!=='nak'&&isDesk()&&typeof NK!=='undefined'&&NK&&NK.on){if(NK.step==='done'||nkEmpty()){NK=null;nkSave();setTimeout(nkChip,0)}else if(!NK.hid){NK.hid=true;nkSave();setTimeout(nkChip,0)}}if(!$('#ov').hidden||$('#sheet').classList.contains('inl')){window._noRe=true;try{closeSheet(true)}finally{window._noRe=false}}SETINL=false;PGINL=false;DPAGE=p;document.documentElement.classList.toggle('pg',p!=='grid');renderDNav();if(p==='rep')renderRepPage(true);if(p==='hist')renderHistPage();if(p==='set')renderSetPage(true);if(p==='msg')renderMsgPage();if(p==='foto')renderFotoPage();if(p==='pred')renderPredPage();if(p==='nav')renderNavPage();if(p==='nad')renderNadPage();if(p==='kon')renderKonPage();if(p==='nal')renderNalPage();const dp=$('#dPage');if(dp)dp.classList.toggle('nkPage',p==='nak');if(p==='nak')renderNakPage()}
 var DN_IC={grid:'<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  rep:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',nav:'<path d="M3 11v3l12 5V6L3 11zM15 8.5a4 4 0 010 8"/>',
  msg:'<path d="M4 5h16v11H9l-5 4z"/>',foto:'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',
@@ -3619,10 +3619,12 @@ function nkAvail(){return [...new Set(allLocs().flatMap(l=>locItems(l).map(s=>cu
 function nkStart(firms){if(!canEdit())return;try{closeSheet(true)}catch(e){}
   if(NK&&NK.on&&NK.step!=='done'){(firms||[]).forEach(f=>{f=curName(f);if(!NK.F.includes(f))NK.F.push(f)});NK.hid=false;nkSave();nkRender();return}
   NK={on:true,step:'set',F:[...new Set((firms||[]).map(curName))],i:0,sel:{},dd:{},tb:'',t0:Date.now(),q:'',left:null,why:'',whyT:'',ntf:false,za:'',hid:false};nkSave();nkRender()}
-function nkHide(){if(!NK)return;NK.hid=true;nkSave();if(isDesk()){nkChip();goPage('grid');return}const o=$('#nkOv');if(o)o.hidden=true;nkChip()}
+function nkEmpty(){return !NK||(!NK.F.length&&!Object.keys(NK.sel||{}).length&&!NK.tk&&!NK.tb&&!(NK.pf||[]).length&&!NK.nal)}
+function nkHide(){if(!NK)return;if(nkEmpty()&&NK.step!=='done'){nkEnd();return}NK.hid=true;nkSave();if(isDesk()){nkChip();goPage('grid');return}const o=$('#nkOv');if(o)o.hidden=true;nkChip()}
 function nkShow(){if(!NK||!NK.on)return;NK.hid=false;nkRender()}
 function nkEnd(){nkNalRelease();NK=null;nkSave();const o=$('#nkOv');if(o)o.remove();nkChip();if(isDesk()&&DPAGE==='nak'){goPage('grid');return}try{render()}catch(e){}}
-function nkChip(){let c=$('#nkChip');const show=NK&&NK.on&&NK.hid;if(!show){if(c)c.remove();return}if(!c){c=document.createElement('button');c.id='nkChip';c.onclick=nkShow;document.body.appendChild(c)}c.textContent='🚚 Nazaj na naklad'+(NK.F.length?' · '+NK.F[Math.min(NK.i,NK.F.length-1)]:'')}
+function nkChip(){let c=$('#nkChip');const show=NK&&NK.on&&NK.hid&&!nkEmpty();if(!show){if(c)c.remove();return}if(!c){c=document.createElement('div');c.id='nkChip';c.innerHTML='<button class="nkCg"></button><button class="nkCx" title="Zavrzi naklad">✕</button>';document.body.appendChild(c);c.querySelector('.nkCg').onclick=nkShow;
+    c.querySelector('.nkCx').onclick=()=>ask('Zavržem shranjeni naklad'+(NK&&NK.tb?' ('+NK.tb+')':'')+'? Na lokacijah se nič ne spremeni.',()=>{try{nkPhClear(NK&&NK.t0)}catch(e){}closeSheet(true);nkEnd()},()=>closeSheet())}c.querySelector('.nkCg').textContent='🚚 Nazaj na naklad'+(NK.F.length?' · '+NK.F[Math.min(NK.i,NK.F.length-1)]:'')}
 function nkRows(f){return firmRows(f)}
 function nkGot(f){return nkRows(f).reduce((a,r)=>{const x=NK.sel[nkKey(r.lok,r.s.firma,r.s.k)];return a+(x?Math.min(x.v,r.s.palete):0)},0)+nkExtN(f)}
 function nkExtN(f){return NK&&NK.ext&&NK.ext[f]?(+NK.ext[f].n||0):0}
@@ -3759,7 +3761,7 @@ function nkDone(o){const r=NK.res||{tot:0,F:[],M:[]};const np=(r.pf||[]).length,
   $('#nkMg').onclick=()=>nkMailGo();
   $('#nkLt').onclick=async()=>{const t0=NK.t0;try{await nkPhTx('m','readwrite',s=>s.put({id:'n'+t0,tb:r.tb||'',firms:r.F.slice(),pf:(r.pf||[]).map(x=>x.id),t:Date.now()}))}catch(e){}toast('📷 Shranjeno – pošlješ iz Slike');nkEnd()};
   if($('#nkMl'))$('#nkMl').onclick=()=>{const M=r.M;nkEnd();openNakMail(M,null)};$('#nkCl').onclick=()=>{nkPhClear(NK.t0);nkEnd()}}
-setTimeout(()=>{try{const s=LS.get('lk_nk',null);if(s&&s.on&&s.step!=='done'){NK=s;NK.hid=true;nkChip()}}catch(e){}},1500);
+setTimeout(()=>{try{const s=LS.get('lk_nk',null);if(s&&s.on&&s.step!=='done'){NK=s;NK.hid=true;if(nkEmpty()){NK=null;nkSave()}nkChip()}}catch(e){}},1500);
 function fotoNote(g){try{const F=state.hist.filter(x=>x.tip==='foto'&&Math.abs(x.kad-g.kad)<4*3600e3&&(!x.firme||x.firme.some(f=>norm(f)===norm(g.f))));if(!F.length)return '';return '<div class="mut">📷 slike poslane '+F.map(x=>ft(x.kad)+' ('+(x.n||'?')+')').join(', ')+'</div>'}catch(e){return ''}}
 /* ================= kontrola stanja ================= */
 state.kon=state.kon||{};
