@@ -3907,14 +3907,15 @@ setTimeout(()=>{try{nalOnChange()}catch(e){}},1600);
 setInterval(()=>{document.querySelectorAll('[data-nage]').forEach(e=>{e.textContent=nalAge(+e.dataset.nage)})},30e3);
 
 /* ---- prijavnica: vnos in seznam ---- */
-var NAL={ed:'',tb:'',dr:'',pr:'',op:'',F:[],qf:'',qn:''};
-function nalReset(){NAL={ed:'',tb:'',dr:'',pr:'',op:'',F:[],qf:'',qn:''}}
+var NAL={ed:'',tb:'',tp:'',dr:'',pr:'',op:'',F:[],qf:'',qn:''};
+function nalReset(){NAL={ed:'',tb:'',tp:'',dr:'',pr:'',op:'',F:[],qf:'',qn:''}}
 function openNalogi(){if(!canNal())return;if(isDesk()){goPage('nal');return}openSheet('<div id="nlW"></div><button class="btn" id="xB">'+t('back')+'</button>','nal');$('#xB').onclick=()=>closeSheet();renderNal($('#nlW'),false)}
 function renderNalPage(){const el=$('#dPage');if(!el)return;el.innerHTML='<div class="rpTop"><h1>Nalogi za naklad</h1><span class="per">prijavnica → rampa</span></div><div class="rpBody" id="nlW"></div>';renderNal($('#nlW'),true)}
 function renderNal(box,page){if(!box)return;const q=x=>box.querySelector(x);const F=NAL.F;
   const row=(x,i)=>'<div class="nlIt"><span class="nlNo">'+(i+1)+'</span><b>'+esc(x.f)+'</b><input class="in nlN" type="number" inputmode="numeric" min="1" data-nln="'+i+'" value="'+esc(x.n)+'"><span class="nlLb" data-nll="'+i+'">'+nalLab(x,1)+'</span><button class="nlRm" data-nlr="'+i+'" title="Odstrani">✕</button></div>';
   const form='<div class="nlBox"><h3>'+(NAL.ed?'Uredi nalog':'Nov nalog')+'</h3>'+
     '<label class="nlL">Tablica</label><div class="nlTbR"><input class="in nlTb" id="nlTb" placeholder="LJ CE-001" value="'+esc(NAL.tb)+'" autocomplete="off"><input class="in nlDrI" id="nlDr" placeholder="država" maxlength="3" value="'+esc(NAL.dr||'')+'" autocomplete="off" title="Oznaka države (neobvezno), npr. SLO, RO, MD"></div>'+
+    '<label class="nlL">Prikolica (neobvezno)</label><input class="in nlTb" id="nlTp" placeholder="LJ 12-PRK" value="'+esc(NAL.tp||'')+'" autocomplete="off">'+
     '<label class="nlL">Dodaj firmo</label><div class="nlAdd"><input class="in" id="nlQ" placeholder="Vpiši firmo …" value="'+esc(NAL.qf)+'" autocomplete="off"><input class="in nlN" id="nlQn" type="number" inputmode="numeric" min="1" placeholder="pal" value="'+esc(NAL.qn)+'"><button class="rpB p" id="nlQa">+ Dodaj</button></div><div class="nlQi" id="nlQi"></div><div class="nlSg" id="nlSg"></div>'+
     '<div class="nlList">'+(F.length?F.map(row).join('')+'<div class="nlTot">Skupaj: '+pal(F.reduce((a,x)=>a+(+x.n||0),0))+'</div>':'<p class="mut">Še ni dodanih firm.</p>')+'</div>'+
     '<label class="nlL">Prevoznik (neobvezno)</label><input class="in" id="nlPr" value="'+esc(NAL.pr)+'" placeholder="npr. Intereuropa" autocomplete="off">'+
@@ -3941,6 +3942,8 @@ function renderNal(box,page){if(!box)return;const q=x=>box.querySelector(x);cons
     NAL.F.push({f:c,n:String(n)});NAL.qf='';NAL.qn='';NAL.nw='';re('#nlQ');return true};
   const upRow=i=>{const el=box.querySelector('[data-nll="'+i+'"]');if(el)el.innerHTML=nalLab(NAL.F[i],1)};
   q('#nlTb').oninput=e=>{NAL.tb=e.target.value.toUpperCase().slice(0,20)};q('#nlTb').onblur=e=>{e.target.value=NAL.tb};
+  q('#nlTp').oninput=e=>{NAL.tp=e.target.value.toUpperCase().slice(0,20)};q('#nlTp').onblur=e=>{e.target.value=NAL.tp||''};
+  q('#nlTb').addEventListener('change',()=>{try{const m=nkTbMem()[nkPlN(NAL.tb)];if(m){if(!NAL.tp&&m.p){NAL.tp=m.p;q('#nlTp').value=m.p}if(!NAL.pr&&m.v){NAL.pr=m.v;q('#nlPr').value=m.v}}}catch(e){}});
   q('#nlDr').oninput=e=>{NAL.dr=e.target.value.toUpperCase().replace(/[^A-ZČŠŽ]/g,'').slice(0,3);e.target.value=NAL.dr};
   const Q=q('#nlQ');Q.oninput=()=>{NAL.qf=Q.value.slice(0,60);sug();info()};Q.onfocus=sug;Q.onblur=()=>setTimeout(()=>{if(!Q.isConnected)return;const sg=q('#nlSg');if(sg&&document.activeElement!==Q)sg.innerHTML=''},180);
   Q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const C=nalFind(Q.value).filter(c=>inF(c.f)<0&&!(c.st>0&&nalFree(c.f).fr<=0));if(C.length&&norm(C[0].f)!==norm(Q.value)){NAL.qf=C[0].f;Q.value=NAL.qf;q('#nlSg').innerHTML='';info()}q('#nlQn').focus()}};
@@ -3952,7 +3955,7 @@ function renderNal(box,page){if(!box)return;const q=x=>box.querySelector(x);cons
   if(q('#nlEdX'))q('#nlEdX').onclick=()=>{nalReset();re()};
   q('#nlGo').onclick=async()=>{if(NAL.qf.trim()&&!add())return;const tb=NAL.tb.trim();const FF=NAL.F.map(x=>({f:x.f,n:+x.n||0}));
     if(!tb){toast('Vpiši tablico');q('#nlTb').focus();return}if(!FF.length){toast('Dodaj vsaj eno firmo');return}if(FF.some(x=>!x.n)){toast('Vpiši število palet za vsako firmo');return}
-    const o={tb,dr:NAL.dr,pr:NAL.pr.trim(),op:NAL.op.trim(),F:FF};
+    const o={tb,tp:(NAL.tp||'').trim(),dr:NAL.dr,pr:NAL.pr.trim(),op:NAL.op.trim(),F:FF};
     if(NAL.ed){const n=nalById(NAL.ed);if(n&&n.st!=='c'){toast('Nalog je že v nakladu – sprememb ni mogoče shraniti');return}await store.nalSet(NAL.ed,{...o,ed:Date.now(),edk:me||''});toast('✓ Nalog popravljen')}
     else{await store.nalAdd({...o,kad:Date.now(),ko:me||'',st:'c'});toast('✓ Poslano na rampo: '+tb)}
     nalReset();re('#nlTb')};
@@ -3960,10 +3963,10 @@ function renderNal(box,page){if(!box)return;const q=x=>box.querySelector(x);cons
   box.querySelectorAll('[data-nlo]').forEach(b=>b.onclick=()=>nalDetail(b.dataset.nlo,()=>{if(page)renderNalPage();else openNalogi()}))}
 function nalDetail(id,back){const n=nalById(id);if(!n)return;const nl=n.nl||{};
   let h='<h2>'+nalPl(n,true)+'</h2><p>'+nalSt(n)+'</p><div class="nlDt">'+(n.F||[]).map(x=>{const g=nl[x.f];return '<div><span>'+esc(x.f)+'</span><b>'+(n.st==='n'?(g!=null?g:0)+' / ':'')+x.n+' pal</b>'+(n.st==='n'&&g!=null&&g!==x.n?' <span class="nlBad">⚠</span>':'')+'</div>'}).join('')+'</div>';
-  h+='<p class="mut">Prijavil: '+esc(n.ko||'?')+' · '+ft(n.kad)+(n.pr?' · prevoznik: '+esc(n.pr):'')+'</p>'+(n.op?'<p>📝 '+esc(n.op)+'</p>':'')+(n.why?'<p>Razlika: '+esc(n.why)+'</p>':'');
+  h+='<p class="mut">Prijavil: '+esc(n.ko||'?')+' · '+ft(n.kad)+(n.tp?' · prikolica: '+esc(n.tp):'')+(n.pr?' · prevoznik: '+esc(n.pr):'')+'</p>'+(n.op?'<p>📝 '+esc(n.op)+'</p>':'')+(n.why?'<p>Razlika: '+esc(n.why)+'</p>':'');
   if(n.st==='c')h+='<button class="btn p" id="nlE">✎ Popravi</button><button class="btn" id="nlC" style="color:var(--red)">Prekliči nalog</button>';
   h+='<button class="btn" id="nlB">'+t('back')+'</button>';openSheet(h,'nald');
-  if($('#nlE'))$('#nlE').onclick=()=>{NAL={ed:n.id,tb:n.tb||'',dr:n.dr||'',pr:n.pr||'',op:n.op||'',F:(n.F||[]).map(x=>({f:x.f,n:String(x.n)})),qf:'',qn:''};closeSheet(true);back()};
+  if($('#nlE'))$('#nlE').onclick=()=>{NAL={ed:n.id,tb:n.tb||'',tp:n.tp||'',dr:n.dr||'',pr:n.pr||'',op:n.op||'',F:(n.F||[]).map(x=>({f:x.f,n:String(x.n)})),qf:'',qn:''};closeSheet(true);back()};
   if($('#nlC'))$('#nlC').onclick=()=>ask('Prekličem nalog '+(n.tb||'')+'?',async()=>{await store.nalSet(n.id,{st:'x',xt:Date.now(),xk:me||''});toast('Nalog preklican');closeSheet(true);back()},()=>nalDetail(id,back));
   $('#nlB').onclick=()=>{closeSheet(true);back()}}
 
@@ -3979,8 +3982,8 @@ function nalOnChange(){const O=nalOpen();const ids=new Set(O.map(n=>n.id));
   try{renderDNav()}catch(e){}}
 /* ---- rampa: izbira naloga v načinu naklada ---- */
 function nkNalList(){const O=nalOpen();if(!O.length)return '';
-  return '<div class="nkLab">ČAKA NA NAKLAD ('+O.length+')</div>'+O.map(n=>'<button class="nlCard'+(NK.nal===n.id?' on':'')+'" data-nkn="'+esc(n.id)+'"><div class="nlCt">'+nalPl(n,true)+nalSt(n)+'</div><div class="nlCf">'+(n.F||[]).map(x=>'<span>'+esc(x.f)+'<em>'+x.n+'</em></span>').join('')+'</div>'+((n.pr||n.op)?'<div class="nlCo">'+[n.pr?esc(n.pr):'',n.op?'📝 '+esc(n.op):''].filter(Boolean).join(' · ')+'</div>':'')+'</button>').join('')}
-function nkPickNal(id){const n=nalById(id);if(!n)return;const go=()=>{NK.nal=n.id;NK.F=(n.F||[]).map(x=>curName(x.f)||x.f);NK.exp={};(n.F||[]).forEach(x=>{NK.exp[curName(x.f)||x.f]=+x.n||0});NK.tk=n.tb||'';NK.tv=n.pr||NK.tv||'';{const mm=nkTbMem()[nkPlN(n.tb)];if(mm&&!NK.tp)NK.tp=mm.p||''}nkTbBuild();NK.nop=n.op||'';NK.sel={};NK.dd={};NK.i=0;nkSave();nkRender()};
+  return '<div class="nkLab">ČAKA NA NAKLAD ('+O.length+')</div>'+O.map(n=>'<button class="nlCard'+(NK.nal===n.id?' on':'')+'" data-nkn="'+esc(n.id)+'"><div class="nlCt">'+nalPl(n,true)+nalSt(n)+'</div><div class="nlCf">'+(n.F||[]).map(x=>'<span>'+esc(x.f)+'<em>'+x.n+'</em></span>').join('')+'</div>'+((n.tp||n.pr||n.op)?'<div class="nlCo">'+[n.tp?'prikolica '+esc(n.tp):'',n.pr?esc(n.pr):'',n.op?'📝 '+esc(n.op):''].filter(Boolean).join(' · ')+'</div>':'')+'</button>').join('')}
+function nkPickNal(id){const n=nalById(id);if(!n)return;const go=()=>{NK.nal=n.id;NK.F=(n.F||[]).map(x=>curName(x.f)||x.f);NK.exp={};(n.F||[]).forEach(x=>{NK.exp[curName(x.f)||x.f]=+x.n||0});NK.tk=n.tb||'';NK.tv=n.pr||NK.tv||'';NK.tp=n.tp||NK.tp||'';{const mm=nkTbMem()[nkPlN(n.tb)];if(mm&&!NK.tp)NK.tp=mm.p||''}nkTbBuild();NK.nop=n.op||'';NK.sel={};NK.dd={};NK.i=0;nkSave();nkRender()};
   if(n.st==='v'&&n.vk&&n.vk!==me){const d=document.createElement('div');d.className='nkAsk';d.innerHTML='<div><b>'+esc(n.tb)+' že nalaga '+esc(n.vk)+'</b><p>Ali res želiš odpreti ta nalog?</p><button class="nkBig" id="nkAy">Da, odpri</button><button class="nkB2" id="nkAn">Ne</button></div>';$('#nkOv').appendChild(d);$('#nkAy').onclick=()=>{d.remove();go()};$('#nkAn').onclick=()=>d.remove();return}
   go()}
 function nkExpTxt(f){return NK&&NK.exp&&NK.exp[f]!=null?NK.exp[f]:null}
