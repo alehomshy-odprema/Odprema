@@ -714,7 +714,7 @@ html.dsk #uvOv{background:rgba(5,7,10,.62)}html.dsk .uvB{background:var(--card);
 .nkPhC{font-size:12px;background:var(--hl,#24365a);border-radius:8px;padding:1px 6px;margin-left:4px}
 .nkMlP{background:var(--card,#0d1526);border:1px solid var(--line,#2a3a5e);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55}
 .fNkB{display:block;width:100%;text-align:left;background:none;border:1px dashed var(--acc,#4a8df8);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:14px;margin:0 0 8px}.fNkI{font-size:13px;color:var(--mut);margin:0 0 8px}
-.posb{position:absolute;left:4px;bottom:3px;font-size:14px;line-height:1;pointer-events:none}html.dsk .posb{left:auto;right:12px;bottom:22px;font-size:15px}
+.posb{position:absolute;left:4px;bottom:3px;font-size:14px;line-height:1;pointer-events:none}html.dsk .posb{left:auto;right:12px;bottom:22px;font-size:15px}.posNm{white-space:nowrap}.posb.posN{position:static;display:inline-block;font-size:.8em;margin-left:5px;vertical-align:.08em;letter-spacing:-1px}
 /* v70 začetni zaslon telefon */
 html:not(.dsk) #bNav,html:not(.dsk) #bDod{display:none!important}
 html:not(.dsk) #sum.kst{grid-template-columns:repeat(4,1fr);gap:7px}
@@ -1583,9 +1583,9 @@ function render(){
     const hit=q&&(st.some(s=>itHit(s,S))||(!S.k&&!sxOn(S)&&norm(l).includes(q)));
     const cls='tile'+(isSp(l)?' sp':'')+(st.length?' full':'')+(cap&&pl>cap?' over':cap&&pl===cap?' atcap':'')+(q?(hit?' hit':' dim'):'');const pdg=FireStore.pend&&FireStore.pend[idOf(l)]&&store.mode==='cloud'?'<span class="pd">⏳</span>':'';
     const mx=isSp(l)?5:3;const lines=st.slice(0,mx).map(s=>'<div class="f"><span class="fn">'+esc(s.firma)+tagH(s.k)+'</span> <b>'+s.palete+'</b>'+(s.dup?' <span class="mut">('+s.dup+'×2)</span>':'')+'</div>').join('')+(st.length>mx?'<div class="f mut">+'+(st.length-mx)+'</div>':'');
-    const dd=dodAt(l);const dodB=(dd.length?'<span class="pinb">📌 '+(dd.reduce((a,d)=>a+(+d.n||0),0)||dd.length)+'</span>':'')+(st.some(x=>lockAt(l,x.firma))?'<span class="lkb2">🔒</span>':'')+zalTile(l,st)+posTile(l);
+    const dd=dodAt(l);const dodB=(dd.length?'<span class="pinb">📌 '+(dd.reduce((a,d)=>a+(+d.n||0),0)||dd.length)+'</span>':'')+(st.some(x=>lockAt(l,x.firma))?'<span class="lkb2">🔒</span>':'')+zalTile(l,st)+(isDesk()?posTile(l):'');
     const fr=cap?pl/cap:(sum?.5:0);const lv=!st.length?0:fr>=1?3:fr>=.6?2:1;
-    return '<button class="'+cls+(dd.length?' pin':'')+' lv'+lv+'" data-lok="'+esc(l)+'" style="--fill:'+Math.min(100,Math.round(fr*100))+'%">'+dodB+'<div class="n">'+esc(l)+pdg+(cap?'<small>'+pl+'/'+cap+(pl!==sum?' · '+sum+'p':'')+'</small>':(sum?'<small>'+sum+'</small>':''))+'</div>'+lines+'<i class="meter"></i></button>';
+    return '<button class="'+cls+(dd.length?' pin':'')+' lv'+lv+'" data-lok="'+esc(l)+'" style="--fill:'+Math.min(100,Math.round(fr*100))+'%">'+dodB+'<div class="n">'+(isDesk()?esc(l):(()=>{const pt=posTile(l);return pt?'<span class="posNm">'+esc(l)+pt.replace('class="posb"','class="posb posN"')+'</span>':esc(l)})())+pdg+(cap?'<small>'+pl+'/'+cap+(pl!==sum?' · '+sum+'p':'')+'</small>':(sum?'<small>'+sum+'</small>':''))+'</div>'+lines+'<i class="meter"></i></button>';
   }).join('')+'</div>').join('');
   {let o=0,f=0,p=0,fr=0;for(const l of primLocs()){const st=locItems(l),c=capOf(l);if(st.length)o++;else f++;p+=sumOf(st);if(c)fr+=Math.max(0,c-placesOf(st))}
    if(isDesk()){const td=ymd(Date.now());const G=rpNak((state.hist||[]).filter(x=>ymd(x.kad)===td));
