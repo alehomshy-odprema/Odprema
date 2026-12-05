@@ -1344,7 +1344,7 @@ const FireStore={
     this.FV=firebase.firestore.FieldValue;
   },
   start(cb){
-    onChangeCb=cb;this.stop();this.ownerList=false;if(!this._tst){this._tst=1;const go=()=>this.db.disableNetwork().then(()=>{TESTREADY=true;const b=document.getElementById('testBar');if(b)b.textContent='TEST – kopija podatkov · spremembe se NE shranijo';try{render()}catch(e){}});const t0=Date.now();const w=()=>{const pk=(typeof PK!=='undefined')?PK:null;if(Date.now()-t0>60000||!pk||(typeof canEdit==='function'&&!canEdit())||(pk.auto&&!pk.busy&&(typeof ZAL==='undefined'||!ZAL.busy)))go();else{const b=document.getElementById('testBar');if(b)b.textContent='TEST – nalagam kopijo in arhiv …';setTimeout(w,1000)}};setTimeout(w,6000)}
+    onChangeCb=cb;this.stop();this.ownerList=false;if(!this._tst){this._tst=1;const go=()=>this.db.disableNetwork().then(()=>{TESTREADY=true;const b=document.getElementById('testBar');if(b)b.textContent='TEST – kopija podatkov · spremembe se NE shranijo';try{render()}catch(e){}});const t0=Date.now();const w=()=>{const pk=(typeof PK!=='undefined')?PK:null;if(Date.now()-t0>60000||!pk||(typeof canEdit==='function'&&!canEdit())||(pk.auto&&!pk.busy&&(typeof ZAL==='undefined'||(!ZAL.busy&&ZAL.at))))go();else{const b=document.getElementById('testBar');if(b)b.textContent='TEST – nalagam kopijo in arhiv …';setTimeout(w,1000)}};setTimeout(w,6000)}
     this.unsub.push(this.root.onSnapshot(d=>{
       if(!d.exists){if(!d.metadata.fromCache)showCreate();return}
       const x=d.data()||{};state.postRaw=x.post||{};state.post={...clone(DEFAULT_POST),...(x.post||{})};state.handover=x.handover||null;state.vlasnik=x.vlasnik||null;
