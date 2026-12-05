@@ -1658,7 +1658,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='70',APP_DATE='05.12.2026';
+const APP_VER='70.1',APP_DATE='05.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -2289,7 +2289,7 @@ function openSettings(){if(isDesk()&&typeof renderSetPage==='function'){closeShe
   let nal='',nad='';try{if(canNal())nal=mi('sNal','📋','Nalogi za naklad','prijavnica → rampa')}catch(e){}try{if(canNadPr()){const n=nzPending().length;nad=mi('sNad','👁','Nadzor',n?n+' za pregled':'pregled vnosov po osebi')}}catch(e){}
   h+=sg(t('sMoje'),[mi('sProf','👤',t('profT'),t('profSub'))]);
   h+=sg('Skladišče',[canLoc()&&mi('sLoc','📍',t('rgT')),canLoc()&&mi('sCap','📦',t('capT')),canFirms()&&mi('sFirm','🏢',t('fmT'),(state.post.firme||[]).length+''),kon]);
-  h+=sg(t('sDelo'),[canFoto()&&mi('sFoto','📷',t('fT'),t('fSetSub')),msgOn()&&mi('sMsg','💬',t('msgT')),nal,nad,(()=>{const n=posOpen().length;return mi('sPos','📦','Posebno blago',n?n+' odprtih':'interno, osebni prevzemi, dodatki')})(),canReports()&&mi('sRep','📈',t('repT'))]);
+  h+=sg(t('sDelo'),[canFoto()&&mi('sFoto','📷',t('fT'),t('fSetSub')),nal,nad,(()=>{const n=posOpen().length;return mi('sPos','📦','Posebno blago',n?n+' odprtih':'interno, osebni prevzemi, dodatki')})(),canReports()&&mi('sRep','📈',t('repT'))]);
   h+=sg('Ljudje',[own&&(cloud?mi('sMem','👥',t('memT'),(state.clani.length?t('memN',state.clani.length):'')+'<span id="sMemOn">'+(onlineCount()?' · 🟢 '+t('onN',onlineCount()):'')+'</span>'):mi('sWk','👥',t('workers')))]);
   h+=sg('Sistem',[own&&mi('sKop','💾','Rezervna kopija',(()=>{const d=bkDev();return d&&d.mine?'ta naprava dela kopije':d?'tuja naprava':''})()),own&&mi('sCon','🔗',t('conT'),stTxt()),own&&mi('sOld','🧹',t('oldT'),oldDocs().length?t('oldN',oldDocs().length):''),mi('sUvod','❔','Kratko navodilo','4 zasloni za nove člane')]);
   if(!own&&!canFirms()&&!canLoc())h+='<p class="mut">'+t('onlyOwner')+'</p>';
