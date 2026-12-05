@@ -714,7 +714,7 @@ html.dsk #uvOv{background:rgba(5,7,10,.62)}html.dsk .uvB{background:var(--card);
 .nkPhC{font-size:12px;background:var(--hl,#24365a);border-radius:8px;padding:1px 6px;margin-left:4px}
 .nkMlP{background:var(--card,#0d1526);border:1px solid var(--line,#2a3a5e);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55}
 .fNkB{display:block;width:100%;text-align:left;background:none;border:1px dashed var(--acc,#4a8df8);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:14px;margin:0 0 8px}.fNkI{font-size:13px;color:var(--mut);margin:0 0 8px}
-.posb{position:absolute;left:4px;bottom:3px;font-size:14px;line-height:1;pointer-events:none}html.dsk .posb{left:auto;right:12px;bottom:22px;font-size:15px}.posRow{line-height:1;margin:1px 0 2px}.rpK4.k5{grid-template-columns:repeat(5,1fr)!important}.zalc.unk{color:var(--mut);border-style:dashed}
+.posb{position:absolute;left:4px;bottom:3px;font-size:14px;line-height:1;pointer-events:none}html.dsk .posb{left:auto;right:12px;bottom:22px;font-size:15px}.posRow{line-height:1;margin:1px 0 2px}.rpK4.k5{grid-template-columns:repeat(5,1fr)!important}.zalS{font-size:12px;color:var(--mut);padding:6px 4px 10px}.zalS.err{color:#f28c28}.zalc.unk{color:var(--mut);border-style:dashed}
 .konB button[data-kem]{font-weight:800}
 .posPk{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.posPkB{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer}.posb.posN{position:static;display:inline-block;font-size:14px;letter-spacing:-1px}
 /* v70 začetni zaslon telefon */
@@ -3673,7 +3673,7 @@ async function zalCalc(){if(!isDesk()||ZAL.busy)return;ZAL.busy=true;try{
     if(x.do){const a=zalKey(x.lok,x.firma,x.k),b=zalKey(x.do,x.firma,x.k);const r=take(a,Math.abs(n));put(b,r.out);if(r.rest)put(b,[{n:r.rest,od:null}])}
     else{const k=zalKey(x.lok,x.firma,x.k);if(n>0)put(k,[{n,od:x.kad}]);else if(n<0)take(k,-n)}});
   Object.keys(S).forEach(k=>{const c=cur[k]||0,t=tot(k);if(t>c)take(k,t-c);else if(t<c)S[k].unshift({n:c-t,od:null});if(!S[k].length)delete S[k]});
-  const zk=JSON.stringify(S)+p0,ch=zk!==ZAL.k;ZAL.k=zk;ZAL.m=S;ZAL.p0=p0;ZAL.at=Date.now();if(ch)try{render();renderSide()}catch(e){}}catch(e){console.warn('zaloga',e)}finally{ZAL.busy=false}}
+  const zk=JSON.stringify(S)+p0,ch=zk!==ZAL.k;ZAL.k=zk;ZAL.m=S;ZAL.p0=p0;ZAL.at=Date.now();ZAL.err='';ZAL.n=rows.length;if(ch)try{render();renderSide()}catch(e){}}catch(e){ZAL.err=String((e&&e.message)||e);console.warn('zaloga',e);try{renderSide()}catch(x){}}finally{ZAL.busy=false}}
 setInterval(()=>{if(isDesk()&&!(window.SLP&&SLP.on)&&Date.now()-ZAL.at>15*60e3)zalCalc()},60e3);
 function zalOf(l,it){if(!(window.ZAL&&ZAL.m))return null;const q=ZAL.m[zalKey(l,it.firma,it.k)];if(!Array.isArray(q))return {od:null,unk:+it.palete||0,kn:0,pre:true};const K=q.filter(x=>x.od);const unk=q.filter(x=>!x.od).reduce((a,x)=>a+x.n,0);return {od:K.length?K[0].od:null,unk,kn:K.reduce((a,x)=>a+x.n,0),pre:unk>0}}
 const zalDays=od=>Math.floor((Date.now()-od)/864e5);
