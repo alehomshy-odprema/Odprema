@@ -1394,15 +1394,15 @@ function loadScript(src){return new Promise((res,rej)=>{const s=document.createE
 const FB='https://www.gstatic.com/firebasejs/10.12.2/';
 /* Ugrajena povezava na bazo (projekt odprema-lokacije) */
 const BUILTIN_CFG={firebase:{apiKey:"AIzaSyC2dBxlVzWbvWPPT55g7cXy6C2kCtoWH6Q",authDomain:"odprema-lokacije.firebaseapp.com",projectId:"odprema-lokacije",storageBucket:"odprema-lokacije.firebasestorage.app",messagingSenderId:"152804096191",appId:"1:152804096191:web:274b7867ed99e67e0fae0a"},kod:"odprema-7k2x"};
-/* v67: Firebase App Check – javni ključ reCAPTCHA v3 (ni skrivnost) */
-const APPCHECK_KEY='';
+/* v71.1: Firebase App Check – javni ključ Fraud Defense / reCAPTCHA Enterprise (ni skrivnost) */
+const APPCHECK_KEY='6LcG5UYuAAAAADXDc4LnLUE0R7eEWhz4LGP-YMi8';
 const getCfg=()=>BUILTIN_CFG||LS.get('lk_cfg',null);
 const FireStore={
   mode:'cloud',unsub:[],pend:{},pendSince:0,
   async load(cfg){
     if(!window.firebase){await loadScript(FB+'firebase-app-compat.js');await Promise.all([loadScript(FB+'firebase-auth-compat.js'),loadScript(FB+'firebase-firestore-compat.js')])}
     if(!firebase.apps.length)firebase.initializeApp(cfg.firebase);
-    if(APPCHECK_KEY){try{await loadScript(FB+'firebase-app-check-compat.js');firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(APPCHECK_KEY),true)}catch(e){console.warn('appcheck',e)}}
+    if(APPCHECK_KEY){try{await loadScript(FB+'firebase-app-check-compat.js');firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true)}catch(e){console.warn('appcheck',e)}}
     this.db=firebase.firestore();
     try{this.db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
     /* TEST: brez trajne kopije */
@@ -1701,7 +1701,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='71',APP_DATE='13.12.2026';
+const APP_VER='71.1',APP_DATE='13.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
