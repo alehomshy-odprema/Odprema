@@ -620,7 +620,28 @@ html.dsk[data-theme="light"] .tile.over{background:#FDECEC!important;border-colo
 .nkFr2{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
 .nkOkI{width:84px;height:84px;border-radius:50%;background:var(--green,#34c27a);color:#0b1626;font-size:46px;font-weight:900;display:grid;place-items:center;margin:40px auto 14px}
 .nkAsk{position:fixed;inset:0;background:rgba(5,10,18,.75);display:grid;place-items:center;z-index:2}.nkAsk>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:360px;margin:16px;display:grid;gap:10px}.nkAsk b{font-size:18px}.nkAsk p{margin:0;color:var(--mut)}
-#nkChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7000;display:flex;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45);overflow:hidden}#nkChip button{background:#3d8bfd;color:#fff;border:0;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}#nkChip .nkCx{padding:12px 14px;background:#2f6fd8;border-left:1px solid rgba(255,255,255,.3)}
+#nkChip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:7000;display:flex;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45);overflow:hidden}#nkChip button{background:#3d8bfd;color:#fff;border:0;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}#nkChip{max-width:94vw}#nkChip .nkCg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80vw}
+.imgBz{display:inline-flex;align-items:center;justify-content:center;min-width:84px;height:84px;padding:0 10px;border-radius:10px;border:1px dashed var(--line);font-size:13px;color:var(--mut,#9aa7bd);animation:imgP 1.2s ease-in-out infinite}
+.ft.fbz,.nkTi1.nkBz{display:flex;align-items:center;justify-content:center;font-size:22px;border:1px dashed var(--line);animation:imgP 1.2s ease-in-out infinite}
+@keyframes imgP{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.imgBz,.ft.fbz,.nkTi1.nkBz{animation:none}}
+.nkPhS{margin:6px 0}.nkPhS .nkTh{justify-content:flex-start}
+html:not(.dsk) body:has(#ov:not([hidden])) #nkChip{display:none}
+.dfZt{display:block;width:100%;text-align:left;margin:14px 0 2px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line);background:none;color:var(--mut,#9aa7bd);font:inherit;font-size:14px;cursor:pointer}
+.nkPkB{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:rgba(255,200,100,.12);border:1px solid rgba(255,200,100,.45);color:#ffc864;font-size:14px;font-weight:600}
+.dzr{margin:2px 0 4px;font-size:15px;color:#ffc864}.dfH{font-weight:400;opacity:.7;font-size:.9em}
+button.nkExE{background:none;border:1px dashed currentColor;border-radius:8px;padding:1px 7px;font:inherit;color:inherit;cursor:pointer}
+.nkWb button.nkExE{margin-left:6px;font-size:13px;color:#ffc864}
+.nkStp{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0}
+.nkStp button{width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:#24365a;color:#fff;font-size:26px;font-weight:800}
+.nkStp input{width:96px;height:56px;text-align:center;font-size:26px;font-weight:800}
+.nkTbD{display:flex;gap:6px}.nkTbD .nkDr{width:74px;flex:none;text-align:center}
+.vozS:empty{display:none}.vozS{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.vozR{display:flex;gap:6px;align-items:stretch}
+.vozB{flex:1;text-align:left;padding:9px 12px;border-radius:10px;border:1px solid #3d8bfd;background:rgba(61,139,253,.12);color:inherit;font:inherit;cursor:pointer}
+.vozB b{font-size:15.5px;letter-spacing:.3px}.vozB small{display:block;opacity:.8;font-size:12.5px;margin-top:2px}
+.vozX{width:38px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;opacity:.65;cursor:pointer}
+#nkChip .nkCx{padding:12px 14px;background:#2f6fd8;border-left:1px solid rgba(255,255,255,.3)}
 .nkb{font-size:19px}
 /* računalnik (rampa) */
 #nkOv.nkPc .nkW{max-width:none}#nkOv.nkPc .nkS{max-width:720px}
@@ -1699,7 +1720,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='71.1',APP_DATE='13.12.2026';
+const APP_VER='71.2',APP_DATE='16.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -1738,6 +1759,7 @@ window.addEventListener('popstate',()=>{
     if(navStack.length){const prev=navStack.pop();if(OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){}navBack=false;if(!$('#ov').hidden)return}}
     navStack=[];$('#ov').hidden=true;lockBody(false);sheetState={};stopRec();
     try{if(!st.guard)history.pushState({guard:1},'')}catch(e){}return}
+  if(typeof NK!=='undefined'&&NK&&NK.on&&!NK.hid&&!isDesk()){const o=$('#nkOv');if(o&&!o.hidden){const a=o.querySelector('.nkAsk');if(a)a.remove();else nkHide();try{history.pushState({guard:1},'')}catch(e){}return}}
   if(retOver!==null){backToOver();return}
   const now=Date.now();
   if(now-lastBack<2000){try{history.back()}catch(e){}return}
@@ -1861,7 +1883,7 @@ function hGroup(list,U){const out=[];for(const x of list){const k=hKind(x);const
 let hGi=0;
 function hCard(g,U){const x=g.x,k=g.k,n=g.items.length;
   if(k==='u')return '<div class="hund">↩ '+ft(x.kad)+' · '+esc(KO(x))+' · '+t('undoFix')+': '+histText(x)+'</div>';
-  if(k==='q')return '<div class="hc k-q"><div class="hic">📌</div>'+(x.lok?'<button class="hlk" data-hl="'+esc(x.lok)+'">'+esc(x.lok)+'</button>':'')+'<div class="hmd"><div class="hf">'+esc(x.firma||(x.pv?posWho(x):''))+tagH(x.k)+'</div><div class="hs">'+avH(KO(x))+'<span>'+esc(KO(x))+' · '+ft(x.kad)+'</span><span>'+(x.pv?posHT(x):x.ext?'📦 Naloženo od drugod':x.akc==='ok'?'✓ '+t('dodDoneH'):x.akc==='del'?'🗑 '+t('dodDelH'):x.akc==='edit'?'✏️ Popravljeno':t('dodNewH'))+': '+esc((x.n?x.n+' ':'')+(x.opis||''))+(x.kje?' ('+esc(x.kje)+')':'')+'</span></div></div></div>';
+  if(k==='q')return '<div class="hc k-q"><div class="hic">📌</div>'+(x.lok?'<button class="hlk" data-hl="'+esc(x.lok)+'">'+esc(x.lok)+'</button>':'')+'<div class="hmd"><div class="hf">'+esc(x.firma||(x.pv?posWho(x):''))+tagH(x.k)+'</div><div class="hs">'+avH(KO(x))+'<span>'+esc(KO(x))+' · '+ft(x.kad)+'</span><span>'+(x.pv?posHT(x):x.ext?'📦 Naloženo od drugod':x.akc==='ok'?'✓ '+t('dodDoneH'):x.akc==='del'?'🗑 '+t('dodDelH'):x.akc==='edit'?'✏️ Popravljeno':t('dodNewH'))+': '+esc((x.n?x.n+' ':'')+(x.opis||''))+(x.kje?' ('+esc(x.kje)+')':'')+(x.pri?(x.opis||!x.n?'':skat(+x.n)+' ')+esc(x.firma||'')+' – zraven '+esc(x.pri):'')+(x.akc==='ok'&&x.tb?' · 🚛 '+esc(x.tb):'')+'</span></div></div></div>';
   if(k==='p')return '<div class="hc k-p"><div class="hic">📷</div><div class="hmd"><div class="hf">'+t('fSent',fSl(x.n||0))+'</div><div class="hs">'+avH(KO(x))+'<span>'+esc(KO(x))+' · '+ft(x.kad)+'</span><span>'+esc(x.naslov||'')+'</span>'+(x.za?'<span>✉ '+x.za+'</span>':'')+'</div></div></div>';
   const un=g.un,sum=g.items.reduce((a,y)=>a+(+y.delta||0),0),gi=n>1?'g'+(hGi++):'';
   const LK=l=>'<button class="hlk" data-hl="'+esc(l)+'">'+esc(l)+'</button>';
@@ -2455,10 +2477,16 @@ function fotoBody(){const head=[FS.v,FS.firma,FS.k].filter(Boolean).map(s=>s.toU
 function fotoFile(i){const d=new Date(FS.t0||Date.now());const base=[FS.v,FS.firma,FS.k].filter(Boolean).join('_')||'slika';
   const slug=base.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'slika';
   return slug+'_'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+'_'+(i+1)+'.jpg'}
-async function shrinkImg(file,doc,mx,qq){const max=mx||(doc?2400:1600),q=qq||(doc?.86:.8);let src;
-  try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}
-  const w=src.width,hh=src.height,s=Math.min(1,max/Math.max(w,hh));const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(hh*s);
-  c.getContext('2d').drawImage(src,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return b||file}
+async function shrinkImg(file,doc,mx,qq){const max=mx||(doc?2400:1600),q=qq||(doc?.86:.8);
+ const go=async()=>{let src=null,url=null;const big=(file.size||0)>1500000;
+  if(window.createImageBitmap){if(big){try{src=await createImageBitmap(file,{imageOrientation:'from-image',resizeWidth:max,resizeQuality:'medium'})}catch(e){src=null}}
+   if(!src){try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){src=null}}}
+  if(!src){url=URL.createObjectURL(file);src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('IMGFAIL'));im.src=url})}
+  try{const w=src.width||src.naturalWidth,hh=src.height||src.naturalHeight;if(!w||!hh)throw new Error('IMGFAIL');let m=max;
+   for(let a=0;a<3;a++){const s=Math.min(1,m/Math.max(w,hh));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(hh*s));
+    const cx=c.getContext('2d');if(cx){cx.drawImage(src,0,0,c.width,c.height);const b=await new Promise(r=>{try{c.toBlob(r,'image/jpeg',q)}catch(e){r(null)}});c.width=c.height=1;if(b&&b.size>0)return b}m=Math.round(m*.6)}
+   throw new Error('IMGFAIL')}finally{try{if(src&&src.close)src.close()}catch(e){}if(url)URL.revokeObjectURL(url)}};
+ return await Promise.race([go(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('IMGTIME')),30000))])}
 function openFoto(keep){if(!canFoto())return;if(isDesk()&&!(DPAGE==='foto'&&PGINL)){FS=keep?FS:null;goPage('foto');return}if(!keep||!FS)fotoReset();else fotoRefresh();setTimeout(()=>{try{nkPendShow()}catch(e){}},60);
   openSheet('<h2>📷 '+t('fT')+'</h2><div id="fNkP"></div><div class="fth" id="fTh"></div>'+
     '<div class="add"><button class="btn p" id="fCam" style="margin:0">📷 '+t('fCam')+'</button><button class="btn" id="fGal" style="margin:0;width:auto;padding:12px 16px" aria-label="'+t('fGal')+'">🖼</button></div>'+
@@ -2472,13 +2500,13 @@ function openFoto(keep){if(!canFoto())return;if(isDesk()&&!(DPAGE==='foto'&&PGIN
     '<label>'+t('fTo')+'</label><div id="fTo"></div><div class="add"><input class="in" id="fNe" type="email" inputmode="email" placeholder="ime@podjetje.si" autocomplete="off"><button class="btn" id="fNa" style="margin:0;width:auto;padding:12px 16px">+</button></div>'+
     '<p class="mut">'+t('fHint')+'</p><button class="btn ld" id="fSend">📤 '+t('fSend')+'</button><button class="btn sm" id="fSet">⚙️ '+t('fSetT')+'</button><button class="btn" id="fX">'+t('close')+'</button>','foto');
   const upT=()=>{$('#fTi').textContent=fotoTitle();const L=fotoBody().split('\n');$('#fBd').innerHTML=L.map((x,i)=>i===0?'<div class="fph">'+esc(x)+'</div>':i===L.length-1?'<div class="mut">'+esc(x)+'</div>':'<div>'+esc(x)+'</div>').join('');$('#fAt').textContent=FS.imgs.length?'📎 '+fSl(FS.imgs.length):''};
-  const thumbs=()=>{$('#fTh').innerHTML=FS.imgs.map((x,i)=>'<div class="ft"><img src="'+x.url+'" alt=""><button data-fx="'+i+'" aria-label="✕">✕</button></div>').join('')+(FS.imgs.length?'':'<div class="mut fe">'+t('fEmpty')+'</div>');
+  const thumbs=()=>{if(!$('#fTh'))return;$('#fTh').innerHTML=FS.imgs.map((x,i)=>'<div class="ft"><img src="'+x.url+'" alt=""><button data-fx="'+i+'" aria-label="✕">✕</button></div>').join('')+'<div class="ft fbz">⏳</div>'.repeat(FS.busy||0)+(FS.imgs.length||FS.busy?'':'<div class="mut fe">'+(FS.nkPend?'Brez slik – mail gre samo s podatki naklada.':t('fEmpty'))+'</div>');
     $('#fTh').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const x=FS.imgs.splice(+b.dataset.fx,1)[0];if(x)URL.revokeObjectURL(x.url);thumbs();upT()});
-    $('#fCam').textContent=FS.imgs.length?'📷 '+t('fCamMore'):'📷 '+t('fCam');$('#fSend').disabled=!FS.imgs.length;$('#fSend').style.opacity=FS.imgs.length?1:.45};
+    $('#fCam').textContent=FS.imgs.length?'📷 '+t('fCamMore'):'📷 '+t('fCam');{const can=FS.imgs.length||FS.nkPend||FS.busy;$('#fSend').disabled=!can;$('#fSend').style.opacity=can?1:.45}};
   const tos=()=>{const L=mailList();$('#fTo').innerHTML=L.length?L.map((m,i)=>'<label class="chk big2"><input type="checkbox" data-to="'+i+'"'+(FS.to.has(m.e)?' checked':'')+'>'+esc(m.e)+(m.def?' <span class="mut">('+t('fDef')+')</span>':'')+'</label>').join(''):'<p class="mut">'+t('fNoAddr')+'</p>';
     $('#fTo').querySelectorAll('[data-to]').forEach(c=>c.onchange=()=>{const e=mailList()[+c.dataset.to].e;if(c.checked)FS.to.add(e);else FS.to.delete(e)})};
-  const add=async files=>{for(const f of files){if(!f||!/^image\//.test(f.type||'image/'))continue;if(!FS.t0)FS.t0=Date.now();
-      try{const b=await shrinkImg(f,/dokument/i.test(FS.v));FS.imgs.push({blob:b,url:URL.createObjectURL(b)})}catch(e){toast(t('error')+(e.message||e))}}thumbs();upT()};
+  const add=files=>{const S=FS;const L=[...files].filter(f=>f&&/^image\//.test(f.type||'image/'));if(!L.length)return;if(!S.t0)S.t0=Date.now();S.busy=(S.busy||0)+L.length;thumbs();
+    return imgTrack((async()=>{for(const f of L){try{const b=await shrinkImg(f,/dokument/i.test(S.v));S.imgs.push({blob:b,url:URL.createObjectURL(b)})}catch(e){toast(imgErr(e))}finally{S.busy=Math.max(0,(S.busy||1)-1)}if(FS===S&&$('#fTh')){thumbs();upT()}}})())};
   $('#fCam').onclick=()=>$('#fIn').click();$('#fGal').onclick=()=>$('#fInG').click();
   $('#fIn').onchange=e=>{add([...e.target.files]);e.target.value=''};$('#fInG').onchange=e=>{add([...e.target.files]);e.target.value=''};
   $('#fV').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{FS.v=FS.v===b.dataset.v?'':b.dataset.v;$('#fV').querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===FS.v));try{drawFs()}catch(e){}upT()});
@@ -2491,16 +2519,17 @@ function openFoto(keep){if(!canFoto())return;if(isDesk()&&!(DPAGE==='foto'&&PGIN
   $('#fNa').onclick=async()=>{const e=$('#fNe').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e)){toast(t('fBadMail'));return}
     FS.to.add(e);if(!mailList().some(m=>m.e===e)){const np=clone(state.post);np.mailTo=[...(np.mailTo||[]),{e,def:false}];await runQ(store.savePost(np))}$('#fNe').value='';tos()};
   $('#fSet').onclick=()=>openFotoSet(true);$('#fX').onclick=goBack;
-  $('#fSend').onclick=()=>fotoSend();
+  $('#fSend').onclick=async()=>{if(FS.busy||IMGQ.size){const b=$('#fSend');b.disabled=true;b.textContent='⏳ Pripravljam slike …';await imgWait();b.textContent='📤 '+t('fSend');b.disabled=false}fotoSend()};
   if(isDesk())try{fotoDesk(add)}catch(e){console.warn(e)}
   thumbs();tos();upT()}
-async function fotoSend(){if(!FS||!FS.imgs.length){toast(t('fNoImg'));return}
+async function fotoSend(){if(!FS||(!FS.imgs.length&&!FS.nkPend)){toast(t('fNoImg'));return}
   const subj=fotoTitle(),to=[...FS.to];
   const files=FS.imgs.map((x,i)=>new File([x.blob],fotoFile(i),{type:'image/jpeg'}));
   const body=fotoBody();
   if(to.length){try{await navigator.clipboard.writeText(to.join(', '))}catch(e){}}
   let ok=false;
-  if(navigator.canShare&&navigator.canShare({files})){
+  if(!files.length){location.href='mailto:'+encodeURIComponent(to.join(','))+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);ok=true}
+  else if(navigator.canShare&&navigator.canShare({files})){
     try{await navigator.share({files,title:subj,text:body});ok=true}catch(e){if(e&&e.name==='AbortError')return;toast(t('error')+(e.message||e));return}}
   else{files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)});
     location.href='mailto:'+encodeURIComponent(to.join(','))+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);toast(t('fFall'));ok=true}
@@ -2526,7 +2555,7 @@ function openFotoSet(back){if(!canFoto())return;
 
 /* ================= dodatki (dodaj na paleto) ================= */
 const openDods=()=>(state.dod||[]).filter(d=>!d.done&&!d.del&&d.pv!=='i'&&d.pv!=='o').sort((a,b)=>a.kad-b.kad);
-const dodFor=(f,k)=>openDods().filter(d=>norm(d.firma)===norm(f)&&(!d.k||norm(d.k)===norm(k||'')));
+const dodFor=(f,k)=>openDods().filter(d=>d.pri?norm(d.pri)===norm(f):(norm(d.firma)===norm(f)&&(!d.k||norm(d.k)===norm(k||''))));
 const dodAt=l=>{const st=locItems(l);const s=new Set();st.forEach(x=>dodFor(x.firma,x.k).forEach(d=>s.add(d)));return[...s]};
 const dodOpenTxt=n=>(n%100===1?n+' odprt dodatek':n%100===2?n+' odprta dodatka':(n%100===3||n%100===4)?n+' odprti dodatki':n+' odprtih dodatkov')+' – dodaj na paleto';
 const skat=n=>{const m=n%100;return m===1?'škatla':m===2?'škatli':(m===3||m===4)?'škatle':'škatel'};
@@ -2538,20 +2567,20 @@ function openDodSome(ids){const L=openDods().filter(d=>ids.includes(d.id));if(!L
 let dodCleaned=false;
 function dodClean(){if(dodCleaned||!isOwner()||store.mode!=='cloud')return;dodCleaned=true;const old=Date.now()-3*864e5;
   (state.dod||[]).filter(d=>d.done&&d.slika&&d.done.kad<old).slice(0,30).forEach(d=>FireStore.dodSet(d.id,{slika:null}).catch(()=>{}))}
-function dodBanner(list,lok){return list.map(d=>'<div class="dban"><div class="dh2">📌 '+t('dodAdd')+(d.firma?' – <b>'+esc(d.firma)+'</b>'+tagH(d.k):'')+'</div><div class="drow">'+(d.slika?'<img src="'+d.slika+'" alt="" data-zoom="'+d.id+'">':'')+
-  '<div><div class="dw"><b>'+esc(dodTxt(d))+'</b></div><div class="dkje">📍 '+(d.kje?esc(d.kje):'<span class="mut">'+t('dodNoWhere')+'</span>')+'</div><div class="mut">'+esc(d.ko||'?')+', '+fdt(d.kad)+'</div></div></div>'+
+function dodBanner(list,lok){return list.map(d=>'<div class="dban"><div class="dh2">📌 '+(d.pri?'Priloži na paleto <b>'+esc(d.pri)+'</b>':t('dodAdd')+(d.firma?' – <b>'+esc(d.firma)+'</b>'+tagH(d.k):''))+'</div>'+(d.pri?'<div class="dzr">+ '+esc(dodTxt(d))+' <b>'+esc(d.firma)+'</b>'+tagH(d.k)+'</div>':'')+'<div class="drow">'+(d.slika?'<img src="'+d.slika+'" alt="" data-zoom="'+d.id+'">':'')+
+  '<div>'+(d.pri?'':'<div class="dw"><b>'+esc(dodTxt(d))+'</b></div>')+'<div class="dkje">📍 '+(d.kje?esc(d.kje):'<span class="mut">'+t('dodNoWhere')+'</span>')+'</div><div class="mut">'+esc(d.ko||'?')+', '+fdt(d.kad)+'</div></div></div>'+
   (canEdit()?'<div class="dbtns"><button class="btn ded" data-doded="'+d.id+'" aria-label="Uredi">✏️</button><button class="btn dok" data-dodok="'+d.id+'"'+(lok?' data-lok="'+esc(lok)+'"':'')+'>✓ '+t('dodDone')+'</button><button class="btn ddel" data-doddel="'+d.id+'" aria-label="'+t('dodDel')+'">🗑</button></div>':'')+'</div>').join('')}
 function wireDod(el,after){
   el.querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>{const d=(state.dod||[]).find(x=>x.id===i.dataset.zoom);if(d&&d.slika)openSheet('<h2>📌 '+esc(dodTxt(d))+'</h2><img src="'+d.slika+'" style="width:100%;border-radius:12px"><button class="btn" id="xB">'+t('back')+'</button>','dodimg'),$('#xB').onclick=goBack});
   el.querySelectorAll('[data-dodok]').forEach(b=>b.onclick=()=>dodConfirm([b.dataset.dodok],b.dataset.lok,after));
-  el.querySelectorAll('[data-doded]').forEach(b=>b.onclick=()=>{const d=(state.dod||[]).find(x=>x.id===b.dataset.doded);if(!d||!canEdit())return;DF={id:d.id,firma:d.firma||'',k:d.k||'',n:d.n?String(d.n):'',opis:d.opis||'',kje:d.kje||'',slika:d.slika||'',lok:''};drawDodForm()});
+  el.querySelectorAll('[data-doded]').forEach(b=>b.onclick=()=>{const d=(state.dod||[]).find(x=>x.id===b.dataset.doded);if(!d||!canEdit())return;DF={id:d.id,pri:d.pri||'',firma:d.firma||'',k:d.k||'',n:d.n?String(d.n):'',opis:d.opis||'',kje:d.kje||'',slika:d.slika||'',lok:''};drawDodForm()});
   el.querySelectorAll('[data-doddel]').forEach(b=>b.onclick=()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent=t('dodDelQ');b.classList.add('cf');setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='🗑';b.classList.remove('cf')}},4000);return}
     const d=(state.dod||[]).find(x=>x.id===b.dataset.doddel);if(!d||!writable())return;if(d.done||d.del){toast(t('dodAlready',esc((d.done||d.del).ko||'?'),ft((d.done||d.del).kad)));return}
     store.dodSet(d.id,{del:{ko:me,kad:Date.now()}});const lg={kad:Date.now(),ko:me,tip:'dod',akc:'del',firma:d.firma,n:d.n||0,opis:d.opis||''};if(d.k)lg.k=d.k;try{doWrite([],[lg])}catch(e){}toast('🗑 '+t('dodDeleted'));if(after)after()})}
-function dodConfirm(ids,lok,after){if(!writable())return;let n=0;
+function dodConfirm(ids,lok,after,ex){if(!writable())return;let n=0;
   ids.forEach(id=>{const d=(state.dod||[]).find(x=>x.id===id);if(!d)return;if(d.done){toast(t('dodAlready',esc(d.done.ko||'?'),ft(d.done.kad)));return}
     const done={ko:me,kad:Date.now()};if(lok)done.lok=lok;store.dodSet(id,{done});n++;
-    const lg={kad:Date.now(),ko:me,tip:'dod',akc:'ok',firma:d.firma,n:d.n||0,opis:d.opis||''};if(d.k)lg.k=d.k;if(lok)lg.lok=lok;try{doWrite([],[lg])}catch(e){}});
+    const lg={kad:Date.now(),ko:me,tip:'dod',akc:'ok',firma:d.firma,n:d.n||0,opis:d.opis||''};if(d.k)lg.k=d.k;if(lok)lg.lok=lok;if(d.pri)lg.pri=d.pri;if(ex)Object.assign(lg,ex);try{doWrite([],[lg])}catch(e){}});
   if(n)toast('✓ '+t('dodDone'));if(after)after()}
 /* ================= podatki po paleti (⚖ višina/teža, 📦 karton) ================= */
 let NAK=[];const PAL_OPEN=new Set();
@@ -2847,25 +2876,31 @@ function openDodList(){const L=openDods();
 let DF=null;
 function openDodForm(firma,lok){if(!canEdit())return;DF={firma:firma||'',k:'',n:'',opis:'',kje:'',slika:'',lok:lok||''};drawDodForm()}
 function drawDodForm(){const KJE=[...new Set(['Povijalna',...(state.post.posebne||[])])];
-  openSheet('<h2>📌 '+(DF.id?'Uredi dodatek':t('dodNew'))+'</h2><label>'+t('firm')+'</label><input class="in" id="dfF" list="dfFL" value="'+esc(DF.firma)+'" autocomplete="off"><datalist id="dfFL">'+[...new Set(knownFirms())].sort((a,b)=>a.localeCompare(b)).map(f=>'<option value="'+esc(f)+'">').join('')+'</datalist>'+
+  openSheet('<h2>📌 '+(DF.id?'Uredi dodatek':t('dodNew'))+'</h2><label>'+t('firm')+((DF.zr||DF.pri)?' <span class="dfH">– čigavo je blago</span>':'')+'</label><input class="in" id="dfF" list="dfFL" value="'+esc(DF.firma)+'" autocomplete="off"><datalist id="dfFL">'+[...new Set(knownFirms())].sort((a,b)=>a.localeCompare(b)).map(f=>'<option value="'+esc(f)+'">').join('')+'</datalist>'+
     '<label>'+t('kont')+' ('+t('optional')+')</label><div class="ocs" id="dfK">'+['K1','K2','K3'].map(k=>'<button class="fc'+(DF.k===k?' on':'')+'" data-k="'+k+'">'+k+'</button>').join('')+'</div>'+
     '<label>'+t('dodWhat')+'</label><div class="add" style="margin:0"><input class="in num" id="dfN" type="number" inputmode="numeric" min="1" value="'+esc(DF.n)+'" placeholder="4" style="width:80px;flex:none"><input class="in" id="dfO" value="'+esc(DF.opis)+'" placeholder="'+t('dodOpisPh')+'" autocomplete="off"></div>'+
     '<label>📍 '+t('dodWhere')+'</label><div class="ocs" id="dfW">'+KJE.map(w=>'<button class="fc'+(DF.kje===w?' on':'')+'" data-w="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div><input class="in" id="dfWi" value="'+esc(KJE.includes(DF.kje)?'':DF.kje)+'" placeholder="'+t('dodWherePh')+'" style="margin-top:6px" autocomplete="off" oninput="DF&&(DF.kje=this.value.trim())">'+
-    '<label>'+t('dodPhoto')+' ('+t('optional')+')</label><div class="dph">'+(DF.slika?'<img src="'+DF.slika+'"><button class="fc" id="dfPx">✕</button>':'')+'<button class="fc" id="dfP">📷 '+(DF.slika?t('dodPhotoNew'):t('fCam'))+'</button></div><input type="file" id="dfPi" accept="image/*" capture="environment" hidden>'+
+    ((DF.zr||DF.pri)?'<label>➜ Gre zraven palete druge firme ('+t('optional')+')</label><div class="add" style="margin:0"><input class="in" id="dfZ" list="dfFL" value="'+esc(DF.pri||'')+'" placeholder="npr. Siemens – gre na njegovo paleto" autocomplete="off"><button class="btn" id="dfSw" type="button" style="margin:0;width:auto;padding:12px 14px" title="Zamenjaj firmi" aria-label="Zamenjaj firmi">⇄</button></div>':'<button type="button" class="dfZt" id="dfZt">➜ Gre zraven palete druge firme ▸</button>')+
+    '<label>'+t('dodPhoto')+' ('+t('optional')+')</label><div class="dph">'+(DF.busy?'<span class="imgBz">⏳ Pripravljam sliko …</span>':'')+(DF.slika?'<img src="'+DF.slika+'"><button class="fc" id="dfPx">✕</button>':'')+'<button class="fc" id="dfP">📷 '+(DF.slika?t('dodPhotoNew'):t('fCam'))+'</button></div><input type="file" id="dfPi" accept="image/*" capture="environment" hidden>'+
     '<button class="btn p" id="dfS">📌 '+t('dodSave')+'</button><button class="btn" id="dfX">'+t('cancel')+'</button>','dodform');
-  const rd=()=>{DF.firma=$('#dfF').value.trim();DF.n=$('#dfN').value;DF.opis=$('#dfO').value.trim();const wi=$('#dfWi').value.trim();if(wi)DF.kje=wi};
+  const rd=()=>{if(!$('#dfF'))return;DF.firma=$('#dfF').value.trim();if($('#dfZ'))DF.pri=$('#dfZ').value.trim();if(DF.pri&&norm(DF.pri)===norm(DF.firma))DF.pri='';DF.n=$('#dfN').value;DF.opis=$('#dfO').value.trim();const wi=$('#dfWi').value.trim();if(wi)DF.kje=wi};
+  if($('#dfZt'))$('#dfZt').onclick=()=>{rd();DF.zr=1;drawDodForm();setTimeout(()=>{const z=$('#dfZ');if(z)z.focus()},60)};
+  if($('#dfSw'))$('#dfSw').onclick=()=>{rd();const a=DF.firma;DF.firma=DF.pri||'';DF.pri=a;drawDodForm()};
   $('#sheet').querySelectorAll('#dfK [data-k]').forEach(b=>b.onclick=()=>{rd();DF.k=DF.k===b.dataset.k?'':b.dataset.k;drawDodForm()});
   $('#sheet').querySelectorAll('#dfW [data-w]').forEach(b=>b.onclick=()=>{rd();DF.kje=DF.kje===b.dataset.w?'':b.dataset.w;$('#dfWi').value='';drawDodForm()});
   $('#dfP').onclick=()=>{rd();$('#dfPi').click()};if($('#dfPx'))$('#dfPx').onclick=()=>{rd();DF.slika='';drawDodForm()};
-  $('#dfPi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await shrinkImg(f,false,900,.68);DF.slika=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});if(DF.slika.length>700000){toast(t('dodBig'));DF.slika=''}}catch(er){toast(t('error')+(er.message||er))}drawDodForm()};
+  $('#dfPi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;rd();const D=DF;D.busy=(D.busy||0)+1;D.slika='';drawDodForm();
+    const redo=()=>{if(DF===D&&sheetState.type==='dodform'&&!$('#ov').hidden){rd();drawDodForm()}};
+    imgTrack((async()=>{try{const b=await shrinkImg(f,false,900,.68);const du=x=>new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>j(fr.error||new Error('IMGFAIL'));fr.readAsDataURL(x)});
+      let u=await du(b);if(u.length>700000)u=await du(await shrinkImg(f,false,640,.6));if(u.length>700000){toast(t('dodBig'));u=''}D.slika=u}catch(er){toast(imgErr(er))}finally{D.busy=Math.max(0,(D.busy||1)-1)}redo()})())};
   $('#dfX').onclick=goBack;
-  $('#dfS').onclick=()=>{rd();if(!DF.firma){toast(t('dodNeedFirm'));$('#dfF').focus();return}if(!(+DF.n>0)&&!DF.opis){toast(t('dodNeedWhat'));return}
+  $('#dfS').onclick=async()=>{rd();if(DF.busy||IMGQ.size){const sb=$('#dfS');sb.disabled=true;sb.textContent='⏳ Pripravljam sliko …';await imgWait();if(!DF)return;rd()}if(!DF.firma){toast(t('dodNeedFirm'));$('#dfF').focus();return}if(!(+DF.n>0)&&!DF.opis){toast(t('dodNeedWhat'));return}
     if(DF.id){if(!writable())return;const old=(state.dod||[]).find(x=>x.id===DF.id);if(!old||old.done||old.del){toast('Dodatek je že zaključen');DF=null;goBack();return}
-      const o={firma:resolveName(DF.firma),n:+DF.n||0,opis:DF.opis,kje:DF.kje,k:DF.k||null,slika:DF.slika||null,ured:{ko:me,kad:Date.now()}};store.dodSet(DF.id,o);
+      const o={firma:resolveName(DF.firma),n:+DF.n||0,opis:DF.opis,kje:DF.kje,k:DF.k||null,slika:DF.slika||null,pri:DF.pri?resolveName(DF.pri):null,ured:{ko:me,kad:Date.now()}};store.dodSet(DF.id,o);
       const lg={kad:Date.now(),ko:me,tip:'dod',akc:'edit',firma:o.firma,n:o.n,opis:o.opis};if(DF.k)lg.k=DF.k;if(o.kje)lg.kje=o.kje;try{doWrite([],[lg])}catch(e){}toast('✓ Dodatek popravljen');DF=null;goBack();return}
-    const ex=dodFor(DF.firma,DF.k);
-    const save=()=>{const o={firma:resolveName(DF.firma),n:+DF.n||0,opis:DF.opis,kje:DF.kje,kad:Date.now(),ko:me};if(DF.k)o.k=DF.k;if(DF.slika)o.slika=DF.slika;
-      store.dodAdd(o);const lg={kad:Date.now(),ko:me,tip:'dod',akc:'nov',firma:o.firma,n:o.n,opis:o.opis};if(o.k)lg.k=o.k;if(o.kje)lg.kje=o.kje;try{doWrite([],[lg])}catch(e){}
+    const ex=openDods().filter(d=>norm(d.firma)===norm(DF.firma)&&(!d.k||norm(d.k)===norm(DF.k||''))&&norm(d.pri||'')===norm(DF.pri||''));
+    const save=()=>{const o={firma:resolveName(DF.firma),n:+DF.n||0,opis:DF.opis,kje:DF.kje,kad:Date.now(),ko:me};if(DF.k)o.k=DF.k;if(DF.pri)o.pri=resolveName(DF.pri);if(DF.slika)o.slika=DF.slika;
+      store.dodAdd(o);const lg={kad:Date.now(),ko:me,tip:'dod',akc:'nov',firma:o.firma,n:o.n,opis:o.opis};if(o.k)lg.k=o.k;if(o.pri)lg.pri=o.pri;if(o.kje)lg.kje=o.kje;try{doWrite([],[lg])}catch(e){}
       toast('📌 '+t('dodSaved'));DF=null;goBack()};
     if(ex.length){openSheet('<h2>⚠ '+t('dodDupT')+'</h2><p>'+t('dodDupQ',esc(resolveName(DF.firma)))+'</p>'+dodBanner(ex).replace(/<button class="btn dok"[^>]*>[^<]*<\/button>/g,'')+
         '<button class="btn" id="qSame">'+t('dodSame')+'</button><button class="btn p" id="qNew">'+t('dodNewToo')+'</button>','doddup');
@@ -3226,7 +3261,7 @@ function renderHistRows(){const el=$('#zhOut');if(!el)return;const q=norm(HPQ);c
   const row=(g)=>{const x=g.x,k=g.k,n=g.items.length,un=g.un,sum=g.items.reduce((a,y)=>a+(+y.delta||0),0);const P=PL[k]||['',''];
     const when=n>1?ft(g.items[n-1].kad)+'–'+ft(x.kad):ft(x.kad);let loc='',firm='',num='',note='',act='';
     if(k==='u'){note=t('undoFix')+': '+histText(x)}
-    else if(k==='q'){loc=x.lok?LK(x.lok):'';firm=esc(x.firma||(x.pv?posWho(x):''))+tagH(x.k);note=(x.pv?posHT(x):x.ext?'📦 Naloženo od drugod':x.akc==='ok'?'✓ '+t('dodDoneH'):x.akc==='del'?'🗑 '+t('dodDelH'):x.akc==='edit'?'✏️ Popravljeno':t('dodNewH'))+': '+esc((x.n?x.n+' ':'')+(x.opis||''))+(x.kje?' ('+esc(x.kje)+')':'')}
+    else if(k==='q'){loc=x.lok?LK(x.lok):'';firm=esc(x.firma||(x.pv?posWho(x):''))+tagH(x.k);note=(x.pv?posHT(x):x.ext?'📦 Naloženo od drugod':x.akc==='ok'?'✓ '+t('dodDoneH'):x.akc==='del'?'🗑 '+t('dodDelH'):x.akc==='edit'?'✏️ Popravljeno':t('dodNewH'))+': '+esc((x.n?x.n+' ':'')+(x.opis||''))+(x.kje?' ('+esc(x.kje)+')':'')+(x.pri?(x.opis||!x.n?'':skat(+x.n)+' ')+esc(x.firma||'')+' – zraven '+esc(x.pri):'')+(x.akc==='ok'&&x.tb?' · 🚛 '+esc(x.tb):'')}
     else if(k==='p'){firm=esc(t('fSent',fSl(x.n||0)));note=esc(x.naslov||'')+(x.za?' · ✉ '+x.za:'')}
     else{loc=k==='b'?LK(x.lok)+'<span class="zAr">→</span>'+LK(x.do):LK(x.lok);firm=fName(x.firma)+tagH(x.k)+(n>1?' <span class="zN">'+n+'×</span>':'');
       num='<span class="zD zd-'+k+'">'+(k==='b'?x.delta:sum>0?'+'+sum:'−'+Math.abs(sum))+'</span>';
@@ -3797,10 +3832,10 @@ function nkStart(firms){if(!canEdit())return;try{closeSheet(true)}catch(e){}
   NK={on:true,step:'set',F:[...new Set((firms||[]).map(curName))],i:0,sel:{},dd:{},tb:'',t0:Date.now(),q:'',left:null,why:'',whyT:'',ntf:false,za:'',hid:false};nkSave();nkRender()}
 function nkEmpty(){return !NK||(!NK.F.length&&!Object.keys(NK.sel||{}).length&&!NK.tk&&!NK.tb&&!(NK.pf||[]).length&&!NK.nal)}
 function nkHide(){if(!NK)return;if(nkEmpty()&&NK.step!=='done'){nkEnd();return}NK.hid=true;nkSave();if(isDesk()){nkChip();goPage('grid');return}const o=$('#nkOv');if(o)o.hidden=true;nkChip()}
-function nkShow(){if(!NK||!NK.on)return;NK.hid=false;nkRender()}
-function nkEnd(){nkNalRelease();NK=null;nkSave();const o=$('#nkOv');if(o)o.remove();nkChip();if(isDesk()&&DPAGE==='nak'){goPage('grid');return}try{render()}catch(e){}}
+function nkShow(){if(!NK||!NK.on)return;NK.hid=false;NK.wasP=0;nkRender()}
+function nkEnd(){nkNalRelease();NK=null;nkSave();nkUnpark();const o=$('#nkOv');if(o)o.remove();nkChip();if(isDesk()&&DPAGE==='nak'){goPage('grid');return}try{render()}catch(e){}}
 function nkChip(){let c=$('#nkChip');const show=NK&&NK.on&&NK.hid&&!nkEmpty();if(!show){if(c)c.remove();return}if(!c){c=document.createElement('div');c.id='nkChip';c.innerHTML='<button class="nkCg"></button><button class="nkCx" title="Zavrzi naklad">✕</button>';document.body.appendChild(c);c.querySelector('.nkCg').onclick=nkShow;
-    c.querySelector('.nkCx').onclick=()=>ask('Zavržem shranjeni naklad'+(NK&&NK.tb?' ('+NK.tb+')':'')+'? Na lokacijah se nič ne spremeni.',()=>{try{nkPhClear(NK&&NK.t0)}catch(e){}closeSheet(true);nkEnd()},()=>closeSheet())}c.querySelector('.nkCg').textContent='🚚 Nazaj na naklad'+(NK.F.length?' · '+NK.F[Math.min(NK.i,NK.F.length-1)]:'')}
+    c.querySelector('.nkCx').onclick=()=>ask('Zavržem shranjeni naklad'+(NK&&NK.tb?' ('+NK.tb+')':'')+'? Na lokacijah se nič ne spremeni.',()=>{try{nkPhClear(NK&&NK.t0)}catch(e){}closeSheet(true);nkEnd()},()=>closeSheet())}c.querySelector('.nkCg').textContent=nkChipTxt()}
 function nkRows(f){return firmRows(f)}
 function nkGot(f){return nkRows(f).reduce((a,r)=>{const x=NK.sel[nkKey(r.lok,r.s.firma,r.s.k)];return a+(x?Math.min(x.v,r.s.palete):0)},0)+nkExtN(f)}
 function nkExtN(f){return NK&&NK.ext&&NK.ext[f]?(+NK.ext[f].n||0):0}
@@ -3820,17 +3855,17 @@ function nkSet(o){const A=nkAvail().filter(f=>!NK.F.includes(f)),q=norm(NK.q||''
   const info=f=>{const R=nkRows(f);return R.length?pal(nkTot(f))+' · '+[...new Set(R.map(r=>r.lok))].join(', ')+(dodFor(f,'').length?' · 📌 '+dodFor(f,'').length+' dodatek':''):'ni na lokacijah'};
   const nn=NK.nal?nalById(NK.nal):null;
   const srch='<input class="in nkQ" id="nkQ" placeholder="🔍 Dodaj firmo … (npr. »gar«)" autocomplete="off" value="'+esc(NK.q||'')+'">'+(S.length?'<div class="nkSug">'+S.map(f=>'<button data-nka="'+esc(f)+'"><b>'+esc(f)+'</b><small>'+esc(info(f))+'</small></button>').join('')+'</div>':(q?'<p class="mut">Ni firme na lokacijah s tem imenom.</p>':''));
-  const rows=NK.F.length?NK.F.map((f,i)=>'<div class="nkFr"><span class="nkNo">'+(i+1)+'</span><div><b>'+esc(f)+'</b><small>'+(nkExpTxt(f)!=null?'<span class="nkExp">naročeno '+nkExpTxt(f)+'</span> · ':'')+esc(info(f))+'</small></div><span class="nkAr">'+(i?'<button data-nku="'+i+'">↑</button>':'')+(i<NK.F.length-1?'<button data-nkd="'+i+'">↓</button>':'')+'<button data-nkr="'+i+'">✕</button></span></div>').join(''):'<p class="mut">Dodaj eno ali več firm, ki gredo na ta kamion.</p>';
+  const rows=NK.F.length?NK.F.map((f,i)=>'<div class="nkFr"><span class="nkNo">'+(i+1)+'</span><div><b>'+esc(f)+'</b><small>'+(nkExpTxt(f)!=null?'<button class="nkExp nkExE" data-nkxe="'+esc(f)+'">naročeno '+nkExpTxt(f)+' ✏️</button> · ':'')+esc(info(f))+'</small></div><span class="nkAr">'+(i?'<button data-nku="'+i+'">↑</button>':'')+(i<NK.F.length-1?'<button data-nkd="'+i+'">↓</button>':'')+'<button data-nkr="'+i+'">✕</button></span></div>').join(''):'<p class="mut">Dodaj eno ali več firm, ki gredo na ta kamion.</p>';
   nkTbBuild();const tbI=nkTbHtml();
   const nF=NK.F.length,nP=pal(NK.F.reduce((a,f)=>a+nkTot(f),0)),fw=nF===1?'firma':nF<5&&nF?'firme':'firm';
   if(isDesk()){const no=nalOpen().length;
     o.innerHTML='<div class="nkW nkG"><div class="nkCol nkSc">'+(no?nkNalList():'<div class="nkLab">ČAKA NA NAKLAD</div><p class="mut">Ni kamionov, ki čakajo.</p>')+'<div class="nkLab">'+(no?'ALI ROČNO – ':'')+'DODAJ FIRMO</div>'+srch+'</div>'+
-      '<div class="nkMid nkSc"><div class="nkTi">'+(nn?nalPl(nn,true)+nalSt(nn):'<h1>🚚 Nov naklad</h1>')+'</div>'+(nn&&nn.op?'<div class="nkWb">📝 '+esc(nn.op)+'</div>':'')+'<div class="nkLab">VRSTNI RED NAKLADA'+(nn?' – pove šofer, premakni s ↑↓':'')+'</div>'+rows+'</div>'+
+      '<div class="nkMid nkSc">'+nkParkH()+'<div class="nkTi">'+(nn?nalPl(nn,true)+nalSt(nn):'<h1>🚚 Nov naklad</h1>')+'</div>'+(nn&&nn.op?'<div class="nkWb">📝 '+esc(nn.op)+'</div>':'')+'<div class="nkLab">VRSTNI RED NAKLADA'+(nn?' – pove šofer, premakni s ↑↓':'')+'</div>'+rows+'</div>'+
       '<div class="nkCol nkAct">'+tbI+'<div class="nkLab" style="margin-top:18px">SKUPAJ</div><div class="nkBigN">'+nF+'<small> '+fw+' · '+nP+'</small></div><div class="nkSp"></div>'+
       '<button class="nkBig" id="nkGo"'+(nF?'':' disabled')+'>▶ Začni naklad</button>'+(nn?'<button class="nkB2" id="nkNlX">Drug nalog</button>':'')+'<button class="nkB2" id="nkRs">↺ Poništi</button><button class="nkB2 mut" id="nkX">✕ Zapri (ostane shranjeno)</button></div></div>'}
   else o.innerHTML='<div class="nkW nkS"><div class="nkHd"><h1>🚚 '+(nn?'Naklad':'Nov naklad')+'</h1><button class="nkX" id="nkX">✕</button></div>'+
     (nn?'<div class="nlHd"><div class="nlCt">'+nalPl(nn,true)+nalSt(nn)+'</div>'+(nn.op?'<div class="nlCo">📝 '+esc(nn.op)+'</div>':'')+'<div class="nlCo">Vrstni red pove šofer – premakni s ↑↓ &nbsp;<button id="nkNlX">Drug nalog</button></div></div>':nkNalList()+(nalOpen().length?'<div class="nkLab">ALI ROČNO</div>':''))+
-    srch+'<div class="nkLab">VRSTNI RED NAKLADA</div>'+rows+tbI+
+    nkParkH()+srch+'<div class="nkLab">VRSTNI RED NAKLADA</div>'+rows+tbI+
     '<div class="nkSp"></div><button class="nkBig" id="nkGo"'+(nF?'':' disabled')+'>▶ Začni naklad<small>'+nF+' '+fw+' · '+nP+'</small></button><button class="nkB2" id="nkRs">↺ Poništi in začni znova</button></div>';
   const Q=$('#nkQ');Q.oninput=()=>{NK.q=Q.value;const p=Q.selectionStart;nkSet(o);const n=$('#nkQ');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
   Q.onkeydown=e=>{if(e.key==='Enter'&&S.length){NK.F.push(S[0]);NK.q='';nkSave();nkSet(o);$('#nkQ').focus()}};
@@ -3838,7 +3873,7 @@ function nkSet(o){const A=nkAvail().filter(f=>!NK.F.includes(f)),q=norm(NK.q||''
   const mv=(i,j)=>{const x=NK.F[i];NK.F[i]=NK.F[j];NK.F[j]=x;nkSave();nkSet(o)};
   o.querySelectorAll('[data-nku]').forEach(b=>b.onclick=()=>mv(+b.dataset.nku,+b.dataset.nku-1));o.querySelectorAll('[data-nkd]').forEach(b=>b.onclick=()=>mv(+b.dataset.nkd,+b.dataset.nkd+1));
   o.querySelectorAll('[data-nkr]').forEach(b=>b.onclick=()=>{NK.F.splice(+b.dataset.nkr,1);nkSave();nkSet(o)});
-  nkTbBind(o);if($('#nkRs'))$('#nkRs').onclick=nkReset;
+  nkTbBind(o);nkXeBind(o);if($('#nkRs'))$('#nkRs').onclick=nkReset;
   o.querySelectorAll('[data-nkn]').forEach(b=>b.onclick=()=>nkPickNal(b.dataset.nkn));if($('#nkNlX'))$('#nkNlX').onclick=()=>{NK.nal='';NK.exp=null;NK.F=[];NK.tb='';nkSave();nkRender()};
   $('#nkX').onclick=nkHide;$('#nkGo').onclick=()=>{if(!NK.F.length)return;if(NK.nal){const n=nalById(NK.nal);if(n&&n.st!=='n'&&n.st!=='x'){store.nalSet(NK.nal,{st:'v',vk:me||'',vt:Date.now()});NK.vSet=true}}else nkAutoNal();NK.step='load';NK.i=0;nkSave();nkRender()}}
 function nkCancel(){const o=$('#nkOv');const has=Object.keys(NK.sel).length;if(!has||NK.step==='set'){nkEnd();return}
@@ -3851,31 +3886,30 @@ function nkCard(f,r){const s=r.s,k=nkKey(r.lok,s.firma,s.k),x=NK.sel[k],on=!!x,t
     '<div class="nkP">'+(on&&x.v<s.palete?'<b>'+x.v+'</b> od '+s.palete+' '+(s.palete===1?'palete':'palet'):pal(s.palete))+(s.dup?' · '+s.dup+' dvojnih':'')+'</div>'+
     (hasPd?'<div class="nkPd">'+pd.map((e,j)=>e&&e.kad?(j+1)+'. '+esc(palLine(e,tr)):'').filter(Boolean).slice(0,6).join('<br>')+(pd.length>6?'<br>…':'')+'</div>':'')+
     (oth.length?'<div class="nkWn">⚠ Na tej lokaciji je tudi '+oth.map(y=>esc(curName(y.firma))+(y.k?' '+esc(y.k):'')+' ('+y.palete+')').join(', ')+' – pazi na prave palete</div>':'')+
-    (miss?'<button class="nkMs" data-nkpe="'+esc(r.lok)+'|'+esc(s.firma)+'|'+esc(s.k||'')+'">✏️ Manjkajo podatki palet – vpiši</button>':'')+
+    (nkAv(r)<s.palete?'<div class="nkWn">⏸ '+(s.palete-nkAv(r))+' rezervirano za odložen naklad'+(NKP&&NKP.tk?' '+esc(NKP.tk):'')+'</div>':'')+(miss?'<button class="nkMs" data-nkpe="'+esc(r.lok)+'|'+esc(s.firma)+'|'+esc(s.k||'')+'">✏️ Manjkajo podatki palet – vpiši</button>':'')+
     (on&&s.palete>1?'<div class="nkQy"><button data-nkm="'+esc(k)+'">−</button><span>'+x.v+'</span><button data-nkp="'+esc(k)+'">+</button><span class="nkQq">'+[1,2,5].filter(n=>n<s.palete).map(n=>'<button data-nkq="'+esc(k)+'|'+n+'" class="'+(x.v===n?'on':'')+'">'+n+'</button>').join('')+'<button data-nkq="'+esc(k)+'|'+s.palete+'" class="'+(x.v>=s.palete?'on':'')+'">vse</button></span>'+(hasPd&&x.v<s.palete?'<span class="nkPk">'+pd.map((e,j)=>'<button data-nkpk="'+esc(k)+'|'+j+'" class="'+((x.pk||[]).includes(j)?'on':'')+'">'+(j+1)+'</button>').join('')+'</span>':'')+'</div>':'')+
     '</div></div>';return h}
 function nkLoad(o){const f=NK.F[NK.i];if(!f){NK.step='sum';return nkRender()}const R=nkRows(f),D=dodFor(f,''),got=nkGot(f),tot=nkTot(f),pc=tot?Math.round(got/tot*100):0,last=NK.i>=NK.F.length-1;
   const chips=NK.F.map((g,i)=>'<span class="nkCh'+(i<NK.i?' ok':i===NK.i?' on':'')+'" data-nkg="'+i+'">'+(i<NK.i?'✓ ':i===NK.i?'▶ ':'')+esc(g)+(isDesk()?'<small>'+nkGot(g)+'/'+nkTot(g)+'</small>':'')+'</span>').join('');
-  const cards=(R.length?R.map(r=>nkCard(f,r)).join(''):'<p class="mut">Ta firma ni na nobeni lokaciji.</p>')+nkExtCard(f)+D.map(d=>'<div class="nkD'+(NK.dd[d.id]?' done':'')+'" data-nkdd="'+d.id+'"><div class="nkCb">'+(NK.dd[d.id]?'✓':'')+'</div><div><b>📌 Dodatek iz pisarne</b><div class="nkPd">'+esc(dodTxt(d))+(d.kje?' · '+esc(d.kje):'')+'</div></div></div>').join('');
+  const cards=(R.length?R.map(r=>nkCard(f,r)).join(''):'<p class="mut">Ta firma ni na nobeni lokaciji.</p>')+nkExtCard(f)+(nkPhN(f)||NK_BUSY[f]?'<div class="nkPhS">'+nkThumbs(f)+'</div>':'')+D.map(d=>'<div class="nkD'+(NK.dd[d.id]?' done':'')+'" data-nkdd="'+d.id+'"><div class="nkCb">'+(NK.dd[d.id]?'✓':'')+'</div><div><b>📌 '+(d.pri?'+ '+esc(dodTxt(d))+' '+esc(d.firma)+' – priloži':'Dodatek iz pisarne')+'</b><div class="nkPd">'+(d.pri?'zraven palete '+esc(f):esc(dodTxt(d)))+(d.kje?' · '+esc(d.kje):'')+'</div></div></div>').join('');
   const nFo=nkPhN(f);
   const nxt=last?'Pregled kamiona ▶':'Naprej: '+esc(NK.F[NK.i+1])+' ▶';
   if(isDesk()){o.innerHTML='<div class="nkW nkG"><div class="nkCol"><div class="nkLab">KAMION'+(NK.tb?' · '+esc(NK.tb):'')+'</div><div class="nkChV">'+chips+'</div><div class="nkLab" style="margin-top:18px">SKUPAJ IZBRANO</div><div class="nkBigN">'+NK.F.reduce((a,g)=>a+nkGot(g),0)+'<small> / '+pal(NK.F.reduce((a,g)=>a+nkTot(g),0))+'</small></div></div>'+
-      '<div class="nkMid"><div class="nkTi"><h1>'+esc(f)+'</h1><div class="nkBar"><i style="width:'+pc+'%"></i></div><b>Izbrano '+got+' / '+tot+(nkExpTxt(f)!=null?' · <span class="nkExp">naročeno '+nkExpTxt(f)+'</span>':'')+'</b></div><div class="nkGrid">'+cards+'</div></div>'+
+      '<div class="nkMid"><div class="nkTi"><h1>'+esc(f)+'</h1><div class="nkBar"><i style="width:'+pc+'%"></i></div><b>Izbrano '+got+' / '+tot+(nkExpTxt(f)!=null?' · <button class="nkExp nkExE" data-nkxe="'+esc(f)+'">naročeno '+nkExpTxt(f)+' ✏️</button>':'')+'</b></div><div class="nkGrid">'+cards+'</div></div>'+
       '<div class="nkCol nkAct"><div class="nkLab">DEJANJA</div><button class="nkB2" id="nkFo">📷 Slike'+(nFo?' ('+nFo+')':'')+'</button><button class="nkBig" id="nkNx">'+nxt+'</button><div class="nkSp"></div>'+(NK.i?'<button class="nkB2" id="nkBk">← Prejšnja firma</button>':'<button class="nkB2" id="nkBk">← Firme</button>')+'<button class="nkB2 mut" id="nkX">✕ Prekini naklad</button></div></div>'}
-  else o.innerHTML='<div class="nkW"><div class="nkChs">'+chips+'<button class="nkX" id="nkX">✕</button></div><h1 class="nkF">'+esc(f)+'</h1><div class="nkPr"><div class="nkBar"><i style="width:'+pc+'%"></i></div><b>Izbrano '+got+' / '+tot+(nkExpTxt(f)!=null?' · <span class="nkExp">naročeno '+nkExpTxt(f)+'</span>':'')+'</b></div>'+cards+
+  else o.innerHTML='<div class="nkW"><div class="nkChs">'+chips+'<button class="nkX" id="nkX">✕</button></div><h1 class="nkF">'+esc(f)+'</h1><div class="nkPr"><div class="nkBar"><i style="width:'+pc+'%"></i></div><b>Izbrano '+got+' / '+tot+(nkExpTxt(f)!=null?' · <button class="nkExp nkExE" data-nkxe="'+esc(f)+'">naročeno '+nkExpTxt(f)+' ✏️</button>':'')+'</b></div>'+cards+
     '<div class="nkSp"></div><div class="nkBt"><button class="nkB2" id="nkBk">←</button><button class="nkB2" id="nkFo">📷'+(nFo?' '+nFo:'')+'</button><button class="nkBig" id="nkNx">'+nxt+'</button></div></div>';
   const R2=()=>{nkSave();nkLoad(o)};const rowOf=k=>R.find(r=>nkKey(r.lok,r.s.firma,r.s.k)===k);
-  o.querySelectorAll('[data-nkc]').forEach(c=>c.onclick=e=>{if(e.target.closest('button'))return;const k=c.dataset.nkc,r=rowOf(k);if(!r)return;if(NK.sel[k])delete NK.sel[k];else NK.sel[k]={v:r.s.palete,pk:[]};R2()});
-  o.querySelectorAll('[data-nkm],[data-nkp]').forEach(b=>b.onclick=()=>{const k=b.dataset.nkm||b.dataset.nkp,r=rowOf(k),x=NK.sel[k];if(!r||!x)return;x.v=Math.max(1,Math.min(r.s.palete,x.v+(b.dataset.nkm?-1:1)));x.pk=[];R2()});
+  o.querySelectorAll('[data-nkc]').forEach(c=>c.onclick=e=>{if(e.target.closest('button'))return;const k=c.dataset.nkc,r=rowOf(k);if(!r)return;if(NK.sel[k])delete NK.sel[k];else {const av=nkAv(r);if(av<1){toast('⏸ Te palete so rezervirane za odložen naklad');return}NK.sel[k]={v:av,pk:[]}}R2()});
+  o.querySelectorAll('[data-nkm],[data-nkp]').forEach(b=>b.onclick=()=>{const k=b.dataset.nkm||b.dataset.nkp,r=rowOf(k),x=NK.sel[k];if(!r||!x)return;x.v=Math.max(1,Math.min(nkAv(r),x.v+(b.dataset.nkm?-1:1)));x.pk=[];R2()});
   o.querySelectorAll('[data-nkpk]').forEach(b=>b.onclick=()=>{const [k,j]=[b.dataset.nkpk.slice(0,b.dataset.nkpk.lastIndexOf('|')),+b.dataset.nkpk.split('|').pop()];const x=NK.sel[k];if(!x)return;x.pk=x.pk||[];const i=x.pk.indexOf(j);if(i>=0)x.pk.splice(i,1);else x.pk.push(j);if(x.pk.length)x.v=x.pk.length;R2()});
   nkExtBind(o,f,R2);
   o.querySelectorAll('[data-nkdd]').forEach(c=>c.onclick=()=>{const id=c.dataset.nkdd;if(NK.dd[id])delete NK.dd[id];else NK.dd[id]=true;R2()});
   o.querySelectorAll('[data-nkpe]').forEach(b=>b.onclick=()=>{const [l,ff,kk]=b.dataset.nkpe.split('|');nkHide();openPalEd(l,ff,kk)});
   o.querySelectorAll('[data-nkg]').forEach(c=>c.onclick=()=>{NK.i=+c.dataset.nkg;R2()});
-  o.querySelectorAll('[data-nkq]').forEach(b=>b.onclick=()=>{const v=b.dataset.nkq,k=v.slice(0,v.lastIndexOf('|')),n=+v.split('|').pop(),r=rowOf(k),x=NK.sel[k];if(!r||!x)return;x.v=Math.max(1,Math.min(r.s.palete,n));x.pk=[];R2()});
-  $('#nkFo').onclick=()=>nkCam(f);
-  $('#nkNx').onclick=()=>{if(nkGot(f)>0){NK.fin=NK.i;nkSave();nkFinModal(o,f,last);return}if(last){NK.step='sum';nkSave();nkRender()}else{NK.i++;R2()}};
-  if(NK.fin===NK.i&&nkGot(f)>0)nkFinModal(o,f,last);
+  o.querySelectorAll('[data-nkq]').forEach(b=>b.onclick=()=>{const v=b.dataset.nkq,k=v.slice(0,v.lastIndexOf('|')),n=+v.split('|').pop(),r=rowOf(k),x=NK.sel[k];if(!r||!x)return;x.v=Math.max(1,Math.min(nkAv(r),n));x.pk=[];R2()});
+  $('#nkFo').onclick=()=>nkCam(f);if(NK_BUSY[f])$('#nkFo').textContent='⏳'+(isDesk()?' Pripravljam sliko …':'');
+  $('#nkNx').onclick=()=>{NK.fin=null;if(last){NK.step='sum';nkSave();nkRender()}else{NK.i++;R2()}};nkXeBind(o);nkCamBind(o);
   $('#nkBk').onclick=()=>{if(NK.i){NK.i--;R2()}else{NK.step='set';nkSave();nkRender()}};$('#nkX').onclick=isDesk()?nkCancel:nkHide}
 function nkExtCard(f){return '';/* v66: »od drugod« za zdaj izklopljeno – roba gre na lokacijo Rampa */const e=NK.ext&&NK.ext[f];
   if(e)return '<div class="nkD nkE done"><div class="nkCb">✓</div><div style="flex:1"><b>📦 Od drugod: '+esc(pal(e.n))+'</b><div class="nkPd">'+esc(e.kje||'')+'</div></div><button class="nkMs" data-nkxr="1">✕ Odstrani</button></div>';
@@ -3889,16 +3923,16 @@ function nkExtBind(o,f,R2){const q=x=>o.querySelector(x);
   o.querySelectorAll('[data-nkxk]').forEach(b=>b.onclick=()=>{NK.exk=b.dataset.nkxk;R2();if(NK.exk==='*')setTimeout(()=>{const e=$('#nkEk');e&&e.focus()},30)});
   if(q('[data-nkxc]'))q('[data-nkxc]').onclick=()=>{NK.exf='';R2()};
   if(q('[data-nkxs]'))q('[data-nkxs]').onclick=()=>{const n=+NK.exn||0,k=NK.exk==='*'?'':NK.exk;if(!n){toast('Vpiši število palet');return}if(!k){toast('Izberi, od kod');return}NK.ext=NK.ext||{};NK.ext[f]={n,kje:k};NK.exf='';R2()}}
-function nkLeft(){const L=[];NK.F.forEach(f=>nkRows(f).forEach(r=>{const x=NK.sel[nkKey(r.lok,r.s.firma,r.s.k)];const v=x?Math.min(x.v,r.s.palete):0;if(v<r.s.palete)L.push({f,lok:r.lok,k:r.s.k,n:r.s.palete-v})}));return L}
+function nkLeft(){const L=[];NK.F.forEach(f=>nkRows(f).forEach(r=>{const x=NK.sel[nkKey(r.lok,r.s.firma,r.s.k)];const v=x?Math.min(x.v,r.s.palete):0,rz=r.s.palete-nkAv(r);if(v+rz<r.s.palete)L.push({f,lok:r.lok,k:r.s.k,n:r.s.palete-v-rz})}));return L}
 function nkSum(o){const L=nkLeft(),tot=NK.F.reduce((a,f)=>a+nkGot(f),0),nFo=(NK.pf||[]).length;
   const WHY=[['nk','za naslednji kamion'],['pr','ni prostora'],['dr','drugo']];const Dm=nkDiffs();const need=(L.length||Dm.length)&&!NK.why;
   const D=state.post.dir||[];const rc=msgOn()&&myMid?(msgAdm()?D.filter(d=>d.msg&&d.id!==myMid):D.filter(d=>d.adm&&d.id!==myMid)):[];
-  let h='<div class="nkSum">'+NK.F.map(f=>{const d=dodFor(f,'').filter(x=>NK.dd[x.id]).length;const ex=nkExpTxt(f);return '<div><span>'+esc(f)+(d?' + 📌 '+d:'')+(nkExtN(f)?' <span class="mut">(📦 '+nkExtN(f)+' od drugod)</span>':'')+(nkPhN(f)?' <span class="nkPhC">📷 '+nkPhN(f)+'</span>':'')+'</span><b'+(ex!=null&&ex!==nkGot(f)?' class="nkDf"':'')+'>'+nkGot(f)+(ex!=null?' / '+ex:'')+'</b></div>'}).join('')+'<div><span>Skupaj</span><span>'+pal(tot)+'</span></div></div>';
+  let h='<div class="nkSum">'+NK.F.map(f=>{const d=dodFor(f,'').filter(x=>NK.dd[x.id]).length;const ex=nkExpTxt(f);return '<div><span>'+esc(f)+(d?' + 📌 '+dodFor(f,'').filter(x=>NK.dd[x.id]).map(x=>esc(dodTxt(x)+(x.pri?' '+x.firma:''))).join(', '):'')+(nkExtN(f)?' <span class="mut">(📦 '+nkExtN(f)+' od drugod)</span>':'')+(nkPhN(f)?' <span class="nkPhC">📷 '+nkPhN(f)+'</span>':'')+'</span><b'+(ex!=null&&ex!==nkGot(f)?' class="nkDf"':'')+'>'+nkGot(f)+(ex!=null?' / '+ex:'')+'</b></div>'}).join('')+'<div><span>Skupaj</span><span>'+pal(tot)+'</span></div></div>';
   if(L.length){h+='<div class="nkWb">⚠ Na lokacijah je ostalo še:<br>'+L.map(x=>esc(x.f)+(x.k?' '+esc(x.k):'')+' · '+esc(x.lok)+' · '+pal(x.n)).join('<br>')+'</div>';
     h+='<div class="nk2"><button class="nkB2" id="nkAll">Naloži tudi to</button><button class="nkB2'+(NK.why?' on':'')+'" id="nkStay">Ne, ostane</button></div>';
     if(NK.why||NK.stay){h+='<div class="nkLab">ZAKAJ OSTANE?</div><div class="nkWhy">'+WHY.map(([k,l])=>'<button data-nkw="'+k+'" class="'+(NK.why===k?'on':'')+'">'+l+'</button>').join('')+'</div>'+(NK.why==='dr'?'<input class="in" id="nkWt" placeholder="Kratko pojasnilo" value="'+esc(NK.whyT||'')+'">':'');
       if(rc.length)h+='<label class="nkNt"><input type="checkbox" id="nkNt"'+(NK.ntf?' checked':'')+'> ✉ Obvesti</label>'+(NK.ntf?'<select class="in" id="nkZa">'+(msgAdm()?'<option value="*">Vsi</option>':'')+rc.map(d=>'<option value="'+esc(d.id)+'"'+(NK.za===d.id?' selected':'')+'>'+esc(d.ime)+'</option>').join('')+'</select>':'')}}
-  if(Dm.length){h+='<div class="nkWb">⚠ Razlika z nalogom:<br>'+Dm.map(x=>esc(x.f)+': naloženo '+x.g+' / naročeno '+x.e).join('<br>')+'</div>';
+  if(Dm.length){h+='<div class="nkWb">⚠ Razlika z nalogom:<br>'+Dm.map(x=>esc(x.f)+': naloženo '+x.g+' / naročeno '+x.e+' <button class="nkExE" data-nkxe="'+esc(x.f)+'">✏️ popravi naročeno</button>').join('<br>')+'</div>';
     if(!(L.length&&(NK.why||NK.stay)))h+='<div class="nkLab">ZAKAJ?</div><div class="nkWhy">'+WHY.map(([k,l])=>'<button data-nkw="'+k+'" class="'+(NK.why===k?'on':'')+'">'+l+'</button>').join('')+'</div>'+(NK.why==='dr'?'<input class="in" id="nkWt" placeholder="Kratko pojasnilo" value="'+esc(NK.whyT||'')+'">':'')}
   if(!tot&&!L.length)h+='<p class="mut">Nič ni izbrano.</p>';
   h+='<div class="nkLab">ZAKLJUČNA SLIKA KAMIONA (neobvezno)</div>'+nkThumbs('_k');
@@ -3907,13 +3941,13 @@ function nkSum(o){const L=nkLeft(),tot=NK.F.reduce((a,f)=>a+nkGot(f),0),nFo=(NK.
     o.innerHTML='<div class="nkW nkG"><div class="nkCol"><div class="nkLab">KAMION</div>'+(nn?'<div>'+nalPl(nn,true)+'</div>':'')+'<div style="font-size:17px;font-weight:700">🚛 '+(NK.tb?esc(NK.tb):'<span class="mut">brez tablice</span>')+'</div>'+(nn&&nn.op?'<div class="mut">📝 '+esc(nn.op)+'</div>':'')+'<div class="nkLab" style="margin-top:14px">SLIKE</div><div>📷 '+fo+'</div></div>'+
       '<div class="nkMid nkSc"><div class="nkTi"><h1>✓ Pregled kamiona</h1></div>'+h+'</div><div class="nkCol nkAct"><div class="nkLab">DEJANJA</div><div class="nkSp"></div>'+okB+bkB+'</div></div>'}
   else o.innerHTML='<div class="nkW nkS"><div class="nkHd"><h1>✓ Pregled kamiona</h1></div>'+h+'<div class="nkFr2"><span>🚛 '+(NK.tb?esc(NK.tb):'<span class="mut">brez tablice</span>')+'</span><span class="mut">📷 '+fo+'</span></div><div class="nkSp"></div><div class="nkBt">'+bkB+okB+'</div></div>';const R2=()=>{nkSave();nkSum(o)};
-  if($('#nkAll'))$('#nkAll').onclick=()=>{NK.F.forEach(f=>nkRows(f).forEach(r=>{NK.sel[nkKey(r.lok,r.s.firma,r.s.k)]={v:r.s.palete,pk:[]}}));NK.why='';NK.stay=false;R2()};
+  if($('#nkAll'))$('#nkAll').onclick=()=>{NK.F.forEach(f=>nkRows(f).forEach(r=>{{const av=nkAv(r);if(av>0)NK.sel[nkKey(r.lok,r.s.firma,r.s.k)]={v:av,pk:[]}}}));NK.why='';NK.stay=false;R2()};
   if($('#nkStay'))$('#nkStay').onclick=()=>{NK.stay=true;R2()};
   o.querySelectorAll('[data-nkw]').forEach(b=>b.onclick=()=>{NK.why=b.dataset.nkw;R2()});
   if($('#nkWt'))$('#nkWt').oninput=e=>{NK.whyT=e.target.value.slice(0,120);nkSave()};
   if($('#nkNt'))$('#nkNt').onchange=e=>{NK.ntf=e.target.checked;if(NK.ntf&&!NK.za)NK.za=msgAdm()?'*':(rc[0]||{}).id||'';R2()};
   if($('#nkZa'))$('#nkZa').onchange=e=>{NK.za=e.target.value;nkSave()};
-  nkCamBind(o);$('#nkBk').onclick=()=>{NK.step='load';NK.i=NK.F.length-1;NK.fin=null;nkSave();nkRender()};$('#nkOk').onclick=nkCommit}
+  nkCamBind(o);$('#nkBk').onclick=()=>{NK.step='load';NK.i=NK.F.length-1;NK.fin=null;nkSave();nkRender()};nkXeBind(o);$('#nkOk').onclick=async()=>{if(IMGQ.size){const b=$('#nkOk');b.disabled=true;b.textContent='⏳ Pripravljam slike …';await imgWait()}nkCommit()}}
 function nkCommit(){if(!writable())return;const kad=Date.now(),tr='tr'+NK.t0.toString(36),ch=[],logs=[],firstLok={};const L=nkLeft();
   const gotM={};NK.F.forEach(f=>{gotM[f]=nkGot(f)});const Dm=nkDiffs();
   const wl=NK.why==='nk'?'za naslednji kamion':NK.why==='pr'?'ni prostora':NK.why==='dr'?(NK.whyT||'drugo'):'';
@@ -3924,20 +3958,20 @@ function nkCommit(){if(!writable())return;const kad=Date.now(),tr='tr'+NK.t0.toS
   let exT=0;NK.F.forEach(f=>{const e=NK.ext&&NK.ext[f];if(!e||!e.n)return;exT+=e.n;const l={kad,ko:me,tip:'dod',akc:'ok',ext:1,firma:f,n:e.n,opis:'pal. od drugod',kje:e.kje,tr};if(NK.tb)l.tb=NK.tb;logs.push(l)});
   if(!logs.length){toast('Nič ni izbrano');return}
   NAK=[];const ok=doWrite(ch,logs);const M=NAK.slice();NAK=[];if(!ok)return;ch.forEach(c=>{try{flash(c.lok)}catch(e){}});
-  if(NK.nal){try{store.nalSet(NK.nal,{st:'n',nt:kad,nl:gotM,tr,vk:me||'',why:Dm.length?wl:'',pgC:'',...(NK.auto?{tb:NK.tk||'',tp:NK.tp||'',pr:NK.tv||''}:{})})}catch(e){}}
-  const dd=Object.keys(NK.dd);if(dd.length){try{dodConfirm(dd,Object.values(firstLok)[0]||'')}catch(e){}}
+  if(NK.nal){try{store.nalSet(NK.nal,{st:'n',nt:kad,nl:gotM,tr,vk:me||'',why:Dm.length?wl:'',pgC:'',...nkNalUpd()})}catch(e){}}
+  const dd=Object.keys(NK.dd);if(dd.length){try{dodConfirm(dd,Object.values(firstLok)[0]||'',null,NK.tb?{tr,tb:NK.tb}:{tr})}catch(e){}}
   if(L.length&&NK.ntf&&NK.za&&store.mode==='cloud'){try{FireStore.msgSend({od:myMid,odIme:me,za:[NK.za],txt:'🚚 Naklad '+NK.F.join(', ')+(NK.tb?' ('+NK.tb+')':'')+': ostalo '+L.map(x=>x.f+' '+x.lok+' ('+x.n+')').join(', ')+' – '+wl,pom:false,kad:Date.now(),brano:{}}).catch(()=>{})}catch(e){}}
   nkTbRemember();NK.step='done';NK.res={pf:(NK.pf||[]).slice(),tb:NK.tb,got:gotM,tot:logs.reduce((a,l)=>a-(l.tip?0:l.delta),0)+exT,F:NK.F.slice(),M};nkSave();nkRender()}
 function nkDone(o){const r=NK.res||{tot:0,F:[],M:[]};const np=(r.pf||[]).length,nk=(r.pf||[]).filter(x=>x.f==='_k').length;
   const pv=['NAKLAD'+(r.tb?' · '+r.tb:''),...r.F.map(f=>'🚚 '+f+': '+pal((r.got||{})[f]||0)),'Skupaj: '+pal(r.tot),np?'📷 '+np+' '+(np===1?'slika':np<5?'slike':'slik')+(nk?' ('+nk+' kamion)':''):'📷 brez slik'];
-  o.innerHTML='<div class="nkW nkS"><div class="nkOkI">✓</div><h1 style="text-align:center">Naklad zapisan</h1><p class="mut" style="text-align:center;font-size:16px">'+esc(r.F.join(', '))+' · '+pal(r.tot)+'</p>'+
+  o.innerHTML='<div class="nkW nkS">'+nkParkH()+'<div class="nkOkI">✓</div><h1 style="text-align:center">Naklad zapisan</h1><p class="mut" style="text-align:center;font-size:16px">'+esc(r.F.join(', '))+' · '+pal(r.tot)+'</p>'+
   '<div class="nkLab">MAIL (EN ZA CEL KAMION)</div><div class="nkMlP">'+pv.map(esc).join('<br>')+'</div><div class="nkSp"></div>'+
-  '<button class="nkBig" id="nkMg">✉ Pošlji mail s slikami</button><button class="nkB2" id="nkLt">Pošljem kasneje (iz Slike)</button>'+
+  '<button class="nkBig" id="nkMg">'+(np?'✉ Pošlji mail s slikami':'✉ Pošlji mail (brez slik)')+'</button><button class="nkB2" id="nkLt">Pošljem kasneje (iz Slike)</button>'+
   (r.M&&r.M.length?'<button class="nkB2" id="nkMl">✉️ Obvesti pisarno o ostanku</button>':'')+'<button class="nkB2 mut" id="nkCl">Zapri brez maila</button></div>';
   $('#nkMg').onclick=()=>nkMailGo();
   $('#nkLt').onclick=async()=>{const t0=NK.t0;try{await nkPhTx('m','readwrite',s=>s.put({id:'n'+t0,tb:r.tb||'',firms:r.F.slice(),pf:(r.pf||[]).map(x=>x.id),t:Date.now()}))}catch(e){}toast('📷 Shranjeno – pošlješ iz Slike');nkEnd()};
   if($('#nkMl'))$('#nkMl').onclick=()=>{const M=r.M;nkEnd();openNakMail(M,null)};$('#nkCl').onclick=()=>{nkPhClear(NK.t0);nkEnd()}}
-setTimeout(()=>{try{const s=LS.get('lk_nk',null);if(s&&s.on&&s.step!=='done'){NK=s;NK.hid=true;if(nkEmpty()){NK=null;nkSave()}nkChip()}}catch(e){}},1500);
+setTimeout(()=>{try{const s=LS.get('lk_nk',null);if(s&&s.on&&s.step!=='done'&&!NK){NK=s;NK.hid=true;if(nkEmpty()){NK=null;nkSave()}nkChip()}}catch(e){}},1500);
 function fotoNote(g){try{const F=state.hist.filter(x=>x.tip==='foto'&&Math.abs(x.kad-g.kad)<4*3600e3&&(!x.firme||x.firme.some(f=>norm(f)===norm(g.f))));if(!F.length)return '';return '<div class="mut">📷 slike poslane '+F.map(x=>ft(x.kad)+' ('+(x.n||'?')+')').join(', ')+'</div>'}catch(e){return ''}}
 /* ================= kontrola stanja ================= */
 state.kon=state.kon||{};
@@ -4097,7 +4131,7 @@ function renderNalPage(){const el=$('#dPage');if(!el)return;el.innerHTML='<div c
 function renderNal(box,page){if(!box)return;const q=x=>box.querySelector(x);const F=NAL.F;
   const row=(x,i)=>'<div class="nlIt"><span class="nlNo">'+(i+1)+'</span><b>'+esc(x.f)+'</b><input class="in nlN" type="number" inputmode="numeric" min="1" data-nln="'+i+'" value="'+esc(x.n)+'"><span class="nlLb" data-nll="'+i+'">'+nalLab(x,1)+'</span><button class="nlRm" data-nlr="'+i+'" title="Odstrani">✕</button></div>';
   const form='<div class="nlBox"><h3>'+(NAL.ed?'Uredi nalog':'Nov nalog')+'</h3>'+
-    '<div class="nlTbR"><div><label class="nlL">Tablica</label><input class="in nlTb" id="nlTb" placeholder="LJ CE-001" value="'+esc(NAL.tb)+'" autocomplete="off"></div><div><label class="nlL">Država</label><input class="in nlDrI" id="nlDr" placeholder="SLO" maxlength="3" value="'+esc(NAL.dr||'')+'" autocomplete="off" title="Oznaka države (neobvezno), npr. SLO, RO, MD"></div><div><label class="nlL">Prikolica (neobvezno)</label><input class="in nlTb" id="nlTp" placeholder="LJ 12-PRK" value="'+esc(NAL.tp||'')+'" autocomplete="off"></div></div>'+
+    '<div class="nlTbR"><div><label class="nlL">Tablica</label><input class="in nlTb" id="nlTb" placeholder="LJ CE-001" value="'+esc(NAL.tb)+'" autocomplete="off"></div><div><label class="nlL">Država</label><input class="in nlDrI" id="nlDr" placeholder="SLO" maxlength="3" value="'+esc(NAL.dr||'')+'" autocomplete="off" title="Oznaka države (neobvezno), npr. SLO, RO, MD"></div><div><label class="nlL">Prikolica (neobvezno)</label><input class="in nlTb" id="nlTp" placeholder="LJ 12-PRK" value="'+esc(NAL.tp||'')+'" autocomplete="off"></div></div><div class="vozS" id="nlVs"></div>'+
     '<label class="nlL">Dodaj firmo</label><div class="nlAdd"><input class="in" id="nlQ" placeholder="Vpiši firmo …" value="'+esc(NAL.qf)+'" autocomplete="off"><input class="in nlN" id="nlQn" type="number" inputmode="numeric" min="1" placeholder="pal" value="'+esc(NAL.qn)+'"><button class="rpB p" id="nlQa">+ Dodaj</button></div><div class="nlQi" id="nlQi"></div><div class="nlSg" id="nlSg"></div>'+
     '<div class="nlList">'+(F.length?F.map(row).join('')+'<div class="nlTot">Skupaj: '+pal(F.reduce((a,x)=>a+(+x.n||0),0))+'</div>':'<p class="mut">Še ni dodanih firm.</p>')+'</div>'+
     '<label class="nlL">Prevoznik (neobvezno)</label><input class="in" id="nlPr" value="'+esc(NAL.pr)+'" placeholder="npr. Intereuropa" autocomplete="off">'+
@@ -4127,6 +4161,9 @@ function renderNal(box,page){if(!box)return;const q=x=>box.querySelector(x);cons
   q('#nlTp').oninput=e=>{NAL.tp=e.target.value.toUpperCase().slice(0,20)};q('#nlTp').onblur=e=>{e.target.value=NAL.tp||''};
   q('#nlTb').addEventListener('change',()=>{try{const m=nkTbMem()[nkPlN(NAL.tb)];if(m){if(!NAL.tp&&m.p){NAL.tp=m.p;q('#nlTp').value=m.p}if(!NAL.pr&&m.v){NAL.pr=m.v;q('#nlPr').value=m.v}}}catch(e){}});
   q('#nlDr').oninput=e=>{NAL.dr=e.target.value.toUpperCase().replace(/[^A-ZČŠŽ]/g,'').slice(0,3);e.target.value=NAL.dr};
+  {const vs=q('#nlVs');const fillN=(x,force)=>{[['tp',x.p,'#nlTp'],['pr',x.v,'#nlPr'],['dr',x.d,'#nlDr']].forEach(([k,v,id])=>{if(v&&(force||!NAL[k])){NAL[k]=v;const e=q(id);if(e)e.value=v}});if(force&&x.k){NAL.tb=x.k;q('#nlTb').value=x.k}};
+   const upV=()=>{const M=vozMem(),T=nkPlN(NAL.tb);if(T&&M[T])fillN(M[T],false);if(vs){vs.innerHTML=vozSugH(vozSug(NAL.tb,{p:NAL.tp,v:NAL.pr,d:NAL.dr}));vozBind(vs,x=>{fillN(x,true);vs.innerHTML=''},upV)}};
+   q('#nlTb').addEventListener('input',upV)}
   const Q=q('#nlQ');Q.oninput=()=>{NAL.qf=Q.value.slice(0,60);sug();info()};Q.onfocus=sug;Q.onblur=()=>setTimeout(()=>{if(!Q.isConnected)return;const sg=q('#nlSg');if(sg&&document.activeElement!==Q)sg.innerHTML=''},180);
   Q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const C=nalFind(Q.value).filter(c=>inF(c.f)<0&&!(c.st>0&&nalFree(c.f).fr<=0));if(C.length&&norm(C[0].f)!==norm(Q.value)){NAL.qf=C[0].f;Q.value=NAL.qf;q('#nlSg').innerHTML='';info()}q('#nlQn').focus()}};
   const Qn=q('#nlQn');Qn.oninput=()=>{NAL.qn=Qn.value.replace(/\D/g,'').slice(0,3);info()};Qn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
@@ -4155,7 +4192,7 @@ function nalDetail(id,back){const n=nalById(id);if(!n)return;const nl=n.nl||{};
 /* ---- rampa: obvestilo, značka ---- */
 var NAL_SEEN=null;
 function nalBeep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=nalBeep.c||(nalBeep.c=new C());[0,.22].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,c.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d+.18);o.start(c.currentTime+d);o.stop(c.currentTime+d+.2)})}catch(e){}}
-function nalOnChange(){const O=nalOpen();const ids=new Set(O.map(n=>n.id));
+function nalOnChange(){try{vozLearn()}catch(e){}const O=nalOpen();const ids=new Set(O.map(n=>n.id));
   if(NAL_SEEN&&canEdit()&&!isKioUser()){const nw=O.filter(n=>n.st==='c'&&!NAL_SEEN.has(n.id)&&n.ko!==me);if(nw.length){if(!(canNal()&&!isOwner()))nalAlarm(nw);toast('🚚 Nov nalog: '+nw.map(n=>n.tb).join(', '))}}
   NAL_SEEN=ids;
   const b=$('#bNak');if(b){const c=O.filter(n=>n.st==='c').length;b.dataset.n=c||'';b.classList.toggle('nlHas',!!c)}
@@ -4165,7 +4202,7 @@ function nalOnChange(){const O=nalOpen();const ids=new Set(O.map(n=>n.id));
 /* ---- rampa: izbira naloga v načinu naklada ---- */
 function nkNalList(){const O=nalOpen();if(!O.length)return '';
   return '<div class="nkLab">ČAKA NA NAKLAD ('+O.length+')</div>'+O.map(n=>'<button class="nlCard'+(NK.nal===n.id?' on':'')+'" data-nkn="'+esc(n.id)+'"><div class="nlCt">'+nalPl(n,true)+nalSt(n)+'</div><div class="nlCf">'+(n.F||[]).map(x=>'<span>'+esc(x.f)+'<em>'+x.n+'</em></span>').join('')+'</div>'+((n.tp||n.pr||n.op)?'<div class="nlCo">'+[n.tp?'prikolica '+esc(n.tp):'',n.pr?esc(n.pr):'',n.op?'📝 '+esc(n.op):''].filter(Boolean).join(' · ')+'</div>':'')+'</button>').join('')}
-function nkPickNal(id){const n=nalById(id);if(!n)return;const go=()=>{NK.nal=n.id;NK.F=(n.F||[]).map(x=>curName(x.f)||x.f);NK.exp={};(n.F||[]).forEach(x=>{NK.exp[curName(x.f)||x.f]=+x.n||0});NK.tk=n.tb||'';NK.tv=n.pr||NK.tv||'';NK.tp=n.tp||NK.tp||'';{const mm=nkTbMem()[nkPlN(n.tb)];if(mm&&!NK.tp)NK.tp=mm.p||''}nkTbBuild();NK.nop=n.op||'';NK.sel={};NK.dd={};NK.i=0;nkSave();nkRender()};
+function nkPickNal(id){const n=nalById(id);if(!n)return;const go=()=>{NK.nal=n.id;NK.F=(n.F||[]).map(x=>curName(x.f)||x.f);NK.exp={};(n.F||[]).forEach(x=>{NK.exp[curName(x.f)||x.f]=+x.n||0});NK.tk=n.tb||'';NK.dr=n.dr||'';NK.tv=n.pr||NK.tv||'';NK.tp=n.tp||NK.tp||'';{const mm=nkTbMem()[nkPlN(n.tb)];if(mm&&!NK.tp)NK.tp=mm.p||''}nkTbBuild();NK.nop=n.op||'';NK.sel={};NK.dd={};NK.i=0;nkSave();nkRender()};
   if(n.st==='v'&&n.vk&&n.vk!==me){const d=document.createElement('div');d.className='nkAsk';d.innerHTML='<div><b>'+esc(n.tb)+' že nalaga '+esc(n.vk)+'</b><p>Ali res želiš odpreti ta nalog?</p><button class="nkBig" id="nkAy">Da, odpri</button><button class="nkB2" id="nkAn">Ne</button></div>';$('#nkOv').appendChild(d);$('#nkAy').onclick=()=>{d.remove();go()};$('#nkAn').onclick=()=>d.remove();return}
   go()}
 function nkExpTxt(f){return NK&&NK.exp&&NK.exp[f]!=null?NK.exp[f]:null}
@@ -4301,20 +4338,23 @@ const NKPU={};
 function nkTbBuild(){if(!NK)return;if(NK.tk===undefined)NK.tk=NK.tb||'';NK.tb=[NK.tk,NK.tp].filter(Boolean).join(' / ')+(NK.tv?' · '+NK.tv:'')}
 const nkPlN=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9ČŠŽ]/g,'');
 function nkTbMem(){return LS.get('lk_tbMem',{})}
-function nkTbRemember(){if(!NK||!NK.tk)return;const m=nkTbMem();m[nkPlN(NK.tk)]={k:NK.tk,p:NK.tp||'',v:NK.tv||'',t:Date.now()};const ks=Object.keys(m).sort((a,b)=>m[b].t-m[a].t).slice(0,300);const o={};ks.forEach(k=>o[k]=m[k]);LS.set('lk_tbMem',o)}
+function nkTbRemember(){if(!NK||!NK.tk)return;const m=nkTbMem();m[nkPlN(NK.tk)]={k:NK.tk,p:NK.tp||'',v:NK.tv||'',d:NK.dr||'',t:Date.now()};const ks=Object.keys(m).sort((a,b)=>m[b].t-m[a].t).slice(0,300);const o={};ks.forEach(k=>o[k]=m[k]);LS.set('lk_tbMem',o)}
 function nkTbSug(){if(!NK||!NK.tk)return null;const x=nkTbMem()[nkPlN(NK.tk)];if(!x)return null;if((x.p||'')===(NK.tp||'')&&(x.v||'')===(NK.tv||''))return null;if(!x.p&&!x.v)return null;return x}
-function nkTbHtml(){const sg=nkTbSug();const M=nkTbMem();
-  return '<div class="nkTb3"><div><div class="nkLab">TABLICA KAMIONA</div><input class="in nkPl" id="nkT" list="nkTkL" placeholder="npr. LJ CE-001" value="'+esc(NK.tk||'')+'" autocomplete="off"></div>'+
+function nkTbHtml(){const M=vozMem();
+  return '<div class="nkTb3"><div><div class="nkLab">TABLICA KAMIONA</div><div class="nkTbD"><input class="in nkPl" id="nkT" placeholder="npr. LJ CE-001" value="'+esc(NK.tk||'')+'" autocomplete="off"><input class="in nkPl nkDr" id="nkDr" placeholder="SLO" maxlength="3" value="'+esc(NK.dr||'')+'" autocomplete="off" title="Država (neobvezno)"></div></div>'+
     '<div><div class="nkLab">PRIKOLICA (neobvezno)</div><input class="in nkPl" id="nkTp" placeholder="npr. LJ 12-PRK" value="'+esc(NK.tp||'')+'" autocomplete="off"></div>'+
     '<div><div class="nkLab">PREVOZNIK (neobvezno)</div><input class="in" id="nkTv" list="nkTvL" placeholder="npr. Intereuropa" value="'+esc(NK.tv||'')+'" autocomplete="off"></div></div>'+
-    '<div id="nkTs">'+(sg?'<button class="nkTsg" id="nkTsU">⚡ poznana tablica: '+(sg.p?'prikolica <b>'+esc(sg.p)+'</b>':'')+(sg.p&&sg.v?' · ':'')+(sg.v?esc(sg.v):'')+' – <u>uporabi</u></button>':'')+'</div>'+
-    '<datalist id="nkTkL">'+Object.values(M).map(x=>'<option value="'+esc(x.k)+'">').join('')+'</datalist><datalist id="nkTvL">'+[...new Set(Object.values(M).map(x=>x.v).filter(Boolean))].map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>'}
-function nkTbBind(o){const up=()=>{nkTbBuild();nkSave();const s=o.querySelector('#nkTs');if(s){const sg=nkTbSug();s.innerHTML=sg?'<button class="nkTsg" id="nkTsU">⚡ poznana tablica: '+(sg.p?'prikolica <b>'+esc(sg.p)+'</b>':'')+(sg.p&&sg.v?' · ':'')+(sg.v?esc(sg.v):'')+' – <u>uporabi</u></button>':'';bindU()}};
-  const bindU=()=>{const u=o.querySelector('#nkTsU');if(u)u.onclick=()=>{const sg=nkTbSug();if(!sg)return;NK.tp=sg.p||NK.tp;NK.tv=sg.v||NK.tv;const a=o.querySelector('#nkTp'),b=o.querySelector('#nkTv');if(a)a.value=NK.tp||'';if(b)b.value=NK.tv||'';up()}};
-  const T=o.querySelector('#nkT');if(T)T.oninput=()=>{NK.tk=T.value.toUpperCase().slice(0,20);up()};
-  const P=o.querySelector('#nkTp');if(P)P.oninput=()=>{NK.tp=P.value.toUpperCase().slice(0,20);up()};
-  const V=o.querySelector('#nkTv');if(V)V.oninput=()=>{NK.tv=V.value.slice(0,40);up()};
-  [T,P].forEach(e=>{if(e)e.onblur=()=>{e.value=e===T?NK.tk||'':NK.tp||''}});bindU()}
+    '<div id="nkTs" class="vozS"></div>'+
+    '<datalist id="nkTvL">'+[...new Set(Object.values(M).map(x=>x.v).filter(Boolean))].map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>'}
+function nkTbBind(o){const g=id=>o.querySelector(id);
+  const fill=(x,force)=>{[['tp',x.p,'#nkTp'],['tv',x.v,'#nkTv'],['dr',x.d,'#nkDr']].forEach(([k,v,id])=>{if(v&&(force||!NK[k])){NK[k]=v;const e=g(id);if(e)e.value=v}});if(force&&x.k){NK.tk=x.k;const e=g('#nkT');if(e)e.value=x.k}};
+  const up=()=>{const T=nkPlN(NK.tk),M=vozMem();if(T&&M[T])fill(M[T],false);nkTbBuild();nkSave();const s=g('#nkTs');if(s){s.innerHTML=vozSugH(vozSug(NK.tk,{p:NK.tp,v:NK.tv,d:NK.dr}));vozBind(s,x=>{fill(x,true);nkTbBuild();nkSave();s.innerHTML=''},up)}};
+  const T=g('#nkT');if(T)T.oninput=()=>{NK.tk=T.value.toUpperCase().slice(0,20);up()};
+  const P=g('#nkTp');if(P)P.oninput=()=>{NK.tp=P.value.toUpperCase().slice(0,20);nkTbBuild();nkSave()};
+  const V=g('#nkTv');if(V)V.oninput=()=>{NK.tv=V.value.slice(0,40);nkTbBuild();nkSave()};
+  const D=g('#nkDr');if(D)D.oninput=()=>{NK.dr=D.value.toUpperCase().replace(/[^A-ZČŠŽ]/g,'').slice(0,3);D.value=NK.dr;nkSave()};
+  [T,P].forEach(e=>{if(e)e.onblur=()=>{e.value=e===T?NK.tk||'':NK.tp||''}});
+  const s=g('#nkTs');if(s&&document.activeElement===T)up()}
 function nkReset(){const go=()=>{nkNalRelease();nkPhClear(NK&&NK.t0);NK={on:true,step:'set',F:[],i:0,sel:{},dd:{},tb:'',tk:'',tp:'',tv:'',t0:Date.now(),q:'',left:null,why:'',whyT:'',ntf:false,za:'',hid:false,pf:[]};nkSave();nkRender();toast('↺ Začni znova')};
   const has=NK&&(NK.F.length||Object.keys(NK.sel||{}).length||NK.tk);if(!has)return go();
   const o=$('#nkOv');const d=document.createElement('div');d.className='nkAsk';d.innerHTML='<div><b>Poništim in začnem znova?</b><p>Izbrisani bodo vrstni red, izbrane lokacije, tablica in slike tega naklada. Na lokacijah se nič ne spremeni.</p><button class="nkBig r" id="nkAy">Da, poništi</button><button class="nkB2" id="nkAn">Ne</button></div>';o.appendChild(d);
@@ -4323,11 +4363,11 @@ function nkReset(){const go=()=>{nkNalRelease();nkPhClear(NK&&NK.t0);NK={on:true
 function nkPhOpen(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open((typeof TEST!=='undefined'&&TEST?'T_':'')+'odprema-nkfoto',1)}catch(e){return rej(e)}
   r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('p'))d.createObjectStore('p',{keyPath:'id'});if(!d.objectStoreNames.contains('m'))d.createObjectStore('m',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 let NKPDB=null;async function nkPhTx(st,mode,fn){if(!NKPDB)NKPDB=await nkPhOpen();return new Promise((res,rej)=>{const tx=NKPDB.transaction(st,mode);let out;try{out=fn(tx.objectStore(st))}catch(e){rej(e)}tx.oncomplete=()=>res(out instanceof IDBRequest?out.result:out);tx.onerror=()=>rej(tx.error)})}
-async function nkPhAdd(files,f){if(!NK)return;NK.pf=NK.pf||[];for(const fl of files){if(!fl)continue;try{const b=await shrinkImg(fl,false);const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await nkPhTx('p','readwrite',s=>s.put({id,nk:NK.t0,f,blob:b,t:Date.now()}));NKPU[id]=URL.createObjectURL(b);NK.pf.push({id,f})}catch(e){toast(t('error')+(e.message||e))}}nkSave();nkRender()}
+async function nkPhAddOld(files,f){if(!NK)return;NK.pf=NK.pf||[];for(const fl of files){if(!fl)continue;try{const b=await shrinkImg(fl,false);const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);await nkPhTx('p','readwrite',s=>s.put({id,nk:NK.t0,f,blob:b,t:Date.now()}));NKPU[id]=URL.createObjectURL(b);NK.pf.push({id,f})}catch(e){toast(t('error')+(e.message||e))}}nkSave();nkRender()}
 async function nkPhUrls(){if(!NK||!NK.pf)return;const miss=NK.pf.filter(x=>!NKPU[x.id]);if(!miss.length)return;let ch=false;for(const x of miss){try{const r=await nkPhTx('p','readonly',s=>s.get(x.id));if(r&&r.blob){NKPU[x.id]=URL.createObjectURL(r.blob);ch=true}}catch(e){}}if(ch)try{nkRender()}catch(e){}}
 async function nkPhClear(t0){if(!t0)return;try{const all=await nkPhTx('p','readonly',s=>s.getAll());const ids=(all||[]).filter(x=>x.nk===t0).map(x=>x.id);if(ids.length)await nkPhTx('p','readwrite',s=>ids.forEach(i=>s.delete(i)))}catch(e){}}
 function nkPhN(f){return (NK&&NK.pf||[]).filter(x=>x.f===f).length}
-function nkThumbs(f){const P=(NK.pf||[]).filter(x=>x.f===f);setTimeout(nkPhUrls,0);return '<div class="nkTh">'+P.map(x=>'<span class="nkTi1"'+(NKPU[x.id]?' style="background-image:url('+NKPU[x.id]+')"':'')+'><button data-nkpx="'+x.id+'" title="Odstrani">✕</button></span>').join('')+'<button class="nkTiA" data-nkcam="'+esc(f)+'">📷＋</button></div>'}
+function nkThumbs(f){const P=(NK.pf||[]).filter(x=>x.f===f);setTimeout(nkPhUrls,0);return '<div class="nkTh">'+P.map(x=>'<span class="nkTi1"'+(NKPU[x.id]?' style="background-image:url('+NKPU[x.id]+')"':'')+'><button data-nkpx="'+x.id+'" title="Odstrani">✕</button></span>').join('')+'<span class="nkTi1 nkBz">⏳</span>'.repeat(NK_BUSY[f]||0)+'<button class="nkTiA" data-nkcam="'+esc(f)+'">📷＋</button></div>'}
 function nkCamBind(o){o.querySelectorAll('[data-nkcam]').forEach(b=>b.onclick=()=>nkCam(b.dataset.nkcam));o.querySelectorAll('[data-nkpx]').forEach(b=>b.onclick=async()=>{const id=b.dataset.nkpx;NK.pf=(NK.pf||[]).filter(x=>x.id!==id);try{await nkPhTx('p','readwrite',s=>s.delete(id))}catch(e){}nkSave();nkRender()})}
 function nkCam(f){let i=$('#nkCamIn');if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='nkCamIn';i.hidden=true;document.body.appendChild(i)}
   if(!isDesk())i.setAttribute('capture','environment');else{i.removeAttribute('capture');i.multiple=true}i.value='';i.onchange=()=>{const F=[...(i.files||[])];if(F.length)nkPhAdd(F,f)};i.click()}
@@ -4338,7 +4378,7 @@ function nkFinModal(o,f,last){const d=document.createElement('div');d.className=
 /* zaključek: en mail za cel kamion */
 async function nkMailGo(){const r=NK&&NK.res;if(!r)return;const P=r.pf||[];const imgs=[];for(const x of P){try{const q=await nkPhTx('p','readonly',s=>s.get(x.id));if(q&&q.blob)imgs.push({blob:q.blob,url:URL.createObjectURL(q.blob)})}catch(e){}}
   const firms=r.F.slice(),tb=r.tb||'',t0=NK.t0,pend={id:'n'+t0,tb,firms,pf:P.map(x=>x.id),t:Date.now()};try{await nkPhTx('m','readwrite',s=>s.put(pend))}catch(e){}
-  NK=null;nkSave();const ov=$('#nkOv');if(ov&&!isDesk())ov.remove();nkChip();
+  NK=null;nkSave();nkUnpark();const ov=$('#nkOv');if(ov&&!isDesk())ov.remove();nkChip();
   fotoReset();FS.imgs=imgs;FS.t0=t0;FS.v=vrste().find(v=>/naklad/i.test(v))||FS.v;FS.man=firms.slice();firms.forEach(f=>{if(!FS.cand.some(x=>norm(x)===norm(f)))FS.cand.push(f)});FS.sel=firms.slice();FS.firma=firms.join(', ');FS.nkTb=tb;FS.nkPend=pend.id;
   openFoto(true)}
 async function nkPendList(){try{return (await nkPhTx('m','readonly',s=>s.getAll()))||[]}catch(e){return []}}
@@ -4601,9 +4641,9 @@ function nalAlmRing(){try{nalBeep();setTimeout(nalBeep,700);navigator.vibrate&&n
 function nalAlmShow(){let b=document.getElementById('nalAlm');const ids=nalAlmIds();
   if(!ids.length){NAL_ALM={};if(b)b.remove();clearInterval(nalAlmShow.t);nalAlmShow.t=0;return}
   if(!b){b=document.createElement('div');b.id='nalAlm';document.body.appendChild(b)}
-  const N=ids.map(nalById);b.innerHTML='<div class="naI">🚚</div><div class="naT"><b>'+(N.length>1?N.length+' novi nalogi':'Nov nalog')+'</b><span>'+N.map(n=>esc(n.tb||'—')+' · '+(n.F||[]).map(x=>esc(x.f)+' '+x.n).join(', ')).join('<br>')+'</span></div><button id="naOk">✓ Videl</button><button id="naGo">Odpri</button>';
+  const N=ids.map(nalById);b.innerHTML='<div class="naI">🚚</div><div class="naT"><b>'+(N.length>1?N.length+' novi nalogi':'Nov nalog')+'</b><span>'+N.map(n=>esc(n.tb||'—')+' · '+(n.F||[]).map(x=>esc(x.f)+' '+x.n).join(', ')).join('<br>')+'</span></div><button id="naOk">✓ Videl</button><button id="naGo">'+(nkBusy()?'Poglej':'Odpri')+'</button>';
   $('#naOk').onclick=()=>{NAL_ALM={};nalAlmShow()};
-  $('#naGo').onclick=()=>{const id=ids[0];NAL_ALM={};nalAlmShow();if(isDesk())nkStart([]);else{try{closeSheet(true)}catch(e){}nkStart([])}setTimeout(()=>{try{nkPickNal(id)}catch(e){}},120)};
+  $('#naGo').onclick=()=>{const id=ids[0];NAL_ALM={};nalAlmShow();nkOpenNal(id)};
   if(!nalAlmShow.t)nalAlmShow.t=setInterval(()=>{if(!nalAlmIds().length){nalAlmShow();return}nalAlmRing()},25000)}
 
 /* ---- napredek naklada za pisarno ---- */
@@ -4612,7 +4652,7 @@ function nkProgPush(){if(typeof NK==='undefined'||!NK||!NK.on||!NK.nal||NK.step=
   clearTimeout(NK_PG.t);NK_PG.t=setTimeout(()=>{try{if(!NK||!NK.on||!NK.nal||NK.step==='set'||NK.step==='done')return;
     const pg=NK.F.map(f=>{const e=NK.exp&&NK.exp[f]!=null?NK.exp[f]:null;const o={f,g:nkGot(f)};if(e!=null)o.e=e;return o});const cur=NK.step==='load'?(NK.F[NK.i]||''):'';
     const k=JSON.stringify([pg,cur]);if(k===NK_PG.last)return;NK_PG.last=k;store.nalSet(NK.nal,{pg,pgC:cur,pgT:Date.now()})}catch(e){}},2500)}
-async function nkAutoNal(){if(!NK||NK.nal||!me)return;try{const o={auto:1,tb:NK.tk||'',tp:NK.tp||'',pr:NK.tv||'',dr:'',F:NK.F.map(f=>({f,n:(()=>{try{return nkTot(f)||0}catch(e){return 0}})()})),st:'v',vk:me||'',vt:Date.now(),ko:me||'',kad:Date.now()};
+async function nkAutoNal(){if(!NK||NK.nal||!me)return;try{const o={auto:1,tb:NK.tk||'',tp:NK.tp||'',pr:NK.tv||'',dr:NK.dr||'',F:NK.F.map(f=>({f,n:(()=>{try{return nkTot(f)||0}catch(e){return 0}})()})),st:'v',vk:me||'',vt:Date.now(),ko:me||'',kad:Date.now()};
   const r=await store.nalAdd(o);if(r&&r.id&&NK&&NK.on&&!NK.nal){NK.nal=r.id;NK.auto=1;NK.vSet=true;nkSave()}}catch(e){}}
 function nalProg(n){const F=(n.F||[]);const P=n.pg||null;const exp=f=>{const x=F.find(y=>norm(curName(y.f||''))===norm(curName(f)));return x?(+x.n||0):null};
   if(n.st==='n'&&n.nl){return Object.keys(n.nl).map(f=>{const e=n.auto?null:exp(f);return {f,g:+n.nl[f]||0,e}})}
@@ -4707,17 +4747,18 @@ function nhTruck(T,back){const N=T.nal&&!T.nal.auto?T.nal:null;const d=new Date(
   openSheet('<div class="dkH"><span class="dkI">🚛</span><div><h2>'+nhPl(T,true)+'</h2><div class="mut">Naklad · '+SL_DAN[d.getDay()]+', '+d.getDate()+'. '+SL_MES[d.getMonth()]+' '+d.getFullYear()+'</div></div></div>'+
     '<div class="dkK"><div><b>'+ft(T.kad)+'</b><span>ura</span></div><div><b>'+T.n+'</b><span>'+(T.n===1?'paleta':'palet')+'</span></div><div><b>'+T.G.length+'</b><span>'+(T.G.length===1?'firma':'firm')+'</span></div><div><b class="sm">'+esc(T.ko)+'</b><span>tovoril</span></div></div>'+
     '<div class="nhRs">'+row('Kamion',esc(T.tk||'—'))+row('Prikolica',esc(T.tp))+row('Prevoznik',esc(T.tv))+row('Čas nakladanja',ft(T.kad)+(T.kad2&&ft(T.kad2)!==ft(T.kad)?' – '+ft(T.kad2):''))+
-      (N?row('Nalog iz pisarne',esc(N.ko||'')+' · '+fdt(N.kad)+(N.vt?' · začel '+ft(N.vt):''))+(N.op?row('Opomba naloga','📝 '+esc(N.op)):'')+(N.why?row('Razlog razlike',esc(N.why)):''):row('Nalog','<span class="mut" id="nhNal">'+(T.nal&&T.nal.auto?'brez naloga':!T.tr?'ni podatka (naklad pred v68)':T._nq?'brez naloga':'preverjam …')+'</span>'))+'</div>'+
+      (N?row('Nalog iz pisarne',esc(N.ko||'')+' · '+fdt(N.kad)+(N.vt?' · začel '+ft(N.vt):''))+(N.op?row('Opomba naloga','📝 '+esc(N.op)):'')+(N.why?row('Razlog razlike',esc(N.why)):'')+(Array.isArray(N.ed)&&N.ed.length?row('Popravki naloga',nalEdH(N.ed)):''):row('Nalog','<span class="mut" id="nhNal">'+(T.nal&&T.nal.auto?'brez naloga':!T.tr?'ni podatka (naklad pred v68)':T._nq?'brez naloga':'preverjam …')+'</span>'))+'</div>'+
     '<h3 class="dkT">FIRME</h3><table class="rpT nhT"><thead><tr><th>Firma</th><th>Lokacije</th><th class="n">Palet</th>'+(N?'<th class="n">Naročeno</th>':'')+'<th>Reklamacija</th></tr></thead><tbody>'+
       T.G.map((g,i)=>{const R=nhRk(g),e=exp(g.f);return '<tr class="ck" data-nhg="'+i+'"><td class="w">'+esc(g.f)+'</td><td class="m">'+esc(nhLoks(g).join(', '))+'</td><td class="n b">'+g.n+'</td>'+(N?'<td class="n'+(e!=null&&e!==g.n?' kn':' m')+'">'+(e==null?'–':e)+'</td>':'')+'<td>'+(R.length?R.map(r=>'<span class="rk'+(r.st==='r'?' ok':'')+'">'+esc(RK_V[r.v]||r.v)+(r.st==='r'?' ✓':'')+'</span>').join(' '):(can?'<button class="rlk" data-nhr="'+i+'">+ Reklamacija</button>':'<span class="m">–</span>'))+'</td></tr>'}).join('')+
       miss.map(x=>'<tr><td class="w">'+esc(curName(x.f))+'</td><td class="m">ni naloženo</td><td class="n kn">0</td><td class="n">'+x.n+'</td><td></td></tr>').join('')+
+      ((T.nal&&T.nal.dod)||[]).map(x=>'<tr><td class="w">📌 '+esc(x.f)+'</td><td class="m">'+esc(x.t||'')+(x.pri?' – zraven '+esc(x.pri):'')+'</td><td class="n m">–</td>'+(N?'<td></td>':'')+'<td></td></tr>').join('')+
       '<tr><td class="b">Skupaj</td><td></td><td class="n b">'+T.n+'</td>'+(N?'<td class="n">'+(N.F||[]).reduce((a,x)=>a+(+x.n||0),0)+'</td>':'')+'<td></td></tr></tbody></table>'+
     '<p class="mut" style="font-size:12.5px">Klik na firmo odpre podrobnosti naklada (palete, SSCC, reklamacije).</p>'+
-    '<div class="nhBt"><button class="dkB" id="nhTp">🖨 Natisni / PDF</button><button class="dkB" id="nhTm">✉️ Mail</button><button class="dkB" id="nhTc">📋 Kopiraj</button>'+(navigator.share&&!isDesk()?'<button class="dkB" id="nhTs">📤 Deli</button>':'')+'</div>'+
+    '<div class="nhBt">'+(N&&canNal()?'<button class="dkB" id="nhTe">✏️ Popravi naročeno</button>':'')+'<button class="dkB" id="nhTp">🖨 Natisni / PDF</button><button class="dkB" id="nhTm">✉️ Mail</button><button class="dkB" id="nhTc">📋 Kopiraj</button>'+(navigator.share&&!isDesk()?'<button class="dkB" id="nhTs">📤 Deli</button>':'')+'</div>'+
     '<button class="dkB" id="nhTx" style="margin-top:10px;width:100%">'+(back?'← Nazaj':t('close'))+'</button>','nhtruck',{id:T.id});
   const sh=$('#sheet');const self=()=>nhTruck(T,back);
   sh.querySelectorAll('[data-nhg]').forEach(tr=>tr.onclick=e=>{const g=T.G[+tr.dataset.nhg];if(!g)return;if(e.target.closest('[data-nhr]')){RD_BACK=self;rekForm(g);return}RD_BACK=self;rpDetail(g)});
-  $('#nhTp').onclick=()=>nhPrint([T]);$('#nhTm').onclick=()=>nhMail([T]);$('#nhTc').onclick=()=>nhCopy(nhTxt(T));if($('#nhTs'))$('#nhTs').onclick=()=>{try{navigator.share({title:'Naklad '+(T.tk||''),text:nhTxt(T)})}catch(e){}};
+  $('#nhTp').onclick=()=>nhPrint([T]);if($('#nhTe'))$('#nhTe').onclick=()=>nalEdSheet(N,self);$('#nhTm').onclick=()=>nhMail([T]);$('#nhTc').onclick=()=>nhCopy(nhTxt(T));if($('#nhTs'))$('#nhTs').onclick=()=>{try{navigator.share({title:'Naklad '+(T.tk||''),text:nhTxt(T)})}catch(e){}};
   $('#nhTx').onclick=()=>{if(back)back();else closeSheet()};
   if(!T.nal&&T.tr&&!T._nq){T._nq=1;store.nalByTr(T.tr).then(n=>{if(n){T.nal=n;if(!T.tk)T.tk=n.tb||'';if(!T.tp)T.tp=n.tp||'';if(!T.tv)T.tv=n.pr||'';T.dr=n.dr||''}const e=$('#nhNal');if(!e||!document.contains(e))return;if(n&&!n.auto)nhTruck(T,back);else e.textContent='brez naloga'}).catch(()=>{const e=$('#nhNal');if(e)e.textContent='brez naloga'})}}
 var RD_BACK=null,RK_BACK=null;
@@ -4768,7 +4809,7 @@ function openNalTile(rows){const O=(state.nal||[]).filter(n=>n.st==='c'||n.st===
   h+='<h3 class="cilh">Danes naloženo'+(TT.length?' · '+pal(TT.reduce((a,T)=>a+T.n,0)):'')+'</h3>'+(TT.length?'<div class="nhList nhWrap">'+TT.map(nhCard).join('')+'</div>':'<p class="mut">Danes še ni nakladov.</p>');
   h+='<button class="btn" id="ntX">'+t('close')+'</button>';openSheet(h,'naltile');
   $('#ntX').onclick=()=>closeSheet();if($('#ntNew'))$('#ntNew').onclick=()=>openNalogi();if($('#ntNk'))$('#ntNk').onclick=()=>{closeSheet(true);nkStart([])};
-  const sh=$('#sheet');sh.querySelectorAll('[data-ntn]').forEach(b=>b.onclick=()=>{const n=nalById(b.dataset.ntn);if(!n)return;if(n.auto||!ce){try{nalDetail(n.id,openNalTile)}catch(e){}return}closeSheet(true);nkStart([]);setTimeout(()=>{try{nkPickNal(n.id)}catch(e){}},120)});
+  const sh=$('#sheet');sh.querySelectorAll('[data-ntn]').forEach(b=>b.onclick=()=>{const n=nalById(b.dataset.ntn);if(!n)return;if(n.auto||!ce){try{nalDetail(n.id,openNalTile)}catch(e){}return}nkOpenNal(n.id)});
   sh.querySelectorAll('[data-nht]').forEach(b=>b.onclick=()=>{const T=TT.find(x=>x.id===b.dataset.nht);if(T)nhTruck(T,openNalTile)})}
 function qkRefresh(){try{if(isDesk())return;const s=$('#sum');if(!s||!s.querySelector('.qk'))return;const lo=s.querySelector('.loconly');s.innerHTML=qkTiles()+(lo?lo.outerHTML:'');qkBind()}catch(e){}}
 setInterval(qkRefresh,5000);
@@ -4917,6 +4958,80 @@ function nvhBind(L0){L0.querySelectorAll('[data-nvk]').forEach(b=>b.onclick=()=>
   const q=$('#nvhQ');if(q){q.oninput=e=>{NVH.q=e.target.value;const p=q.selectionStart;renderNavList();const q2=$('#nvhQ');if(q2){q2.focus();try{q2.setSelectionRange(p,p)}catch(x){}}}}
   L0.querySelectorAll('[data-nvc]').forEach(r=>r.onclick=()=>openCilj(r.dataset.nvc))}
 
+
+/* ================= v71.2 ================= */
+var IMGQ=new Set(),NK_BUSY={};
+function imgTrack(p){if(!p||!p.then)return p;IMGQ.add(p);const d=()=>IMGQ.delete(p);p.then(d,d);return p}
+async function imgWait(){let g=0;while(IMGQ.size&&g++<20){try{await Promise.allSettled([...IMGQ])}catch(e){}}}
+function imgErr(e){const m=String(e&&e.message||e||'');return /IMGFAIL|IMGTIME|decode|memory|Quota/i.test(m)?'⚠ Slike ni bilo mogoče pripraviti – poskusi znova':'⚠ Slika: '+m}
+function nkPhAdd(files,f){if(!NK)return;const N0=NK;N0.pf=N0.pf||[];const L=[...(files||[])].filter(Boolean);if(!L.length)return;NK_BUSY[f]=(NK_BUSY[f]||0)+L.length;if(!N0.hid)try{nkRender()}catch(e){}
+  return imgTrack((async()=>{for(const fl of L){try{const b=await shrinkImg(fl,false);const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+      await nkPhTx('p','readwrite',s=>s.put({id,nk:N0.t0,f,blob:b,t:Date.now()}));NKPU[id]=URL.createObjectURL(b);(N0.pf=N0.pf||[]).push({id,f})}
+    catch(e){toast(imgErr(e))}finally{NK_BUSY[f]=Math.max(0,(NK_BUSY[f]||1)-1)}
+    if(NK===N0){nkSave();if(!NK.hid)try{nkRender()}catch(e){}}}})())}
+function nkChipTxt(){if(!NK)return '';let g=0,e=0;try{NK.F.forEach(f=>{g+=nkGot(f);e+=(NK.exp&&NK.exp[f]!=null)?NK.exp[f]:nkTot(f)})}catch(x){}
+  const cur=NK.step==='load'&&NK.F[NK.i]?NK.F[NK.i]:'';return (NK.wasP?'▶ Nadaljuj odloženi naklad · ':'▶ Nadaljuj naklad · ')+(NK.step==='set'?NK.F.length+' '+(NK.F.length===1?'firma':'firm'):g+'/'+e+' pal')+(NK.tk?' · '+NK.tk:'')+(cur?' · '+cur:'')+(NKP?' · ⏸1':'')}
+/* naročeno – popravek med nakladom */
+function nkXeBind(o){o.querySelectorAll('[data-nkxe]').forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();nkExpEd(b.dataset.nkxe,o)})}
+function nkExpEd(f,o){if(!NK||!NK.exp||NK.exp[f]==null)return;const old=NK.exp[f];const d=document.createElement('div');d.className='nkAsk';
+  d.innerHTML='<div><b style="font-size:18px">Naročeno – '+esc(f)+'</b><p class="mut" style="margin:6px 0 0">Če je v nalogu napačno število palet, ga popravi. Popravek vidi tudi pisarna.</p><div class="nkStp"><button data-s="-1">−</button><input class="in" id="nkXeI" type="number" inputmode="numeric" min="0" value="'+old+'"><button data-s="1">+</button></div><button class="nkBig" id="nkXeOk">✓ Shrani</button><button class="nkB2" id="nkXeX">Prekliči</button></div>';
+  o.appendChild(d);const I=d.querySelector('#nkXeI');d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{I.value=Math.max(0,(parseInt(I.value)||0)+(+b.dataset.s))});
+  d.querySelector('#nkXeX').onclick=()=>d.remove();
+  d.querySelector('#nkXeOk').onclick=()=>{const v=parseInt(I.value);if(!(v>=0)){toast('Vpiši število');return}d.remove();if(v===old)return;NK.exp[f]=v;nkSave();
+    if(NK.nal&&!NK.auto){const n=nalById(NK.nal);if(n){const F=(n.F||[]).map(x=>norm(curName(x.f||''))===norm(f)?{...x,n:typeof x.n==='string'?String(v):v}:x);
+      try{store.nalSet(NK.nal,{F,ed:[...(Array.isArray(n.ed)?n.ed:[]),{k:me||'',t:Date.now(),x:'n',f,a:old,b:v}].slice(-30)})}catch(e){}}}
+    toast('✓ Popravljeno: '+f+' '+old+' → '+v);nkRender()}}
+function nkNalUpd(){const o={};const dd=Object.keys(NK.dd||{}).map(id=>(state.dod||[]).find(x=>x.id===id)).filter(Boolean);
+  if(dd.length)o.dod=dd.map(d=>{const x={f:d.firma||'',t:dodTxt(d)};if(d.pri)x.pri=d.pri;return x});
+  const cur={tb:NK.tk||'',tp:NK.tp||'',pr:NK.tv||'',dr:NK.dr||''};if(NK.auto){Object.assign(o,cur);return o}
+  const n=nalById(NK.nal);if(!n)return o;const ch=[];
+  ['tb','tp','pr','dr'].forEach(k=>{const a=n[k]||'',b=cur[k];if(b&&(k==='tb'||k==='tp'?nkPlN(a)!==nkPlN(b):a!==b)){o[k]=b;ch.push({k:me||'',t:Date.now(),x:k,a,b})}});
+  if(ch.length)o.ed=[...(Array.isArray(n.ed)?n.ed:[]),...ch].slice(-30);return o}
+const NAL_EDL={tb:'tablica',tp:'prikolica',pr:'prevoznik',dr:'država'};
+function nalEdH(ed){return (ed||[]).map(e=>esc(e.k||'?')+' · '+fdt(e.t)+': '+(e.x==='n'?esc(e.f||'')+' '+e.a+' → '+e.b:(NAL_EDL[e.x]||esc(e.x))+' '+esc(e.a||'—')+' → '+esc(e.b||'—'))).join('<br>')}
+function nalEdSheet(N,back){if(!N||!canNal())return;const F=(N.F||[]).map(x=>({f:curName(x.f||''),n:+x.n||0,s:typeof x.n==='string'}));
+  openSheet('<h2>✏️ Popravi naročeno</h2><p class="mut">'+esc(N.tb||'')+' · nalog '+esc(N.ko||'')+', '+fdt(N.kad)+'</p>'+F.map((x,i)=>'<div class="nlIt"><span class="nlNo">'+(i+1)+'</span><b>'+esc(x.f)+'</b><input class="in nlN" type="number" inputmode="numeric" min="0" data-ne="'+i+'" value="'+x.n+'"></div>').join('')+
+    '<button class="btn p" id="neOk">✓ Shrani</button><button class="btn" id="neX">← Nazaj</button>','naled');
+  $('#neX').onclick=()=>{if(back)back();else goBack()};
+  $('#neOk').onclick=()=>{const ch=[];const NF=(N.F||[]).map((x,i)=>{const el=$('#sheet [data-ne="'+i+'"]');const v=el?parseInt(el.value):NaN;if(!(v>=0)||v===(+x.n||0))return x;ch.push({k:me||'',t:Date.now(),x:'n',f:curName(x.f||''),a:+x.n||0,b:v});return {...x,n:typeof x.n==='string'?String(v):v}});
+    if(!ch.length){if(back)back();else goBack();return}const ed=[...(Array.isArray(N.ed)?N.ed:[]),...ch].slice(-30);
+    try{store.nalSet(N.id,{F:NF,ed})}catch(e){}N.F=NF;N.ed=ed;try{const sn=nalById(N.id);if(sn&&sn!==N){sn.F=NF;sn.ed=ed}}catch(e){}toast('✓ Nalog popravljen');if(back)back();else goBack()}}
+/* vozila – pomnjenje po tablici (iz nalogov vseh + lokalno) */
+function vozDelM(){return LS.get('lk_tbDel',{})||{}}
+function vozMem(){const m=nkTbMem()||{},d=vozDelM();const o={};Object.keys(m).forEach(k=>{if(!(d[k]&&d[k]>=(m[k].t||0)))o[k]=m[k]});return o}
+function vozLearn(){const L=state.nal||[];if(!L.length)return;const m=nkTbMem()||{},del=vozDelM();let ch=false;
+  L.forEach(n=>{if(!n||!n.tb||n.st==='x')return;const k=nkPlN(n.tb);if(k.length<4)return;const t=n.nt||n.vt||n.kad||0;if(del[k]&&del[k]>=t)return;const x=m[k];
+    if(!x){m[k]={k:n.tb,p:n.tp||'',v:n.pr||'',d:n.dr||'',t};ch=true;return}
+    if(t>(x.t||0)){x.k=n.tb;if(n.tp)x.p=n.tp;if(n.pr)x.v=n.pr;if(n.dr)x.d=n.dr;x.t=t;ch=true}});
+  if(ch){const ks=Object.keys(m).sort((a,b)=>(m[b].t||0)-(m[a].t||0)).slice(0,400);const o={};ks.forEach(k=>o[k]=m[k]);LS.set('lk_tbMem',o)}}
+function vozSug(q,cur){const Q=nkPlN(q);if(Q.length<2)return [];const M=vozMem();cur=cur||{};
+  const A=Object.keys(M).filter(k=>k.includes(Q)).filter(k=>!(k===Q&&(M[k].p||'')===(cur.p||M[k].p||'')&&(M[k].v||'')===(cur.v||M[k].v||'')&&(M[k].d||'')===(cur.d||M[k].d||'')));
+  return A.sort((a,b)=>(b.startsWith(Q)-a.startsWith(Q))||((M[b].t||0)-(M[a].t||0))).slice(0,4).map(k=>({key:k,...M[k]}))}
+function vozSugH(L){return L.map(x=>'<div class="vozR"><button type="button" class="vozB" data-voz="'+esc(x.key)+'"><b>'+esc(x.k)+'</b><small>'+esc([x.d,x.p?'prikolica '+x.p:'',x.v].filter(Boolean).join(' · ')||'brez dodatnih podatkov')+'</small></button><button type="button" class="vozX" data-vozx="'+esc(x.key)+'" title="Pozabi to vozilo">✕</button></div>').join('')}
+function vozBind(el,pick,redo){el.querySelectorAll('[data-voz]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const x=vozMem()[b.dataset.voz];if(x)pick(x)}});
+  el.querySelectorAll('[data-vozx]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const k=b.dataset.vozx;const m=nkTbMem()||{};delete m[k];LS.set('lk_tbMem',m);const d=vozDelM();d[k]=Date.now();LS.set('lk_tbDel',d);toast('Vozilo pozabljeno');if(redo)redo()}})}
+
+/* v71.2: zaščita in odlaganje naklada */
+var NKP=null;
+function nkBusy(){return !!(NK&&NK.on&&NK.step!=='done'&&!nkEmpty())}
+function nkAv(r){const k=nkKey(r.lok,r.s.firma,r.s.k);const p=NKP&&NKP.sel&&NKP.sel[k]?Math.min(+NKP.sel[k].v||0,r.s.palete):0;return Math.max(0,r.s.palete-p)}
+function nkLbl(N){if(!N)return '';let g=0,e=0;try{N.F.forEach(f=>{nkRows(f).forEach(r=>{const x=(N.sel||{})[nkKey(r.lok,r.s.firma,r.s.k)];if(x)g+=Math.min(x.v,r.s.palete)});e+=(N.exp&&N.exp[f]!=null)?N.exp[f]:nkTot(f)})}catch(x){}return (N.tk||'naklad')+' · '+g+'/'+e+' pal'}
+function nkParkH(){return NKP?'<div class="nkPkB">⏸ Odložen naklad: '+esc(NKP.lbl||nkLbl(NKP))+' – nadaljuješ, ko zaključiš tega</div>':''}
+function nkPark(){if(!NK||NKP)return false;NK.lbl=nkLbl(NK);NK.hid=true;NKP=NK;LS.set('lk_nkP',NKP);NK=null;nkSave();const o=$('#nkOv');if(o)o.remove();nkChip();return true}
+function nkUnpark(){if(NK||!NKP)return;NK=NKP;NKP=null;LS.set('lk_nkP',null);NK.hid=true;NK.wasP=1;nkSave();setTimeout(()=>{try{nkChip()}catch(e){}},0);toast('⏸ Odloženi naklad '+(NK.tk||'')+' te čaka – ▶ Nadaljuj')}
+function nkOpenNal(id){const n=nalById(id);if(!n)return;
+  if(!nkBusy()){try{closeSheet(true)}catch(e){}nkStart([]);setTimeout(()=>{try{nkPickNal(id)}catch(e){}},120);return}
+  if(NK.nal===id){try{closeSheet(true)}catch(e){}nkShow();return}
+  if(!isDesk()&&!NK.hid)nkHide();
+  const tot=(n.F||[]).reduce((a,x)=>a+(+x.n||0),0),cur=nkLbl(NK);
+  openSheet('<h2>🚚 Nalog '+esc(n.tb||'')+'</h2><div class="nlCard" style="cursor:default"><div class="nlCt">'+nalPl(n,true)+nalSt(n)+'</div><div class="nlCf">'+(n.F||[]).map(x=>'<span>'+esc(x.f)+'<em>'+x.n+'</em></span>').join('')+'</div>'+((n.tp||n.pr||n.op)?'<div class="nlCo">'+[n.tp?'prikolica '+esc(n.tp):'',n.pr?esc(n.pr):'',n.op?'📝 '+esc(n.op):''].filter(Boolean).join(' · ')+'</div>':'')+'</div>'+
+    '<p class="mut">Skupaj '+pal(tot)+' · nalog '+esc(n.ko||'')+', '+ft(n.kad)+'</p>'+
+    '<div class="nkPkB" style="color:inherit">Tvoj naklad je odprt: <b>'+esc(cur)+'</b></div>'+
+    (NKP?'<p class="mut">Že imaš en odložen naklad ('+esc(NKP.lbl||nkLbl(NKP))+'). Najprej zaključi trenutnega.</p>':'<button class="btn p" id="npPark">⏸ Odloži moj naklad in začni tega</button>')+
+    '<button class="btn'+(NKP?' p':'')+'" id="npRes">▶ Nadaljuj moj naklad</button><button class="btn" id="npX">← Nazaj</button>','nalprev');
+  $('#npX').onclick=()=>goBack();$('#npRes').onclick=()=>{closeSheet(true);nkShow()};
+  if($('#npPark'))$('#npPark').onclick=()=>{closeSheet(true);if(!nkPark())return;toast('⏸ Naklad '+(NKP.tk||'')+' odložen');nkStart([]);setTimeout(()=>{try{nkPickNal(id)}catch(e){}},120)}}
+setTimeout(()=>{try{const p=LS.get('lk_nkP',null);if(p&&p.on){NKP=p;if(!NK)nkUnpark();else nkChip()}}catch(e){}},1700);
 </script>
 </body>
 </html>
