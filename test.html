@@ -5281,14 +5281,15 @@ function trWaitH(){const box=$('#trWaitBox');if(!box)return;const W=trWait(),tot
 function trAddFirm(f,n,quiet){if(!TR.ed){trOpenNew(TR.d>=ymd(Date.now())?TR.d:ymd(Date.now()),(trMem().m[norm(curName(f))]||{}).ime||'')}
   const K=TR.ed.K=TR.ed.K||[];const ex=K.find(k=>norm(curName(k.f))===norm(curName(f)));if(ex){ex.n=trN(ex.n)+(n||0)}else K.push(trNewK(f,n));TR.dirty=true;if(!quiet){trPaint(false);trDetH()}}
 function trOpenNew(d,ime){if(!trLeaveOk())return;TR.sel='new';TR.ed={ime:ime||'',d:d||ymd(Date.now()),ura:'',st:'p',pr:'',tb:'',K:[],x:{},op:''};TR.org=null;TR.dirty=false;TR.more=false;if(TR.tab!=='plan')TR.tab='plan';trPaint(true);setTimeout(()=>{const i=$('#trIme');if(i&&!ime)i.focus()},50)}
-function trOpen(id){if(TR.sel===id)return;if(!trLeaveOk())return;const x=trById(id);if(!x)return;TR.sel=id;TR.ed=JSON.parse(JSON.stringify(x));TR.org=JSON.parse(JSON.stringify(x));TR.dirty=false;TR.more=!!(x.x&&Object.values(x.x).some(Boolean));trPaint(true)}
+function trEnsureNo(x){if(x&&!x.no&&!x.del&&x.d&&canPrev()){const no=trNewNo(x.d,x.id);x.no=no;trSave(x.id,{no})}}
+function trOpen(id){if(TR.sel===id)return;if(!trLeaveOk())return;const x=trById(id);if(!x)return;trEnsureNo(x);TR.sel=id;TR.ed=JSON.parse(JSON.stringify(x));TR.org=JSON.parse(JSON.stringify(x));TR.dirty=false;TR.more=!!(x.x&&Object.values(x.x).some(Boolean));trPaint(true)}
 
 /* koledar */
 function trCard(t,TT,big){const S=trSum(t),ld=TT?trLoaded(t,TT):null;const nk=Math.max(1,(t.KM||[]).length);const pc=Math.min(100,Math.round(S.p/(TR_CAP.p*nk)*100));const col=t.st==='n'||t.st==='d'?'#4fd18b':t.st==='c'?'#4f9bff':'#ffb547';
   return '<div class="trTu'+(TR.sel===t.id?' sel':'')+(big?' big':'')+'" data-tu="'+t.id+'"><span class="trSt s'+t.st+'">'+trStL(t.st)+'</span><div class="t1">'+esc(t.ime||'(brez imena)')+'</div><div class="pv">'+esc([t.ura,t.pr||'prevoznik še ni izbran',t.tb].filter(Boolean).join(' · '))+'</div>'+
     '<div class="trBar"><i style="width:'+pc+'%;background:'+col+'"></i></div><div class="bl"><span>'+S.p+'/'+TR_CAP.p+' pal</span><span>'+(S.kg?trKgT(S.kg)+' · ':'')+trF1(S.m)+' m</span></div>'+
     '<div class="ku">'+(t.K||[]).map(k=>'<span>'+esc(k.f)+'<em>'+trN(k.n)+'</em></span>').join('')+'</div>'+(()=>{const P=TT?trProg(t,TT):null;if(!P||!(P.N.length||(ld&&ld.L.length)))return '';const a=[];if(ld&&ld.L.length)a.push('✓ '+ld.L.length+' naložen'+(ld.L.length===1?'':'i')+' ('+ld.n+')');if(P.ramp.length)a.push('🚚 '+P.ramp.length+' na rampi');if(P.restN>0)a.push('⏳ ostane '+P.restN);return '<div class="ld">'+a.join(' · ')+'</div>'})()+'</div>'}
-async function trCalH(){const box=$('#trCal');if(!box)return;const[a,b]=trRangeV();const td=ymd(Date.now());const L=trAll().filter(t=>t.d>=a&&t.d<=b);
+async function trCalH(){const box=$('#trCal');if(!box)return;const[a,b]=trRangeV();const td=ymd(Date.now());const L=trAll().filter(t=>t.d>=a&&t.d<=b);L.slice().sort((x,y)=>(x.kad||0)-(y.kad||0)).forEach(trEnsureNo);
   const key=a+b;TR.calK=key;let rows=null;const pa=pkStart(a),pb=Math.min(pkStart(pkAdd(b,1)),pkStart(pkAdd(td,1)));
   const c=TR.rows[pa+'|'+pb];if(c)rows=c.r;else if(pa<pb){trRowsQ(pa,pb).then(()=>{if(TR.calK===key)trCalH()})}
   const TTd=d=>rows?trTrucksDay(rows,d):null;
@@ -5362,7 +5363,7 @@ function trSaveEd(){const t=TR.ed;if(!t)return;if(!t.ime&&!(t.K||[]).length){toa
   const X={};Object.entries(t.x||{}).forEach(([k,v])=>{if(v)X[k]=v});
   const o={ime:(t.ime||'').trim(),d:t.d,ura:t.ura||'',ud:t.ud||'',st:t.st||'p',pr:(t.pr||'').trim(),tb:(t.tb||'').trim(),K,x:X,op:(t.op||'').trim(),nk:t.nk||[],nkx:t.nkx||[]};
   if(t.st==='d')o.dd=t.dd||ymd(Date.now());const KM=trKmClean(t);o.KM=KM;o.no=(t.no&&!(TR.org&&TR.org.d!==t.d&&(t.st||'p')==='p'))?t.no:trNewNo(t.d,TR.sel);
-  const ch=trDiff(TR.org,{...o});if(TR.org&&JSON.stringify(TR.org.KM||[])!==JSON.stringify(KM))ch.push('kamioni');if(TR.org&&(TR.org.ud||'')!==(o.ud||''))ch.push('prihod do '+(o.ud||'—'));if(TR.org&&!ch.length){TR.dirty=false;toast('Ni sprememb');trDetH();return}
+  const ch=trDiff(TR.org,{...o});if(TR.org&&!TR.org.no&&o.no)ch.push('številka '+o.no);if(TR.org&&JSON.stringify(TR.org.KM||[])!==JSON.stringify(KM))ch.push('kamioni');if(TR.org&&(TR.org.ud||'')!==(o.ud||''))ch.push('prihod do '+(o.ud||'—'));if(TR.org&&!ch.length){TR.dirty=false;toast('Ni sprememb');trDetH();return}
   const zg=[...((TR.org&&TR.org.zg)||[]),{k:me||'',t:Date.now(),a:ch.join(' · ')}].slice(-80);
   if(TR.sel==='new'){o.kad=Date.now();o.ko=me||'';o.zg=zg;const id=trSave(null,o);TR.sel=id;TR.ed={...o,id};TR.org=JSON.parse(JSON.stringify(TR.ed))}
   else{o.up=Date.now();o.upk=me||'';o.zg=zg;trSave(TR.sel,o);TR.ed={...TR.ed,...o};TR.org=JSON.parse(JSON.stringify(TR.ed))}
