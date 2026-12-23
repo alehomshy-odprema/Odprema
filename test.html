@@ -5858,7 +5858,7 @@ function dpCss(P){const S=P+' .dpw';return '<style>@page{size:A4;margin:0}'+S+'{
   S+' .dpK{display:grid;gap:8px;padding-bottom:14px}'+S+' .dpK div{border:1px solid #d5dce8;border-radius:5px;padding:6px 9px}'+S+' .dpK small{display:block;color:#667085;font-size:9px;text-transform:uppercase;letter-spacing:.05em}'+S+' .dpK b{font-size:17px;color:#1f3a5f}'+S+' .dpK .g b{color:#0d8a52}'+S+' .dpK .w b{color:#c2410c}'+S+' .dpK.bx b{font-size:12.5px;color:#111}'+
   S+' .dpS{padding-bottom:12px}'+S+' .dpSh{background:#1f3a5f;color:#fff;padding:5px 9px;border-radius:4px 4px 0 0;display:flex;justify-content:space-between;gap:10px;font-size:11.5px}'+S+' .dpSh b{letter-spacing:.03em}'+S+' .dpSh span{opacity:.88;text-align:right}'+
   S+' table.dpt{border-collapse:collapse;width:100%}'+S+' table.dpt th{background:#e8edf5;color:#1f3a5f;font-size:9.5px;text-align:left;padding:4px 6px;border-bottom:1px solid #c9d2e0;text-transform:uppercase;letter-spacing:.04em}'+
-  S+' table.dpt td,'+S+' table.dpt th{border:0;text-align:left}'+S+' table.dpt td{padding:3.6px 6px;font-size:10.5px;vertical-align:top}'+S+' table.dpt tbody td{border-bottom:1px solid #e3e8f0}'+S+' table.dpt tbody.k tr:not(:last-child) td{border-bottom:0}'+S+' table.dpt tbody:nth-of-type(even) td{background:#f6f8fb}'+
+  S+' table.dpt td,'+S+' table.dpt th{border:0;text-align:left}'+S+' table.dpt td{padding:3.6px 6px;font-size:10.5px;vertical-align:top}'+S+' table.dpt td.n,'+S+' table.dpt th.n{text-align:right}'+S+' table.dpt td.c,'+S+' table.dpt th.c{text-align:center}'+S+' table.dpt tbody td{border-bottom:1px solid #e3e8f0}'+S+' table.dpt tbody.k tr:not(:last-child) td{border-bottom:0}'+S+' table.dpt tbody:nth-of-type(even) td{background:#f6f8fb}'+
   S+' .n{text-align:right;white-space:nowrap}'+S+' .c{text-align:center}'+S+' .nw{white-space:nowrap}'+S+' td b{font-weight:700}'+S+' .p{color:#1765d8;font-weight:700}'+S+' .m{color:#0d8a52;font-weight:700}'+S+' .mv{color:#7a5af8;font-weight:700}'+S+' .mut{color:#667085;font-size:inherit}'+S+' .bad{color:#c2410c;font-weight:700}'+S+' .nt{color:#98a2b3;font-style:italic}'+
   S+' .kam b{font-size:11px}'+S+' .kam small{display:block;color:#667085;font-size:9.5px}'+S+' .dpTg{color:#667085;font-size:9.5px;background:none;padding:0;font-weight:400}'+S+' tr.sum td{font-weight:700;color:#1f3a5f;border-top:1.5px solid #1f3a5f!important;background:#fff!important}'+S+' tr.sub td{color:#667085;font-size:9.5px}'+
   S+' .dpMsg{border-left:3px solid #e8a33d;background:#fffaf0;padding:5px 8px;margin:4px 0;font-size:10.5px}'+S+' .dpMsg.r{border-left-color:#d92d20;background:#fff5f4}'+S+' .dpTx{padding:8px 4px;font-size:11.5px;white-space:pre-wrap}'+
@@ -5866,7 +5866,7 @@ function dpCss(P){const S=P+' .dpw';return '<style>@page{size:A4;margin:0}'+S+'{
   S+' .dpLn{padding:4px}'+S+' .dpLn div{border-bottom:1px solid #c9d2e0;height:22px}'+S+' .dpNo span{font-size:10px}'+S+' .dpNo{font-size:10px;color:#445;background:#f6f9ff;border:1px solid #d5dce8;border-radius:6px;padding:7px 10px;margin-bottom:12px}'+
   S+' .tag{display:inline-block;border-radius:3px;padding:1px 6px;font-size:9.5px;font-weight:700;margin-top:3px}'+S+' .tag.o{background:#fff4ed;color:#9a3412;border:1px solid #f3c6a8}'+S+' .tag.ok{background:#ecfdf3;color:#067647;border:1px solid #abefc6}'+
   S+' .dpSig{display:grid;gap:26px;padding-top:30px}'+S+' .dpSig div{border-top:1px solid #333;padding-top:4px;color:#555;font-size:10.5px}'+
-  S+' .dpFt{position:absolute;left:44px;right:44px;bottom:22px;display:flex;justify-content:space-between;color:#8a94a6;font-size:9.5px;border-top:1px solid #e1e6ee;padding-top:5px}</style>'}
+  S+' .anB{height:10px;background:#eef2f8;border-radius:2px;min-width:120px}'+S+' .anB i{display:block;height:10px;background:#4c8df6;border-radius:2px}'+S+' .dpFt{position:absolute;left:44px;right:44px;bottom:22px;display:flex;justify-content:space-between;color:#8a94a6;font-size:9.5px;border-top:1px solid #e1e6ee;padding-top:5px}</style>'}
 function dpRight(){const n=Date.now();return '<div>Izpis '+dmyF(n)+' ob '+ft(n)+'<br>natisnil '+esc(me||'')+'</div>'}
 function dpHead(o,first){return '<div class="dpT"><div><div class="b">SKLADIŠČE ODPREMA · '+esc(o.kind)+'</div><h1>'+esc(o.title)+(first?'':'<small>nadaljevanje</small>')+'</h1><div class="s">'+(o.sub||'')+'</div></div><div class="r">'+(o.right!=null?o.right:dpRight())+(o.qrImg?'<img src="'+o.qrImg+'" alt="QR">':'')+'</div></div>'}
 function dpKpi(K,bx){return K&&K.length?'<div class="dpK'+(bx?' bx':'')+'" style="grid-template-columns:repeat('+K.length+',1fr)">'+K.map(([l,v,c])=>'<div'+(c?' class="'+c+'"':'')+'><small>'+esc(l)+'</small><b>'+v+'</b></div>').join('')+'</div>':''}
@@ -5876,15 +5876,18 @@ function dpSig(L){return '<div class="dpSig" style="grid-template-columns:repeat
 function dpPagesSync(o){let M=document.getElementById('dpM');if(!M){M=document.createElement('div');M.id='dpM';M.style.cssText='position:fixed;left:-20000px;top:0;visibility:hidden;pointer-events:none;z-index:-1';document.body.appendChild(M)}
   const css=dpCss('#dpM');const box=h=>{M.innerHTML=css+'<div class="dpw"><div class="dpX">'+h+'</div></div>';return M.querySelector('.dpX')};
   const LIM=DP_H-DP_BOT-6;const y1=40+box(dpHead(o,true)+dpIntro(o)).offsetHeight,y2=40+box(dpHead(o,false)).offsetHeight;
-  const pages=[];let cur='',y=y1;const nx=()=>{pages.push(cur);cur='';y=y2};
-  (o.blocks||[]).forEach(B=>{
-    if(B.t==='html'){const h=box(B.h).offsetHeight;if(y+h>LIM&&cur)nx();cur+=B.h;y+=h;return}
+  const BL=(o.blocks||[]).filter(B=>B&&(B.t==='html'||(B.rows&&B.rows.length)));const tH=o.tail?box(o.tail).offsetHeight:0;
+  const run=res=>{const pages=[];let cur='',y=y1,alone=false;const nx=()=>{pages.push(cur);cur='';y=y2};
+  BL.forEach((B,bi)=>{const L2=LIM-(bi===BL.length-1?res:0);
+    if(B.t==='html'){const h=box(B.h).offsetHeight;if(y+h>L2&&cur)nx();cur+=B.h;y+=h;return}
     if(!B.rows||!B.rows.length)return;
     const el=box(dpSecOpen(B,false)+'<table class="dpt">'+(B.thead||'')+B.rows.join('')+'</table></div>');const sh=el.querySelector('.dpSh').offsetHeight,tb=el.querySelector('table'),th=tb.tHead?tb.tHead.offsetHeight:0,rh=[...tb.tBodies].map(b=>b.offsetHeight),pb=12;
-    let i=0;while(i<B.rows.length){if(y+sh+th+rh[i]+pb>LIM&&cur)nx();const cont=i>0;let part=dpSecOpen(B,cont)+'<table class="dpt">'+(B.thead||'');y+=sh+th;
-      do{part+=B.rows[i];y+=rh[i];i++}while(i<B.rows.length&&y+rh[i]+pb<=LIM);part+='</table></div>';y+=pb;cur+=part;if(i<B.rows.length)nx()}});
-  if(o.tail){const h=box(o.tail).offsetHeight;if(y+h>LIM&&cur)nx();cur+=o.tail}
-  pages.push(cur);M.innerHTML='';const n=pages.length,now=Date.now();
+    let i=0;while(i<B.rows.length){const LL=B.rows.length-i<=3?L2:LIM;if(y+sh+th+rh[i]+pb>LL&&cur)nx();const cont=i>0;let part=dpSecOpen(B,cont)+'<table class="dpt">'+(B.thead||'');y+=sh+th;
+      do{part+=B.rows[i];y+=rh[i];i++}while(i<B.rows.length&&y+rh[i]+pb<=(i>=B.rows.length-1?L2:LIM));part+='</table></div>';y+=pb;cur+=part;if(i<B.rows.length)nx()}});
+  if(o.tail){if(y+tH>LIM&&cur){nx();alone=true}cur+=o.tail}
+  pages.push(cur);return {pages,alone}};
+  let r=run(0);if(r.alone&&BL.length)r=run(tH+8);const pages=r.pages;
+  M.innerHTML='';const n=pages.length,now=Date.now();
   return pages.map((p,i)=>dpHead(o,i===0)+(i===0?dpIntro(o):'')+p+'<div class="dpFt"><span>SKLADIŠČE ODPREMA · '+esc(o.foot||o.title)+' · '+dmyF(now)+' '+ft(now)+'</span><span>'+esc(o.mid||me||'')+'</span><span>stran '+(i+1)+' / '+n+'</span></div>')}
 async function dpPages(o){if(o.qr&&!o.qrImg){try{o.qrImg=await trQr(o.qr)}catch(e){}}return dpPagesSync(o)}
 function dpDoc(P,pages){return dpCss(P)+'<div class="dpw">'+pages.map(p=>'<div class="tpPage">'+p+'</div>').join('')+'</div>'}
@@ -5919,7 +5922,7 @@ function nhPotDoc(T){const N=T.nal&&!T.nal.auto?T.nal:null;const d=new Date(T.ka
     .concat(miss.map(x=>dpTb('<tr><td></td><td><b>'+esc(curName(x.f))+'</b></td><td class="mut">ni naloženo</td>'+(N?'<td class="n">'+x.n+'</td>':'')+'<td class="n"><b class="bad">0</b></td><td></td></tr>')))
     .concat(((T.nal&&T.nal.dod)||[]).map(x=>dpTb('<tr><td>📌</td><td>'+esc(x.f)+'</td><td class="mut">'+esc(x.t||'')+(x.pri?' – zraven '+esc(x.pri):'')+'</td>'+(N?'<td></td>':'')+'<td class="n">–</td><td>dodatek</td></tr>')))
     .concat([dpTb('<tr class="sum"><td></td><td>Skupaj</td><td></td>'+(N?'<td class="n">'+(N.F||[]).reduce((a,x)=>a+(+x.n||0),0)+'</td>':'')+'<td class="n">'+T.n+'</td><td></td></tr>')]);
-  return {kind:'NAKLAD',title:'Potrdilo o nakladu',foot:'Potrdilo o nakladu',mid:'QR odpre aplikacijo',qr:dpApp(),sub:esc(SL_DAN[d.getDay()].toLowerCase()+', '+dmyF(T.kad)+' ob '+ft(T.kad)),
+  return {kind:'NAKLAD',title:'Potrdilo o nakladu',foot:'Potrdilo o nakladu',mid:'QR odpre ta naklad v aplikaciji',qr:dpApp()+'#nk='+encodeURIComponent(T.id)+'~'+T.kad,sub:esc(SL_DAN[d.getDay()].toLowerCase()+', '+dmyF(T.kad)+' ob '+ft(T.kad)),
     right:'<div><small>Kamion</small><span class="no">'+esc(T.tk||'brez tablice')+'</span>'+(T.tp?'prikolica '+esc(T.tp):'')+'</div>',
     boxes:[['Država',esc(T.dr||'—')],['Prevoznik',esc(T.tv||'—')],['Tovoril',esc(T.ko||'—')],['Nalog iz pisarne',N?esc((N.ko||'')+' · '+ft(N.kad)):'brez naloga']],
     blocks:[{title:'NALOŽENO',right:T.G.length+' '+(T.G.length===1?'firma':T.G.length===2?'firmi':'firm')+' · '+pal(T.n),thead:th,rows}].concat(N&&N.why?[{t:'html',h:'<div class="dpNo"><b>Razlog razlike:</b> '+esc(N.why)+'</div>'}]:[]).concat([
@@ -5943,8 +5946,7 @@ function printReport(r){const d=new Date(r.now);const L=allLocs().map(l=>({l,st:
         return dpTb('<tr><td>'+ft(x.kad)+'</td><td>'+what+'</td><td>'+esc(KO(x))+'</td>'+(x.do?'<td class="n mv">⇄ '+Math.abs(x.delta)+'</td>':dpPl(g.sum))+'</tr>')})},
       D.length?{t:'html',h:'<div class="dpS"><div class="dpSh"><b>📌 ODPRTI DODATKI</b><span>'+D.length+'</span></div>'+D.map(x=>'<div class="dpMsg"><b>'+esc(x.firma)+(x.k?' '+esc(x.k):'')+'</b>: '+esc(dodTxt(x))+(x.kje?' – '+esc(x.kje):'')+' <span class="mut">('+esc(x.ko||'?')+', '+fdt(x.kad)+')</span></div>').join('')+'</div>'}:null,
       OM.length?{t:'html',h:'<div class="dpS"><div class="dpSh"><b>❗ ODPRTA SPOROČILA</b><span>'+OM.length+'</span></div>'+OM.map(m=>'<div class="dpMsg'+(m.pom?' r':'')+'">'+esc(m.txt)+(m.lok?' – '+esc(m.lok):'')+' <span class="mut">('+esc(m.odIme||'?')+')</span></div>').join('')+'</div>'}:null,
-      {title:'STANJE PO FIRMAH',right:F.length+' firm · '+pal(r.tot),thead:'',rows:pairs(F,([f,n])=>'<td>'+esc(f)+'</td><td class="n"><b>'+n+'</b></td>')},
-      {title:'STANJE PO LOKACIJAH',right:L.length+' zasedenih · prazne niso izpisane',thead:dpTh([['Lok.','',52],'Firma',['Pal','n',34],['','',14],['Lok.','',52],'Firma',['Pal','n',34]]),rows:(()=>{const R=[];for(let i=0;i<locRows.length;i+=2){const c=x=>x?'<td><b>'+esc(x.l)+'</b></td><td>'+esc(x.f)+(x.k?' <span class="dpTg">'+esc(x.k)+'</span>':'')+'</td><td class="n"><b>'+x.n+'</b></td>':'<td></td><td></td><td></td>';R.push(dpTb('<tr>'+c(locRows[i])+'<td style="background:#fff!important;border:0"></td>'+c(locRows[i+1])+'</tr>'))}return R})()}].filter(Boolean),
+      {title:'STANJE PO FIRMAH',right:F.length+' firm · '+pal(r.tot),thead:'',rows:pairs(F,([f,n])=>'<td>'+esc(f)+'</td><td class="n"><b>'+n+'</b></td>')}].filter(Boolean),
     tail:dpSig(['Predal: '+(me||''),'Prevzel'])};
   if(!G.length)o.blocks.unshift({t:'html',h:'<div class="dpNo">V tej izmeni ni bilo sprememb.</div>'});
   dpPrint(o,'Predaja-izmene-'+ymd(r.now))}
@@ -5973,10 +5975,10 @@ function rpvPdf(){if(!DR.L||!DR.rows){toast('Počakaj, da se podatki naložijo')
   dpPrint(o,rpvFile())}
 /* ---------- 5. Analiza nakladov ---------- */
 function anaPdf(){const out=$('#anaOut');if(!out||!ANA.R)return;const[a,b]=anaRange();const C=anaCalc();
-  const clone=out.cloneNode(true);clone.querySelectorAll('.anZ,.anB').forEach(e=>{const p=e.closest('.rpP');if(p)p.remove()});clone.querySelectorAll('[style]').forEach(e=>{if(!e.closest('i'))e.removeAttribute('style')});clone.querySelectorAll('button').forEach(e=>e.remove());
+  const clone=out.cloneNode(true);clone.querySelectorAll('.anZ').forEach(e=>{const p=e.closest('.rpP');if(p)p.remove()});clone.querySelectorAll('button').forEach(e=>e.remove());
   const blocks=[...clone.querySelectorAll('.rpP')].map(p=>{const h2=p.querySelector('h2');const tb=p.querySelector('table');if(!tb)return null;const ttl=(h2?h2.textContent:'').trim();const sp=h2&&h2.querySelector('span')?h2.querySelector('span').textContent.trim():'';
-    const hr=tb.tHead?tb.tHead.rows[0]:[...tb.rows].find(r=>r.querySelector('th'));const thead=hr?'<thead><tr>'+[...hr.cells].map((c,i)=>'<th'+(i?' class="n"':'')+'>'+c.innerHTML+'</th>').join('')+'</tr></thead>':'';
-    const rows=[...tb.rows].filter(r=>r!==hr&&!r.querySelector('th')).map(r=>dpTb('<tr'+(/^(skupaj|total)/i.test((r.cells[0]||{}).textContent||'')?' class="sum"':'')+'>'+[...r.cells].map((c,i)=>'<td'+(i?' class="n"':'')+(c.colSpan>1?' colspan="'+c.colSpan+'"':'')+'>'+c.innerHTML+'</td>').join('')+'</tr>'));
+    const hr=tb.tHead?tb.tHead.rows[0]:[...tb.rows].find(r=>r.querySelector('th'));const thead=hr?'<thead><tr>'+[...hr.cells].map((c,i)=>'<th'+(i&&c.innerHTML?' class="n"':'')+'>'+c.innerHTML+'</th>').join('')+'</tr></thead>':'';
+    const rows=[...tb.rows].filter(r=>r!==hr&&!r.querySelector('th')).map(r=>dpTb('<tr'+(/^(skupaj|total)/i.test((r.cells[0]||{}).textContent||'')?' class="sum"':'')+'>'+[...r.cells].map((c,i)=>'<td'+(i&&!c.querySelector('.anB')?' class="n"':'')+(c.colSpan>1?' colspan="'+c.colSpan+'"':'')+(c.getAttribute('style')&&/background/.test(c.getAttribute('style'))?' style="'+c.getAttribute('style')+'"':'')+'>'+c.innerHTML+'</td>').join('')+'</tr>'));
     return rows.length?{title:(sp?ttl.replace(sp,'').trim():ttl).replace(/[·\s]+$/,'').toUpperCase(),right:esc(sp.replace(/^·\s*/,'')),thead,rows}:null}).filter(Boolean);
   dpPrint({kind:'ANALIZA',title:'Analiza nakladov',foot:'Analiza nakladov',sub:esc(dmy(a)+' – '+dmy(b-1)+(C.G?' · skupina '+C.G.ime:' · vse firme')),blocks},'Odprema-analiza-'+ymd(a))}
 /* ---------- A. Zapisnik o reklamaciji ---------- */
@@ -5988,7 +5990,7 @@ async function rkZapDoc(r){const no=rkNo(r);if(!r.no&&canRek()&&(!getCfg()||stor
   let g=null;try{g=await rkGetG(r)}catch(e){}const PI=[];if(g&&g.L)g.L.forEach(x=>(x.pd&&x.pd.length?x.pd:Array.from({length:Math.abs(x.delta||0)},()=>null)).forEach((e,j)=>PI.push({k:x.id+':'+j,lok:x.lok,j,e})));
   const sel=new Set(r.pal||[]);const kn=r.kadN||r.kad,d=new Date(r.kad);const ok=r.st==='r';
   const TL=rkTimeline(r);
-  return {kind:'REKLAMACIJA',title:'Zapisnik o reklamaciji',foot:'Reklamacija '+no,qr:dpApp(),sub:esc(curName(r.f||'')+' · prijavljeno '+(r.datP?dmyF(new Date(r.datP+'T12:00')):dmyF(r.kad))+' · vneseno '+dmyF(r.kad)+' ob '+ft(r.kad)),
+  return {kind:'REKLAMACIJA',title:'Zapisnik o reklamaciji',foot:'Reklamacija '+no,mid:'QR odpre to reklamacijo v aplikaciji',qr:dpApp()+'#rk='+encodeURIComponent(r.id),sub:esc(curName(r.f||'')+' · prijavljeno '+(r.datP?dmyF(new Date(r.datP+'T12:00')):dmyF(r.kad))+' · vneseno '+dmyF(r.kad)+' ob '+ft(r.kad)),
     right:'<div><small>Št. reklamacije</small><span class="no">'+esc(no)+'</span><span class="tag '+(ok?'ok':'o')+'">'+(ok?'REŠENA':'ODPRTA')+'</span></div>',
     boxes:[['Firma',esc(curName(r.f||'—'))],['Prijavil',esc(RK_P[r.prij]||r.prij||'—')],['Odgovoren',esc(r.odg||'—')],['Vnesel',esc(rkKo(r))]].concat(r.ref||r.cnt?[]:[]),
     intro:r.ref||r.cnt?dpKpi([['Št. reklamacije / dobavnice stranke',esc(r.ref||'—')],['Število palet / škatel',esc(r.cnt||'—')],['Status',ok?'rešena'+(r.rt&&r.rt.kad?' '+dmyF(r.rt.kad):''):'odprta']],true):'',
@@ -6001,6 +6003,16 @@ async function rkZapDoc(r){const no=rkNo(r);if(!r.no&&canRek()&&(!getCfg()||stor
     tail:dpSig(['Pripravil','Odgovoren','Datum'])}}
 async function rkZapisnik(r,mail){const o=await rkZapDoc(r);const no=rkNo(r);const fn='Reklamacija-'+no+'-'+dpFn(curName(r.f||''));
   if(!mail){dpPrint(o,fn);return}dpMail(o,{key:'lk_dpMailRk',subj:'Reklamacija '+no+' – '+curName(r.f||''),title:'✉ Pošlji zapisnik o reklamaciji',text:'Pozdravljeni,\n\nv prilogi je zapisnik o reklamaciji '+no+' ('+curName(r.f||'')+', '+(RK_V[r.v]||'')+').\n\nLep pozdrav,\n'+(me||''),fname:fn+'.pdf'})}
+
+/* QR povezave: #nk=<id>~<čas> odpre naklad, #rk=<id> odpre reklamacijo */
+const dpSleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function dpDeep(){let h='';try{h=decodeURIComponent(location.hash||'')}catch(e){return}const m=h.match(/^#(nk|rk)=(.+)$/);if(!m)return;
+  for(let t=0;t<80&&!(typeof state!=='undefined'&&state.post&&store&&store.mode&&me);t++)await dpSleep(500);await dpSleep(800);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(m[1]==='rk'){for(let i=0;i<40;i++){const r=(state.rek||[]).find(x=>x.id===m[2]);if(r){if(canRek())rkOpen(r);else toast('Za ogled reklamacije potrebuješ kvačico »⚠ Reklamacije«');return}await dpSleep(500)}toast('Reklamacije ni bilo mogoče najti');return}
+  const p=m[2].lastIndexOf('~'),id=m[2].slice(0,p),kad=+m[2].slice(p+1);if(!kad)return;
+  try{const rows=await store.query(kad-4*3600e3,kad+8*3600e3);const TT=nhTrucks(rows);const T=TT.find(x=>x.id===id)||TT.slice().sort((a,b)=>Math.abs(a.kad-kad)-Math.abs(b.kad-kad))[0];if(T)nhTruck(T,()=>closeSheet());else toast('Naklada ni bilo mogoče najti')}catch(e){toast('Naklada ni bilo mogoče naložiti')}}
+setTimeout(dpDeep,1200);window.addEventListener('hashchange',dpDeep);
 
 /* v72: paket dneva samo s svežimi podatki s strežnika (telefon brez signala ne sme narediti nepopolnega dneva) */
 async function pkSrv(a,b){if(pkTest()||store.mode!=='cloud')return _pkRaw(a,b);const s=await FireStore.root.collection('historija').where('kad','>=',a).where('kad','<',b).orderBy('kad').limit(10000).get({source:'server'});return s.docs.map(d=>({id:d.id,...d.data()}))}
