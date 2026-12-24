@@ -574,7 +574,7 @@ html:not(.dsk) #dPage{display:none!important}
 /* v60 arhiv, popravki, na zalogi */
  .fxn{font-size:12.5px;margin-top:3px;color:var(--gold,#e3b341)!important}
  .zalb{position:absolute;right:6px;bottom:8px;font-size:11.5px;font-weight:700;color:#f0a35b;background:color-mix(in srgb,#f0a35b 16%,transparent);border-radius:6px;padding:1px 6px;z-index:2}
- .zalc{font-size:12.5px;color:var(--mut);margin:3px 0}.zalc.ov{color:#f0a35b;font-weight:700}
+ .zalc{font-size:12.5px;color:var(--mut);margin:3px 0}.zalc.zov{color:#f0a35b;font-weight:700}
  .zalf{font-size:11.5px;font-weight:700;color:#f0a35b;margin-left:6px;white-space:nowrap}
  .zalL{display:block;width:100%;text-align:left;border:1px solid color-mix(in srgb,#f0a35b 45%,transparent);background:color-mix(in srgb,#f0a35b 10%,transparent);color:#f0a35b;border-radius:10px;padding:9px 12px;font-weight:700;margin:0 0 10px;cursor:pointer}
 .dcopy{font-size:11px;color:var(--mut);opacity:.7;text-align:center;padding:6px 0 0}
@@ -2009,7 +2009,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='81',APP_DATE='24.12.2026';
+const APP_VER='82',APP_DATE='24.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -4063,7 +4063,7 @@ function zalOf0(l,it){if(!(window.ZAL&&ZAL.m))return null;const q=ZAL.m[zalKey(l
 const zalDays=od=>Math.floor((Date.now()-od)/864e5);
 function zalTile(l,st){if(!isDesk()||!(window.ZAL&&ZAL.m)||!st.length)return '';let mx=0;st.forEach(it=>{const z=zalOf(l,it);if(z&&z.od)mx=Math.max(mx,zalDays(z.od))});return mx>zalDni()?'<span class="zalb">⏳ '+mx+' d</span>':''}
 function zalChip(l,it){if(!isDesk()||!(window.ZAL&&ZAL.m))return '';const z=zalOf(l,it);if(!z)return '';if(!z.od)return '<div class="zalc unk">⏳ starost neznana – ni znanega datuma vnosa. Preveri, ali je še tu'+(zalCanD()?' in potrdi datum v »Dolgo na zalogi«':'')+'</div>';const d=zalDays(z.od),ov=d>zalDni();
-  return '<div class="zalc'+(ov?' ov':'')+'">⏳ najstarejša paleta '+(z.pre?'vsaj od ':'od ')+dmy(z.od)+(z.man?' <span class="mut">(datum potrjen ročno)</span>':'')+' · '+d+' '+(d===1?'dan':'dni')+(z.unk?' <span class="mut">· '+z.unk+' neznane starosti</span>':'')+'</div>'}
+  return '<div class="zalc'+(ov?' zov':'')+'">⏳ najstarejša paleta '+(z.pre?'vsaj od ':'od ')+dmy(z.od)+(z.man?' <span class="mut">(datum potrjen ročno)</span>':'')+' · '+d+' '+(d===1?'dan':'dni')+(z.unk?' <span class="mut">· '+z.unk+' neznane starosti</span>':'')+'</div>'}
 function zalUnk0(){if(!(window.ZAL&&ZAL.m))return [];const L=[];allLocs().forEach(l=>locItems(l).forEach(it=>{const z=zalOf(l,it);if(z&&z.unk)L.push({l,f:curName(it.firma),k:it.k||'',n:z.unk,all:+it.palete||0,firma:it.firma})}));return L.sort((a,b)=>a.l.localeCompare(b.l,'sl',{numeric:true}))}
 function zalList(){if(!(window.ZAL&&ZAL.m))return [];const L=[];allLocs().forEach(l=>locItems(l).forEach(it=>{const z=zalOf(l,it);if(!z||!z.od)return;const d=zalDays(z.od);if(d>zalDni())L.push({l,f:curName(it.firma),k:it.k||'',n:it.palete,od:z.od,pre:z.pre,d})}));return L.sort((a,b)=>b.d-a.d)}
 function openZalList0(){const L=zalList();
