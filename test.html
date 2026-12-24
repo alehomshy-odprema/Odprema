@@ -1104,249 +1104,249 @@ html:not(.dsk) #sheet .dkK{grid-template-columns:repeat(2,1fr);gap:8px;margin-bo
  .pdG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 
 /* v72 Prevozi */
-html.dsk #dPage.trPage{background:#0f1a2e;color:#e8eef8;display:flex;flex-direction:column;overflow:hidden}
-.trPage .in{background:#0b1424;border:1px solid #26385a;color:#e8eef8;border-radius:9px}
-.trPage .in:focus{border-color:#5aa2ff;outline:none}
-.trTop{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #1e2c46;background:#13213a;flex-wrap:wrap}
-.trTop h1{font-size:21px;margin:0 6px 0 0;color:#fff;white-space:nowrap}
-.trSeg{display:flex;background:#0b1424;border:1px solid #26385a;border-radius:10px;overflow:hidden}
-.trSeg button{padding:7px 13px;color:#9fb1cf;background:none;border:0;font:inherit;font-size:14px;cursor:pointer}
-.trSeg button.on{background:#2a64c8;color:#fff;font-weight:700}
+html.dsk #dPage.trPage{background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.trPage .in{background:var(--sf2,var(--acc2));border:1px solid var(--line);color:var(--ink);border-radius:9px}
+.trPage .in:focus{border-color:var(--blue);outline:none}
+.trTop{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.trTop h1{font-size:21px;margin:0 6px 0 0;color:var(--ink);white-space:nowrap}
+.trSeg{display:flex;background:var(--sf2,var(--acc2));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.trSeg button{padding:7px 13px;color:var(--ink);background:none;border:0;font:inherit;font-size:14px;cursor:pointer}
+.trSeg button.on{background:var(--acc);color:#fff;font-weight:700}
 .trSeg.w{flex-wrap:wrap}
 .trWk{display:flex;align-items:center;gap:8px;font-weight:700}
-.trWk button{background:#0b1424;border:1px solid #26385a;color:#cfe0ff;border-radius:8px;width:32px;height:32px;font-size:17px;cursor:pointer}
+.trWk button{background:var(--sf2,var(--acc2));border:1px solid var(--line);color:var(--ink);border-radius:8px;width:32px;height:32px;font-size:17px;cursor:pointer}
 .trSp{flex:1}
-.trB{background:#2a64c8;color:#fff;border:0;border-radius:10px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
-.trB.g{background:#0b1424;border:1px solid #26385a;color:#cfe0ff}
-.trB.d{color:#ff8a8a}
+.trB{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.trB.g{background:var(--sf2,var(--acc2));border:1px solid var(--line);color:var(--ink)}
+.trB.d{color:var(--red)}
 .trB.dirty{box-shadow:0 0 0 3px rgba(255,181,71,.55)}
 .trBody{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr);overflow:hidden}
 .trBody.sel{grid-template-columns:260px minmax(0,1fr) minmax(400px,440px)}
 .trBody.h{display:block;overflow:auto}
-.trWait{border-right:1px solid #1e2c46;padding:12px;overflow:auto;background:#111d33}
-.trH2{font-size:12px;color:#8aa0c4;letter-spacing:.06em;margin:4px 0 10px;font-weight:700}
+.trWait{border-right:1px solid var(--line);padding:12px;overflow:auto;background:var(--card)}
+.trH2{font-size:12px;color:var(--mut);letter-spacing:.06em;margin:4px 0 10px;font-weight:700}
 .trH2 span{font-weight:500;letter-spacing:0}
-.trCty{margin-bottom:12px;border:1px solid #22355a;border-radius:12px;background:#152643}
-.trCh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #22355a}
+.trCty{margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.trCh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
 .trCh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trCh small{color:#8aa0c4;white-space:nowrap}
-.trFr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #1c2e4f}
+.trCh small{color:var(--mut);white-space:nowrap}
+.trFr{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--card)}
 .trFr:last-child{border-bottom:0}
 .trFr .n{flex:1;min-width:0}.trFr .n div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trFr .n small{color:#7f93b5;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trFr .p{font-weight:800;color:#ffd27a}
-.trAd{background:#22406f;color:#cfe0ff;border:0;border-radius:7px;padding:4px 9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
-.trAd:hover{background:#2a64c8;color:#fff}
+.trFr .n small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trFr .p{font-weight:800;color:var(--gold)}
+.trAd{background:var(--hl);color:var(--ink);border:0;border-radius:7px;padding:4px 9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.trAd:hover{background:var(--acc);color:#fff}
 .trCal{display:grid;overflow:auto;min-width:0}
-.trDay{border-right:1px solid #1e2c46;padding:10px;min-width:0}
+.trDay{border-right:1px solid var(--line);padding:10px;min-width:0}
 .trDay .dh{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.trDay .dh b{font-size:15px}.trDay .dh small{color:#7f93b5;flex:1}
-.trDay.td{background:rgba(42,100,200,.08)}.trDay.td .dh b{color:#6fb0ff}
-.trDp{background:none;border:1px dashed #2a416b;color:#8aa0c4;border-radius:7px;width:26px;height:26px;cursor:pointer}
-.trDp:hover{border-color:#5aa2ff;color:#fff}
-.trTu{border-radius:12px;background:#182b4b;border:1px solid #2a416b;padding:9px 10px;margin-bottom:10px;cursor:pointer}
-.trTu:hover{border-color:#4a6ea8}
-.trTu.sel{border:2px solid #5aa2ff;box-shadow:0 0 0 4px rgba(90,162,255,.15)}
+.trDay .dh b{font-size:15px}.trDay .dh small{color:var(--mut);flex:1}
+.trDay.td{background:var(--hl)}.trDay.td .dh b{color:var(--blue)}
+.trDp{background:none;border:1px dashed var(--line);color:var(--mut);border-radius:7px;width:26px;height:26px;cursor:pointer}
+.trDp:hover{border-color:var(--blue);color:var(--ink)}
+.trTu{border-radius:12px;background:var(--sf2,var(--acc2));border:1px solid var(--line);padding:9px 10px;margin-bottom:10px;cursor:pointer}
+.trTu:hover{border-color:var(--blue)}
+.trTu.sel{border:2px solid var(--blue);box-shadow:0 0 0 4px rgba(90,162,255,.15)}
 .trTu .t1{font-weight:800;font-size:15px;margin:4px 0 2px;overflow-wrap:anywhere}
-.trTu .pv{color:#9fb1cf;font-size:12.5px;margin-bottom:7px;overflow-wrap:anywhere}
-.trTu .bl{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:#9fb1cf;flex-wrap:wrap}
+.trTu .pv{color:var(--ink);font-size:12.5px;margin-bottom:7px;overflow-wrap:anywhere}
+.trTu .bl{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink);flex-wrap:wrap}
 .trTu .ku{margin-top:7px;display:flex;flex-wrap:wrap;gap:4px}
-.trTu .ku span{background:#0f1d35;border-radius:6px;padding:2px 6px;font-size:11.5px;color:#cfe0ff}
-.trTu .ku em{font-style:normal;color:#ffd27a;font-weight:700;margin-left:3px}
-.trTu .ld{margin-top:6px;font-size:12px;color:#7ff0b0}.trTu .ld b{color:#ffd27a}
+.trTu .ku span{background:var(--card);border-radius:6px;padding:2px 6px;font-size:11.5px;color:var(--ink)}
+.trTu .ku em{font-style:normal;color:var(--gold);font-weight:700;margin-left:3px}
+.trTu .ld{margin-top:6px;font-size:12px;color:var(--green)}.trTu .ld b{color:var(--gold)}
 .trTu.big .t1{font-size:18px}
-.trSt{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;background:#3a3f55;color:#d4d9ea;white-space:nowrap}
-.trSt.sc{background:#1f5a3a;color:#7ff0b0}.trSt.sn{background:#5a4416;color:#ffd27a}.trSt.sd{background:#2d3550;color:#a9b8d6}
-.trBar{height:7px;border-radius:5px;background:#0b1424;overflow:hidden;margin:3px 0 2px}.trBar i{display:block;height:100%;border-radius:5px}
+.trSt{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;background:var(--line);color:var(--ink);white-space:nowrap}
+.trSt.sc{background:var(--l1b,rgba(76,194,126,.15));color:var(--green)}.trSt.sn{background:var(--l2b,rgba(230,177,68,.15));color:var(--gold)}.trSt.sd{background:var(--acc2);color:var(--ink)}
+.trBar{height:7px;border-radius:5px;background:var(--sf2,var(--acc2));overflow:hidden;margin:3px 0 2px}.trBar i{display:block;height:100%;border-radius:5px}
 .trBar.big{height:12px}
-.trEm{border:1px dashed #2a416b;border-radius:12px;padding:14px;text-align:center;color:#6d7f9e;font-size:13px}
-.trFree{margin-top:6px;font-size:12px;color:#8aa0c4;border-top:1px dashed #2a416b;padding-top:6px}
+.trEm{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-size:13px}
+.trFree{margin-top:6px;font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
 .trMo{padding:10px;min-width:0}
-.trMoH{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}.trMoH b{font-size:12px;color:#8aa0c4;padding:0 6px}
+.trMoH{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}.trMoH b{font-size:12px;color:var(--mut);padding:0 6px}
 .trMoG{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.trMoD{min-height:92px;border:1px solid #1e2c46;border-radius:9px;padding:5px;cursor:pointer;background:#111d33}
-.trMoD.out{opacity:.45}.trMoD.td{border-color:#5aa2ff}
-.trMoD>span{font-size:12px;color:#8aa0c4;font-weight:700}
-.trMoT{font-size:11.5px;border-radius:6px;padding:2px 6px;margin-top:3px;background:#3a3f55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trMoT.sc{background:#1f5a3a}.trMoT.sn{background:#5a4416}.trMoT.sel{outline:2px solid #5aa2ff}
-.trMoT em{font-style:normal;color:#ffd27a;font-weight:700}
-.trDet{border-left:1px solid #1e2c46;background:#13213a;padding:14px 16px 30px;overflow:auto}
+.trMoD{min-height:92px;border:1px solid var(--line);border-radius:9px;padding:5px;cursor:pointer;background:var(--card)}
+.trMoD.out{opacity:.45}.trMoD.td{border-color:var(--blue)}
+.trMoD>span{font-size:12px;color:var(--mut);font-weight:700}
+.trMoT{font-size:11.5px;border-radius:6px;padding:2px 6px;margin-top:3px;background:var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trMoT.sc{background:var(--l1,var(--green))}.trMoT.sn{background:var(--l2,var(--orange))}.trMoT.sel{outline:2px solid var(--blue)}
+.trMoT em{font-style:normal;color:var(--gold);font-weight:700}
+.trDet{border-left:1px solid var(--line);background:var(--card);padding:14px 16px 30px;overflow:auto}
 .trDh{display:flex;gap:8px;align-items:center}
-.trIme{flex:1;font-size:19px;font-weight:800;background:transparent;border:1px solid transparent;color:#fff;border-radius:9px;padding:6px 8px;font-family:inherit;min-width:0}
-.trIme:hover,.trIme:focus{border-color:#26385a;background:#0b1424;outline:none}
-.trX{background:none;border:1px solid #26385a;color:#cfe0ff;border-radius:9px;width:34px;height:34px;cursor:pointer;flex:none}
-.trDet .sub{color:#8aa0c4;margin:3px 8px 12px;font-size:12.5px}
+.trIme{flex:1;font-size:19px;font-weight:800;background:transparent;border:1px solid transparent;color:var(--ink);border-radius:9px;padding:6px 8px;font-family:inherit;min-width:0}
+.trIme:hover,.trIme:focus{border-color:var(--line);background:var(--sf2,var(--acc2));outline:none}
+.trX{background:none;border:1px solid var(--line);color:var(--ink);border-radius:9px;width:34px;height:34px;cursor:pointer;flex:none}
+.trDet .sub{color:var(--mut);margin:3px 8px 12px;font-size:12.5px}
 .trStp{display:flex;gap:4px;margin-bottom:12px}
-.trStp button{flex:1;font-size:11.5px;padding:7px 2px;border-radius:8px;background:#0b1424;color:#9fb1cf;font-weight:700;border:1px solid #1e2c46;cursor:pointer;font-family:inherit}
-.trStp button.on{background:#2a64c8;color:#fff;border-color:#2a64c8}
+.trStp button{flex:1;font-size:11.5px;padding:7px 2px;border-radius:8px;background:var(--sf2,var(--acc2));color:var(--ink);font-weight:700;border:1px solid var(--line);cursor:pointer;font-family:inherit}
+.trStp button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .trFg{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;margin-bottom:12px}
-.trFg label,.trOpL{display:block;font-size:11.5px;color:#8aa0c4;font-weight:700}
+.trFg label,.trOpL{display:block;font-size:11.5px;color:var(--mut);font-weight:700}
 .trFg .in,.trOpL .in{display:block;width:100%;margin-top:3px;padding:8px 10px;font-size:14px;box-sizing:border-box;font-family:inherit}
 .trOpL{margin:10px 0}
 .trKt{width:100%;border-collapse:collapse;font-size:13px;margin:2px 0 8px}
-.trKt th{font-size:11px;color:#8aa0c4;text-align:left;padding:5px 3px;border-bottom:1px solid #26385a;font-weight:700}
-.trKt td{padding:4px 3px;border-bottom:1px solid #1e2c46;vertical-align:middle}
+.trKt th{font-size:11px;color:var(--mut);text-align:left;padding:5px 3px;border-bottom:1px solid var(--line);font-weight:700}
+.trKt td{padding:4px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
 .trKt .r{text-align:right}.trKt .c{text-align:center}.trKt tfoot td{font-weight:800;border-bottom:0;padding-top:6px}
 .trKt .in{padding:5px 6px;font-size:13px;font-family:inherit;width:100%;box-sizing:border-box}
 .trKt .in.n{width:54px;text-align:right}.trKt .in.n.w{width:66px}.trKt .in.s{min-width:64px}
 .trKt td b{font-size:13px}
-.trKt .bad,.trLeft .bad{color:#ff8a8a}
+.trKt .bad,.trLeft .bad{color:var(--red)}
 .trDm{display:flex;align-items:center;gap:2px;margin-top:3px}.trDm .in.n{width:46px}
-.trRm{background:none;border:0;color:#7f93b5;cursor:pointer;font-size:14px;padding:3px 6px;border-radius:6px}
-.trRm:hover{color:#ff8a8a;background:#1c2e4f}
+.trRm{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:3px 6px;border-radius:6px}
+.trRm:hover{color:var(--red);background:var(--card)}
 .trAddR{display:flex;gap:8px;margin:4px 0 12px}.trAddR .in{flex:1;padding:8px 10px;font-family:inherit;font-size:14px}
 .trFill{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 6px}
-.trFi{background:#0b1424;border-radius:10px;padding:8px 10px}.trFi b{font-size:15px}.trFi small{color:#8aa0c4;font-size:11.5px;display:block;margin-bottom:3px}
-.trLeft{font-size:13px;color:#cfe0ff;margin:4px 2px 12px}
-.trMore{background:none;border:0;color:#6fb0ff;font-weight:700;font-size:13.5px;cursor:pointer;padding:4px 0;margin-bottom:8px;font-family:inherit}
-.trMore span{color:#ffb547}
+.trFi{background:var(--sf2,var(--acc2));border-radius:10px;padding:8px 10px}.trFi b{font-size:15px}.trFi small{color:var(--mut);font-size:11.5px;display:block;margin-bottom:3px}
+.trLeft{font-size:13px;color:var(--ink);margin:4px 2px 12px}
+.trMore{background:none;border:0;color:var(--blue);font-weight:700;font-size:13.5px;cursor:pointer;padding:4px 0;margin-bottom:8px;font-family:inherit}
+.trMore span{color:var(--orange)}
 .trBtns{display:flex;gap:8px;margin-top:6px}.trBtns .trB:first-child{flex:1}
-.trNk .mut,.trHi .mut{color:#8aa0c4}
-.trNkT{border:1px solid #22355a;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#152643}
-.trNkT .h{display:flex;align-items:center;gap:8px;margin-bottom:4px}.trNkT .h span{color:#8aa0c4;font-size:12.5px;flex:1}
-.trNkT .r{display:flex;gap:8px;font-size:13px;padding:2px 0}.trNkT .r span:first-child{flex:1}.trNkT .r b{color:#ffd27a}
+.trNk .mut,.trHi .mut{color:var(--mut)}
+.trNkT{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:var(--card)}
+.trNkT .h{display:flex;align-items:center;gap:8px;margin-bottom:4px}.trNkT .h span{color:var(--mut);font-size:12.5px;flex:1}
+.trNkT .r{display:flex;gap:8px;font-size:13px;padding:2px 0}.trNkT .r span:first-child{flex:1}.trNkT .r b{color:var(--gold)}
 .trLnk .in{width:100%;padding:8px;font-family:inherit;margin-top:4px}
-.trZg{font-size:12.5px;color:#cfe0ff;display:flex;flex-direction:column;gap:5px}.trZg span{color:#8aa0c4}
+.trZg{font-size:12.5px;color:var(--ink);display:flex;flex-direction:column;gap:5px}.trZg span{color:var(--mut)}
 .trHi{padding:14px 20px}
 .trHf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .trHf .in{padding:8px 10px;font-family:inherit;font-size:14px}.trHf #thQ{min-width:320px}
-.trKpi{display:flex;gap:10px;margin-bottom:12px}.trKpi div{background:#152643;border:1px solid #22355a;border-radius:12px;padding:10px 16px}.trKpi b{font-size:22px;display:block}.trKpi small{color:#8aa0c4}
+.trKpi{display:flex;gap:10px;margin-bottom:12px}.trKpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}.trKpi b{font-size:22px;display:block}.trKpi small{color:var(--mut)}
 .trHt{width:100%;border-collapse:collapse;font-size:13.5px}
-.trHt th{background:#152643;color:#9fb1cf;text-align:left;padding:8px;font-size:12px;position:sticky;top:0}
-.trHt td{padding:8px;border-bottom:1px solid #1e2c46;vertical-align:top}.trHt tr{cursor:pointer}.trHt tbody tr:hover td{background:#152643}
-.trHt .r{text-align:right}.trHt .bad{color:#ff8a8a;font-weight:700}.trHt .k em{font-style:normal;color:#ffd27a;font-weight:700}
+.trHt th{background:var(--card);color:var(--ink);text-align:left;padding:8px;font-size:12px;position:sticky;top:0}
+.trHt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.trHt tr{cursor:pointer}.trHt tbody tr:hover td{background:var(--card)}
+.trHt .r{text-align:right}.trHt .bad{color:var(--red);font-weight:700}.trHt .k em{font-style:normal;color:var(--gold);font-weight:700}
 .trCalcOv{position:fixed;inset:0;background:rgba(5,10,20,.6);z-index:9000;display:flex;align-items:center;justify-content:center}
-.trCalc{background:#13213a;color:#e8eef8;border:1px solid #26385a;border-radius:16px;width:min(520px,94vw);max-height:92vh;overflow:auto;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.trCalc .in{background:#0b1424;border:1px solid #26385a;color:#e8eef8;border-radius:9px;padding:8px 10px;font-family:inherit}
+.trCalc{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(520px,94vw);max-height:92vh;overflow:auto;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.trCalc .in{background:var(--sf2,var(--acc2));border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font-family:inherit}
 .trCcH{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:16px}
-.trCcL{font-size:12px;color:#8aa0c4;font-weight:700;margin:10px 0 5px}
-.trCcD{display:flex;gap:10px;margin-top:8px}.trCcD label{font-size:12px;color:#8aa0c4;flex:1}.trCcD .in{width:100%;box-sizing:border-box;margin-top:3px}
+.trCcL{font-size:12px;color:var(--mut);font-weight:700;margin:10px 0 5px}
+.trCcD{display:flex;gap:10px;margin-top:8px}.trCcD label{font-size:12px;color:var(--mut);flex:1}.trCcD .in{width:100%;box-sizing:border-box;margin-top:3px}
 .trCcN{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.trCcN>button[data-cn]{width:44px;height:44px;border-radius:10px;border:1px solid #26385a;background:#24365a;color:#fff;font-size:22px;font-weight:800;cursor:pointer}
+.trCcN>button[data-cn]{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--acc2);color:var(--ink);font-size:22px;font-weight:800;cursor:pointer}
 .trCcN .in{width:72px;height:44px;box-sizing:border-box;text-align:center;font-size:20px;font-weight:800}
 .trCcN .chk{font-size:14px;display:flex;align-items:center;gap:5px;margin:0 6px}
 .trCcN .trB{margin-left:auto;white-space:nowrap}
-.trCcList{margin:12px 0;border-top:1px solid #22355a}
-.trCcList>div{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid #1e2c46}.trCcList>div span{flex:1}
-.trCcList .mut{color:#8aa0c4;margin:10px 2px}
-.trCcR{background:#0b1424;border-radius:12px;padding:12px}
+.trCcList{margin:12px 0;border-top:1px solid var(--line)}
+.trCcList>div{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line)}.trCcList>div span{flex:1}
+.trCcList .mut{color:var(--mut);margin:10px 2px}
+.trCcR{background:var(--sf2,var(--acc2));border-radius:12px;padding:12px}
 .trCcR .big{font-size:20px;font-weight:800;margin-top:6px}
-.trCcR .lft{margin-top:4px;color:#cfe0ff}.trCcR .bad{color:#ff8a8a}
-.trCcF{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px}.trCcF .mut{color:#8aa0c4}
+.trCcR .lft{margin-top:4px;color:var(--ink)}.trCcR .bad{color:var(--red)}
+.trCcF{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px}.trCcF .mut{color:var(--mut)}
 
 .nlPvs{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
-.nlPv{border:1px solid #34507e;background:#1c2a44;border-radius:12px;padding:8px 12px;min-width:190px;text-align:left;color:inherit;font:inherit;cursor:pointer}
-.nlPv b{display:block;font-size:15px}.nlPv small{display:block;color:#9fb1cf;font-size:12.5px;margin-top:1px}
-.nlPv i{display:block;height:5px;border-radius:3px;background:#0f1524;margin-top:7px;overflow:hidden}.nlPv i em{display:block;height:100%;background:#4fd18b}
-.nlPv.on{border:2px solid #4f8cff;background:#203660;box-shadow:0 0 0 4px rgba(79,140,255,.15)}
+.nlPv{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-width:190px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.nlPv b{display:block;font-size:15px}.nlPv small{display:block;color:var(--ink);font-size:12.5px;margin-top:1px}
+.nlPv i{display:block;height:5px;border-radius:3px;background:var(--track);margin-top:7px;overflow:hidden}.nlPv i em{display:block;height:100%;background:var(--green)}
+.nlPv.on{border:2px solid var(--blue);background:var(--hl);box-shadow:0 0 0 4px rgba(79,140,255,.15)}
 .nlPv:disabled{opacity:.5;cursor:default}
-.nlPk{border:1px solid #34507e;border-radius:12px;background:#18233a;padding:10px 12px;margin:0 0 14px}
-.nlPk .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}.nlPk .h span{color:#9fb1cf;font-size:12.5px}
-.nlPkR{display:grid;grid-template-columns:24px 1fr auto 80px;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #26324a}
+.nlPk{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;margin:0 0 14px}
+.nlPk .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}.nlPk .h span{color:var(--ink);font-size:12.5px}
+.nlPkR{display:grid;grid-template-columns:24px 1fr auto 80px;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
 .nlPkR input[type=checkbox]{width:19px;height:19px}.nlPkR.off{opacity:.5}.nlPkR .in{width:80px;text-align:center}
-.nlPk .nlPkF{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:13px;color:#cfd7e6}.nlPk .nlPkF b{color:#ffd27a}
-.nlPvT{font-size:11px;font-weight:600;color:#8fb6ff;border:1px dashed #4f8cff;border-radius:6px;padding:0 5px;margin-left:6px}
-.nlPvQ{border:1px solid #4f8cff;border-radius:10px;background:#1c2a44;padding:8px 12px;margin:6px 0 10px;font-size:14px}
+.nlPk .nlPkF{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:13px;color:var(--ink)}.nlPk .nlPkF b{color:var(--gold)}
+.nlPvT{font-size:11px;font-weight:600;color:var(--blue);border:1px dashed var(--blue);border-radius:6px;padding:0 5px;margin-left:6px}
+.nlPvQ{border:1px solid var(--blue);border-radius:10px;background:var(--card);padding:8px 12px;margin:6px 0 10px;font-size:14px}
 .nlPvQ .rpB{margin-left:6px}
-.trNkT.ramp{border-color:#5a4a2a}.trNkT.ramp .h span{color:#ffd27a}
-.trMiss{border:1px dashed #5a4a2a;border-radius:9px;padding:8px 12px;color:#ffd27a;margin:0 0 8px;font-size:13px}
-html[data-theme="light"] .nlPv,html[data-theme="light"] .nlPk,html[data-theme="light"] .nlPvQ{background:#eef4ff;border-color:#9db8e8}
+.trNkT.ramp{border-color:var(--l2,var(--orange))}.trNkT.ramp .h span{color:var(--gold)}
+.trMiss{border:1px dashed var(--l2,var(--orange));border-radius:9px;padding:8px 12px;color:var(--gold);margin:0 0 8px;font-size:13px}
+html[data-theme="light"] .nlPv,html[data-theme="light"] .nlPk,html[data-theme="light"] .nlPvQ{background:var(--ink);border-color:var(--ink)}
 html[data-theme="light"] .nlPv small,html[data-theme="light"] .nlPk .h span,html[data-theme="light"] .nlPk .nlPkF{color:#4a5a78}
 
-.trMl{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}.trMl .chk{display:flex;align-items:center;gap:8px;font-size:14px}.trCalc .mut{color:#8aa0c4}
+.trMl{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}.trMl .chk{display:flex;align-items:center;gap:8px;font-size:14px}.trCalc .mut{color:var(--mut)}
 .trDay .dh .trDp{font-size:13px}
 .trMlR{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
-.trSt.ss{background:#2a3f6b;color:#9fc3ff}.trMoT.ss{background:#2a3f6b}
+.trSt.ss{background:var(--line);color:var(--blue)}.trMoT.ss{background:var(--line)}
 .trUr2{display:flex;gap:6px;margin-top:3px}.trUr2 .in{margin-top:0!important}
-.trNo{color:#ffd27a}.trNoC{font-size:11px;color:#ffd27a;font-weight:700;margin-left:4px}
-.trKmB{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:13px;color:#cfe0ff}.trKmB b{color:#ffd27a}
-.trKmW{overflow-x:auto}.trKm th.c,.trKm td.c{text-align:center}.trKm th b{color:#ffd27a}.trKm .in.n{width:54px}.trKm .in.s{width:86px;text-align:center}
-.trKm tfoot small{color:#8aa0c4;font-weight:500}.trKm .wa{color:#ffb547}.trKm .bad{color:#ff8a8a}
+.trNo{color:var(--gold)}.trNoC{font-size:11px;color:var(--gold);font-weight:700;margin-left:4px}
+.trKmB{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;font-size:13px;color:var(--ink)}.trKmB b{color:var(--gold)}
+.trKmW{overflow-x:auto}.trKm th.c,.trKm td.c{text-align:center}.trKm th b{color:var(--gold)}.trKm .in.n{width:54px}.trKm .in.s{width:86px;text-align:center}
+.trKm tfoot small{color:var(--mut);font-weight:500}.trKm .wa{color:var(--orange)}.trKm .bad{color:var(--red)}
 .trStp button{font-size:11px}
 .nlNoR .in{font-size:17px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.nlPvOk{border:1px solid #2f7a52;background:rgba(79,209,139,.1);color:#7ff0b0;border-radius:9px;padding:7px 12px;margin:6px 0 10px;font-weight:700}
+.nlPvOk{border:1px solid var(--l1,var(--green));background:rgba(79,209,139,.1);color:var(--green);border-radius:9px;padding:7px 12px;margin:6px 0 10px;font-weight:700}
 .trUr2 .in{flex:1;min-width:0;padding-left:6px!important;padding-right:4px!important}
 
 /* v73 – urejevalnik prevoza čez cel zaslon */
 .trPage.trEdOn .trTop{display:none}
 .trBody.ed{grid-template-columns:300px minmax(0,1fr)}
-.trBody.ed .trDet{border-left:0;background:#0f1a2e;padding:0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.trEdBar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#13213a;border-bottom:1px solid #1e2c46;flex-wrap:wrap}
-.trBack{width:42px;height:42px;border-radius:10px;border:1px solid #2a3d62;background:#0b1424;color:#cfe0ff;font-size:20px;cursor:pointer;flex:none}
-.trBack:hover{border-color:#5aa2ff;color:#fff}
+.trBody.ed .trDet{border-left:0;background:var(--bg);padding:0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.trEdBar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.trBack{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--sf2,var(--acc2));color:var(--ink);font-size:20px;cursor:pointer;flex:none}
+.trBack:hover{border-color:var(--blue);color:var(--ink)}
 .trEdNm{display:flex;flex-direction:column;min-width:240px;flex:0 1 400px}
 .trEdNm .trIme{font-size:22px;padding:4px 8px}
-.trEdNm .sub{color:#8aa0c4;font-size:12px;margin:1px 9px 0}
-.trNoB{background:#2b2410;color:#ffd27a;border:1px solid #6b5520;border-radius:8px;padding:6px 11px;font-weight:800;font-size:15px;letter-spacing:.04em;flex:none}
+.trEdNm .sub{color:var(--mut);font-size:12px;margin:1px 9px 0}
+.trNoB{background:var(--l2b,var(--acc2));color:var(--gold);border:1px solid var(--l2,var(--orange));border-radius:8px;padding:6px 11px;font-weight:800;font-size:15px;letter-spacing:.04em;flex:none}
 .trEdBar .trStp{margin:0;flex:none}
 .trEdBar .trStp button{flex:none;padding:8px 10px;font-size:12px}
 .trEdBar .trB{white-space:nowrap}
 .trEdG{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px}
 .trEdC{overflow:auto;padding:16px 22px 40px;min-width:0}
-.trEdR{overflow:auto;padding:16px 18px 40px;background:#13213a;border-left:1px solid #1e2c46}
+.trEdR{overflow:auto;padding:16px 18px 40px;background:var(--card);border-left:1px solid var(--line)}
 .trFg.f4{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
 .trSw{display:inline-block;width:5px;height:18px;border-radius:3px;margin-right:8px;vertical-align:-4px}
 .trEdC .trKt{font-size:14px}.trEdC .trKt td b{font-size:14px}.trEdC .trKt td{padding:6px 4px}
 .trWq{width:100%;box-sizing:border-box;padding:9px 11px;margin-bottom:10px;font-family:inherit;font-size:14px}
-.trPage .ok{color:#7ff0b0}.trPage .wa{color:#ffb547}.trPage .bad{color:#ff8a8a}
+.trPage .ok{color:var(--green)}.trPage .wa{color:var(--orange)}.trPage .bad{color:var(--red)}
 /* tlocrt */
 .trFls{margin:2px 0 14px}
-.trFlK{border:1px solid #22355a;border-radius:12px;background:#13213a;padding:12px 14px;margin-bottom:10px}
-.trFlK .h{display:flex;gap:12px;align-items:center;margin-bottom:8px;font-size:13px;color:#8aa0c4;flex-wrap:wrap}
-.trFlK .h b{color:#e8eef8;font-size:15px}.trFlK .cd{color:#ffd27a;font-weight:800;letter-spacing:.04em}
+.trFlK{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+.trFlK .h{display:flex;gap:12px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.trFlK .h b{color:var(--ink);font-size:15px}.trFlK .cd{color:var(--gold);font-weight:800;letter-spacing:.04em}
 .trFlK .pl{margin-left:auto}.trFlK .pl b{font-size:13px}
-.trFlo{position:relative;height:84px;border:2px solid #3a5280;border-radius:6px 16px 16px 6px;background:#0b1730;display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:4px;margin-right:26px}
-.trFlo:after{content:"";position:absolute;right:-24px;top:14px;width:20px;height:52px;border:2px solid #3a5280;border-left:0;border-radius:0 10px 10px 0}
-.trFlo i{border-radius:3px;border:1px dashed #2a3d62}
-.trFlK .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:#cfe0ff}
+.trFlo{position:relative;height:84px;border:2px solid var(--line);border-radius:6px 16px 16px 6px;background:var(--sf2,var(--acc2));display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:4px;margin-right:26px}
+.trFlo:after{content:"";position:absolute;right:-24px;top:14px;width:20px;height:52px;border:2px solid var(--line);border-left:0;border-radius:0 10px 10px 0}
+.trFlo i{border-radius:3px;border:1px dashed var(--line)}
+.trFlK .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12.5px;color:var(--ink)}
 .trFlK .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.trFlN{font-size:12px;margin:4px 2px;color:#8aa0c4}
+.trFlN{font-size:12px;margin:4px 2px;color:var(--mut)}
 /* računi */
 .trRc{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.trRcR{border:1px solid #22355a;border-radius:11px;padding:9px 10px;background:#0f1d35}
-.trRcR.ok{border-color:#2f7a52;background:rgba(79,209,139,.07)}
-.trRcR.miss{border-color:#6b5520;background:rgba(255,181,71,.06)}
+.trRcR{border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:var(--card)}
+.trRcR.ok{border-color:var(--l1,var(--green));background:rgba(79,209,139,.07)}
+.trRcR.miss{border-color:var(--l2,var(--orange));background:rgba(255,181,71,.06)}
 .trRcR .a{display:flex;align-items:center;gap:8px}
-.trRcR .a b{color:#ffd27a;min-width:54px}
+.trRcR .a b{color:var(--gold);min-width:54px}
 .trRcR .a .in{flex:1;min-width:0;padding:7px 9px;font-family:inherit;font-size:14px}
-.trRcR .chk{display:flex;align-items:center;gap:5px;font-size:12.5px;white-space:nowrap;color:#cfe0ff}
+.trRcR .chk{display:flex;align-items:center;gap:5px;font-size:12.5px;white-space:nowrap;color:var(--ink)}
 .trRcR .b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
-.trRcR .b label{font-size:11px;color:#8aa0c4;font-weight:700}
+.trRcR .b label{font-size:11px;color:var(--mut);font-weight:700}
 .trRcR .b .in{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px 9px;font-family:inherit;font-size:14px}
-.trRcS{font-size:13px;color:#cfe0ff;padding:2px 2px 0}
+.trRcS{font-size:13px;color:var(--ink);padding:2px 2px 0}
 /* kartice v koledarju */
-.trTu{border-left:4px solid #ffb547}
-.trTu.ss{border-left-color:#8fb0ff}.trTu.sc{border-left-color:#4f9bff}.trTu.sn,.trTu.sd{border-left-color:#4fd18b}
-.trTu.sel{border-width:2px 2px 2px 4px;border-color:#5aa2ff}
+.trTu{border-left:4px solid var(--orange)}
+.trTu.ss{border-left-color:var(--blue)}.trTu.sc{border-left-color:var(--blue)}.trTu.sn,.trTu.sd{border-left-color:var(--green)}
+.trTu.sel{border-width:2px 2px 2px 4px;border-color:var(--blue)}
 .trTu .tt{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.trTu .pv b{color:#e8eef8;font-weight:700}
-.trTu .bl b{color:#e8eef8}
+.trTu .pv b{color:var(--ink);font-weight:700}
+.trTu .bl b{color:var(--ink)}
 .trTu .km{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
-.trTu .km span{font-size:11.5px;color:#ffd27a;background:#2b2410;border-radius:6px;padding:2px 6px}
-.trTu .inv{margin-top:6px;font-size:12px;color:#ffb547;font-weight:700}
-.trTu .op{margin-top:7px;font-size:12.5px;color:#cfe0ff;border-left:3px solid #e8a33d;padding-left:8px;white-space:pre-wrap}
+.trTu .km span{font-size:11.5px;color:var(--gold);background:var(--l2b,var(--acc2));border-radius:6px;padding:2px 6px}
+.trTu .inv{margin-top:6px;font-size:12px;color:var(--orange);font-weight:700}
+.trTu .op{margin-top:7px;font-size:12.5px;color:var(--ink);border-left:3px solid var(--orange);padding-left:8px;white-space:pre-wrap}
 .trTk{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
-.trTk td{padding:5px 2px;border-top:1px solid #22355a}.trTk .r{text-align:right}.trTk b{color:#ffd27a}.trTk .mut{color:#8aa0c4}
-.trDay .dh small em{font-style:normal;color:#6fb0ff;font-weight:700}
-.trEm{cursor:pointer}.trEm small{color:#5aa2ff}.trEm:hover{border-color:#5aa2ff}
+.trTk td{padding:5px 2px;border-top:1px solid var(--line)}.trTk .r{text-align:right}.trTk b{color:var(--gold)}.trTk .mut{color:var(--mut)}
+.trDay .dh small em{font-style:normal;color:var(--blue);font-weight:700}
+.trEm{cursor:pointer}.trEm small{color:var(--blue)}.trEm:hover{border-color:var(--blue)}
 .trCal.day .trDay{border-right:0;padding:16px 20px}
 .trCal.day .dh b{font-size:19px}.trCal.day .dh small{font-size:13px}
 .trDayL{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
 .trDayL .trTu{margin:0;padding:12px 14px}
 /* zgodovina */
 .trHf2{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.trChip{background:#0b1424;border:1px solid #26385a;color:#cfe0ff;border-radius:20px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}
-.trChip.on{background:#2a64c8;border-color:#2a64c8;color:#fff}
-.trChip b{margin-left:4px;color:#ffd27a}.trChip.on b{color:#fff}
+.trChip{background:var(--sf2,var(--acc2));border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.trChip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.trChip b{margin-left:4px;color:var(--gold)}.trChip.on b{color:#fff}
 .trKpi{flex-wrap:wrap}
-.trHt tfoot td{font-weight:800;padding:8px;border-top:2px solid #26385a}
-.trHt small.mut{color:#8aa0c4}
+.trHt tfoot td{font-weight:800;padding:8px;border-top:2px solid var(--line)}
+.trHt small.mut{color:var(--mut)}
 .trEdNm{flex:1 1 320px}
 .trEdBar .trStp{order:10;flex-basis:100%;margin-left:54px}
 .trFg.f4{grid-template-columns:1fr 1.35fr 1.2fr 1fr}
 .trKm .in.s{width:112px}
-.trDay .ds{font-size:12px;color:#8aa0c4;margin:-6px 0 10px}.trDay .ds em{font-style:normal;color:#6fb0ff;font-weight:700}
+.trDay .ds{font-size:12px;color:var(--mut);margin:-6px 0 10px}.trDay .ds em{font-style:normal;color:var(--blue);font-weight:700}
 .trHf .in[type=date]{width:auto;flex:none}.trHf #thQ{flex:1;min-width:260px}
 .trPage .nw{white-space:nowrap}
 .trEdNm .trIme{width:100%;box-sizing:border-box}
@@ -1358,7 +1358,19 @@ html[data-theme="light"] .nlPv small,html[data-theme="light"] .nlPk .h span,html
 .zpDl{display:flex;align-items:center;gap:12px;margin:12px 0}.zpDl b{min-width:80px}.zpDl .in{flex:1;padding:9px 11px;font-family:inherit}
 .zpDc{display:flex;align-items:center;gap:8px;margin:14px 0 6px}
 .zpDb{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.rkNoH{font-size:13px;font-weight:800;color:#ffd27a;background:#2b2410;border:1px solid #6b5520;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:3px}
+.rkNoH{font-size:13px;font-weight:800;color:var(--gold);background:var(--l2b,var(--acc2));border:1px solid var(--l2,var(--orange));border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:3px}
+
+/* v76 – Nalogi: unos preko cijelog ekrana, Danes ispod */
+html.dsk .nlGrid.nlW1{grid-template-columns:minmax(0,1fr)}
+html.dsk .nlW1 .nlTbR{display:grid;grid-template-columns:minmax(0,1.2fr) 96px minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+html.dsk .nlW1 .nlTbR>div{min-width:0}
+html.dsk .nlW1 .nlTbR input.in{width:100%!important;max-width:none!important}
+html.dsk .nlOpR{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:end}
+html.dsk .nlOpR .nlGo{margin:0;height:52px}
+html.dsk .nlOpR .in{width:100%;box-sizing:border-box;height:52px}
+html.dsk .nlDanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;margin:4px 0 10px}
+html.dsk .nlDanes .nlLi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--sf2,var(--acc2));min-width:0}
+html.dsk .nlDanes .nlLi:hover{border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -1416,7 +1428,7 @@ sl:{search:'Išči podjetje ali lokacijo…',sum:'{0} zasedeno · {1} prosto · 
  cfgHelp:'Prilepite nastavitve Firebase (firebaseConfig) in izmislite kodo skladišča.',cfgPh:'const firebaseConfig = { apiKey: ... }',kodPh:'Koda skladišča, npr. skladisce-7k2x',connect:'Poveži',
  noCfg:'V prilepljenem besedilu ne vidim apiKey in projectId',shortKod:'Koda skladišča: vsaj 4 znaki',invite:'📤 Pošlji povezavo sodelavcem',inviteTxt:'Odpri to povezavo na telefonu za aplikacijo Lokacije (nato »Dodaj na začetni zaslon«) in se prijavi s svojo e-pošto:',linkCopied:'Povezava kopirana',
  disc:'Prekini povezavo na tem telefonu',discQ:'Prekiniti povezavo? Podatki ostanejo v bazi.',
- members:'Člani z dostopom',owner:'Odpremnik',addMember:'Dodaj člana',mEmail:'E-pošta',mName:'Ime',removeQ:'Odstraniti dostop za {0}?',onlyOwner:'Za druge nastavitve nimate dovoljenja.',yes:'Da',no:'Ne',updated:'Nova različica – osvežujem …',dupN:'{0}× dvojna',dupChk:'Dvojne palete (število = dvojnih)',dupAdd:'+ dvojna',lastChB:'🕘 Zadnje spremembe ({0})',capB:'⚙️ Zmogljivost',undo:'↩',undoQ:'Razveljaviti: {0}?',undone:'razveljavljeno',undoFix:'↩ popravek',undoDone:'Razveljavljeno',mvNoDup:'Na {0} ni dvojnih palet {1}.',repPerm:'Lahko vidi poročila',repB:'📈 Poročila',repT:'Poročila',pToday:'Danes',pYest:'Včeraj',pWeek:'Ta teden',pLWeek:'Prejšnji teden',pMonth:'Ta mesec',pRange:'Od – do',pShow:'Prikaži',rIn:'Vneseno',rOut:'Odvzeto / naloženo',rMv:'Premaknjeno',rByFirm:'Po podjetjih (kupcih)',rByW:'Po delavcih',rByDay:'Po dnevih',rDet:'Podrobno',rFirmF:'Filter: podjetje (neobvezno)',rWF:'Vsi delavci',rLoading:'Nalagam …',rNone:'Ni sprememb v tem obdobju.',rFix:'popravki (ne štejejo)',rDate:'Datum',rFirm:'Podjetje',rWk:'Delavec',rMore:'Prikazanih prvih {0} vrstic.',loadedB:'🚚 Naloži',moveAllB:'⇄ Premakni vse',delLocB:'🗑 Izbriši lokacijo (ni naloženo)',loadedQ:'Vse z lokacije {0} je naloženo?',loadedFQ:'{0} z lokacije {1} – kaj se je zgodilo?',loadedF:'🚚 Naloženo ({0})',delF:'🗑 Izbriši (ni naloženo)',delQ:'Izbrisati vse z lokacije {0}? (ni naloženo)',loadedAll:'🚚 Naloženo – vse z lokacije',loadedFirm:'🚚 Naloženo: {0} (vse palete)',delAll:'🗑 Izbriši vse z lokacije',delFirm:'🗑 Izbriši: {0}',loaded:'naloženo',deleted:'izbrisano',rDel:'izbrisano (ne šteje)',mvAllT:'Premakni vse z lokacije {0}',exitQ:'Za izhod pritisnite Nazaj še enkrat',ovUse:'Zasedenost regalov',ovPlaces:'mest',ovLocs:'Lokacije',kOcc:'zasedeno',kFree:'prosto',kPal:'palet',kPlaces:'prostih mest',pickFirm:'Izberite podjetje:',newFirm:'novo',firmsB:'🏢 Podjetja',fmT:'Seznam podjetij',fmSearch:'Išči podjetje, kratko ime ali šifro…',fmNew:'+ Novo podjetje',fmName:'Naziv (kot na pack listi)',fmAlias:'Kratko ime za glas (več ločite z vejico)',fmCode:'Šifra kupca',fmSave:'Shrani',fmDel:'Izbriši podjetje',fmDelQ:'Izbrisati podjetje {0} s seznama?',fmOnLoc:'Podjetje je trenutno na lokacijah: {0}. Izbrisati s seznama vseeno? (Na lokacijah ostane.)',fmDup:'Podjetje s tem imenom že obstaja.',fmDupCode:'Šifra {0} že pripada podjetju {1}.',fmNeedName:'Vpišite naziv.',fmSaved:'✓ Shranjeno',fmIzg:'izgovor',fmCodeL:'šifra',fmNow:'zdaj {0} na {1} lok.',fmNone:'Ni podjetij. Dodajte prvo.',fmPerm:'Lahko dodaja in ureja podjetja',fmRen:'Preimenovano tudi na lokacijah.',primName:'Odpremni regal',dodBoxes:'škatle',dodAdd:'Dodaj na paleto',dodNow:'zdaj',dodDone:'Dodano na paleto',dodDoneGo:'Dodano – nadaljuj naklad',dodCancel:'Prekliči naklad',dodAlready:'Že dodano: {0}, {1}',dodFirst:'Najprej dodaj!',dodWait:'Pred nakladom čaka dodatek:',dodLock:'Brez potrditve »Dodano« naklada ni mogoče potrditi.',dodT:'Odprti dodatki',dodNew:'Nov dodatek',dodNone:'Ni odprtih dodatkov.',optional:'neobvezno',dodWhat:'Kaj dodati (število + opis)',dodOpisPh:'škatle – neoznačene',dodWhere:'Kje je zdaj',dodWherePh:'ali vpišite, npr. na mizi, ob rampi',dodPhoto:'Slika',dodPhotoNew:'Nova slika',dodSave:'Shrani dodatek',dodBig:'Slika je prevelika – poskusite znova.',dodNeedFirm:'Vpišite podjetje.',dodNeedWhat:'Vpišite število ali opis.',dodSaved:'Dodatek shranjen',dodDupT:'Že čaka dodatek',dodDupQ:'Za {0} že čaka spodnji dodatek. So to iste stvari ali nove?',dodSame:'To so iste – ne dodaj',dodNewToo:'Nove – dodaj',dodNotAdded:'Ni dodano (že vpisano)',dodOpenN:'{0} odprti dodatki – dodaj na paleto',dodRep:'ODPRTI DODATKI',dodDoneH:'dodano na paleto',dodNewH:'nov dodatek',hQ:'📌 Dodatki in posebno',dodNoWhere:'kje – ni vpisano',dodDel:'Izbriši dodatek',dodDelQ:'Res izbrišem?',dodDeleted:'Dodatek izbrisan',dodDelH:'izbrisan dodatek',verL:'različica',verNew:'✓ Nameščena različica {0}',hoT:'Predaja',hoHead:'PREDAJA IZMENE',hoBy:'Predal',hoPrev:'prejšnja predaja',hoLoc:'Stanje lokacij',hoEmptyN:'… prazne lokacije niso naštete',hoTot:'Vse skupaj',hoFirms:'Po podjetjih',hoCh:'Spremembe v izmeni',hoOpen:'Odprto',nzL:'Naziv',mColor:'Barva v zgodovini',nzNew:'+ Nov naziv …',nzPh:'npr. Vodja izmene',nzDef:'Odpremnik',fT:'Slike za mail',fSetSub:'naslovi in vrste',fCam:'Slikaj',fCamMore:'Slikaj še',fGal:'Iz galerije',fEmpty:'Še ni slik. Pritisnite 📷 Slikaj.',fVrsta:'Vrsta',fFirm:'Podjetje (neobvezno)',fOp:'Opomba (neobvezno)',fOpPh:'npr. Kitajska, poškodovan vogal',fSubj:'Zadeva maila',fTo:'Prejemniki',fPrev:'Predogled maila',fLokL:'Lokacija',fByL:'poslal',fHint:'Ob pošiljanju se izbrani naslovi kopirajo – v Gmailu v polju »Za« pridržite prst in izberite Prilepi. Nasvet: v meniju za deljenje Gmail pridržite in izberite »Pripni« – potem je vedno prvi.',fSend:'Pošlji po mailu',fNoImg:'Najprej naredite vsaj eno sliko.',fSlike:'Slike',fBy:'Poslal',fLokS:'lok.',fDone:'Poslano – zapis je v zgodovini.',fDoneTo:'Naslovi so kopirani – v Gmailu jih prilepite v »Za«.',fSent:'Poslano: {0}',fSetT:'Naslovi in vrste',fAddr:'Naslovi prejemnikov',fAddrH:'★ = vedno izbran (stalni naslov).',fDef:'stalni',fNoAddr:'Ni shranjenih naslovov – dodajte ga spodaj.',fVrste:'Vrste slik',fNewV:'Nova vrsta',fBadMail:'Vpišite pravi e-poštni naslov.',fFall:'Slike so prenesene – dodajte jih v mail.',pFoto:'📷 Slike za mail',pFotoS:'Slike',pOnl:'Vidi, kdo je online',pOnlS:'Online',pCil:'🎯 Cilji – postavlja cilje in zaključi dobavo',pCilS:'Cilji',pNav:'📢 Navodila – piše navodila za vse',pNavS:'Navodila',pIme:'👤 Vidi imena – v zgodovini in poročilih vidi, kdo je delal',pImeS:'Imena',pRek:'⚠ Reklamacije – vnaša reklamacije pri nakladih',pRekS:'Reklamacije',pNal:'📋 Nalogi – prijavnica: vnaša naloge za naklad (tablica, firme, palete)',pNalS:'Nalogi',pPrev:'🗺 Prevozi – načrtuje prevoze (koledar, kupci, izvoz)',pPrevS:'Prevozi',pSkup:'📊 Skupine firm – ustvarja in ureja skupine firm za poročila',pSkupS:'Skupine',prOn:'online',prNow:'pravkar',prNever:'še ni bil aktiven',prAgo:'pred {0} min',prToday:'danes {0}',prYday:'včeraj {0}',prLast:'zadnjič',onN:'{0} online',today:'Danes',yday:'Včeraj',hAll:'Vse',hG:'➕ Dodano',hO:'🚚 Naloženo',hB:'⇄ Premiki',hR:'➖ Odvzeto',hD:'🗑 Izbrisano',hP:'📷 Slike',pAll:'Vse',pD:'Danes',pY:'Včeraj',pW:'Teden',hMine:'Samo moje',hMore:'⬇ Naloži starejše',hSearch:'Išči: podjetje, lokacija, K1, delavec …',hRem:'odvzeto',kont:'Kontejner',kOther:'drugo',kNone:'brez',kPh:'npr. K5 ali KINA',ldT:'Naloži',ldHelp:'Vpišite, koliko palet posameznega podjetja je naloženih. Nič ni izbrano vnaprej.',ldOn:'na lokaciji {0}',ldWarn:'Te palete so za {0}!',ldAll:'vse',ldOk:'🚚 Potrdi – naloženo',ldDel:'🗑 Izbriši (ni naloženo)',ldDelQ:'Izbrisati vpisane palete brez nalaganja?',ldWill:'Skupaj {0} palet',ldNone:'Vpišite količino pri podjetju.',prej:'prej',rMsgs:'ODPRTA SPOROČILA',fmRenH:'Če popravite ime, stanje na lokacijah ostane enako. Zgodovina si zapomni staro ime.',fmMergeQ:'Podjetje »{1}« že obstaja. Združiti »{0}« z »{1}«? Vse palete se prenesejo na »{1}«.',fmMerged:'Združeno v {0}',fmNoDel:'Podjetja ni mogoče izbrisati, ker ima palete na lokacijah:',back:'← Nazaj',sMoje:'Moje',sDelo:'Delo',sClani:'Člani',sOwn:'Upravljanje',profT:'Moj profil',profSub:'tema, velikost pisave, odjava',profH:'Velja samo za ta telefon.',thT:'Tema',thDark:'Temna',thLight:'Svetla',fsT:'Velikost pisave',fsN:'Normalna',fsB:'Večja',fsX:'Največja',memT:'Člani in pravice',memN:'{0} članov',memDup:'Ta član že obstaja.',roleL:'Dovoljenje',permL:'Pravice',mRemove:'Odstrani dostop',roleWs:'Lahko ureja',roleVs:'Samo ogled',pSadm:'Administrator sporočil (vidi vsa sporočila, piše vsem)',pSadmS:'Admin sporočil',pMsg:'Sporočila (vidi sporočila zanj, odgovarja administratorjem)',pMsgS:'Sporočila',fmPermS:'Podjetja',pFirmDel:'Lahko briše podjetja',pFirmDelS:'Briše podjetja',repPermS:'Poročila',pLoc:'Lokacije in regali, zmogljivosti',pLocS:'Lokacije',conT:'Povezava',oldT:'Stare lokacije',oldN:'{0} s paletami',oldH:'Lokacije, ki jih ni več na seznamu, a imajo še palete. Palete premaknite na pravo lokacijo ali jih izbrišite.',oldNone:'Ni starih lokacij s paletami.',oldMv:'Premakni',oldDel:'Izbriši palete',oldDelQ:'Izbrisati vse palete s stare lokacije {0}?',msgT:'Sporočila',mNewB:'Novo sporočilo',mOpen:'Odprta',mDoneT:'Opravljena',mDelT:'🗑 Izbrisana',mNone:'Ni sporočil.',mAll:'Vsi',mTo:'Za',mTxt:'Sporočilo',mLok:'Lokacija (neobvezno)',mImpC:'Pomembno',mSend:'Pošlji',mSent:'Poslano',mNoRcp:'Ni prejemnikov – sporočila še niso dodeljena.',mDone:'Opravljeno',mDoneBy:'Opravljeno: {0}, {1}',mDelBy:'Izbrisal: {0}, {1}',mReopen:'Ponovno odpri',mReply:'Odgovori',mDelQ:'Izbrisati sporočilo?',mImp:'Pomembno sporočilo',mRead:'Prebrano',mAllB:'Vsa sporočila',rgT:'Lokacije in regali',rgNew:'+ Nov regal',rgName:'Ime regala',rgPrim:'⭐ Odpremni (glavni) regal – zgoraj, z okenci zasedeno/prosto',rgCols:'Število stolpcev na zaslonu (višine)',rgLocs:'Lokacije (ločene z vejico)',rgLocsH:'Lokacijo lahko dopišete ali izbrišete. Lokacije s paletami ni mogoče izbrisati.',rgDel:'Izbriši regal',rgDelQ:'Izbrisati regal {0}?',rgHasPal:'Na lokacijah so palete: {0}',rgClash:'Te lokacije že obstajajo: {0}',rgStyle:'Oblika oznake',rgNum:'Številka regala',rgPos:'Pozicije od – do',rgNoPos:'Regal nima pozicij (samo višine)',rgHei:'Višine od – do',rgCap:'Zmogljivost lokacije v tem regalu (neobvezno)',rgCErr:'Pri obliki 520 so pozicije in višine lahko samo 0–9.',rgWill:'Ustvarjenih bo {0} lokacij:',rgCapS:'zmogljivost {0}',spPh:'Nova lokacija, npr. SVEA',spDup:'Lokacija že obstaja.',spDelQ:'Izbrisati lokacijo {0}?',capT:'Zmogljivosti',capRg:'Privzeto za ta regal =',capHelp2:'Velja za vse lokacije, ki nimajo svoje številke.',capLow:'Vse najnižje višine =',capSetB:'Nastavi',capLowDone:'Nastavljeno za {0} lokacij – pritisnite Shrani',capSpH:'Prazno = brez omejitve.',pend:'⏳ Čaka na povezavo: {0} lok. – shrani se samodejno',pendOld:'⚠ Spremembe še niso poslane ({0} lok.). Pojdite na mesto s signalom.',loadingW:'Še nalagam … poskusite čez trenutek',done:'✓ Končano',qAdd:'Hitro dodaj',mvT:'Premik',mvTo:'Premakni v',mvQty:'Število palet',mvBtn:'⇄ Premakni',mvDone:'Premaknjeno: {0} → {1}',mvNone:'Na lokaciji {0} ni {1}.',mvEmpty:'Lokacija {0} je prazna.',mvCap:'Na voljo samo {0} – premaknem {0}.',eSame:'Lokaciji sta isti.',eMoveFirm:'Na lokaciji {0} je več podjetij – povejte katero, npr. »Zunaj Romunija 20 v Šotor kupci«.',capsL:'Posebna zmogljivost (regal ali lokacija)',capsH:'Ena v vrstici, npr.<br><b>05 = 4</b> (cel regal 05)<br><b>06-02 = 5</b> (samo lokacija 06-02)<br><b>07-04 = 5</b> (vse višine pozicije 07-04)<br><b>Vani = 30</b><br>Ostalo uporablja zmogljivost zgoraj.',capLoc:'Zmogljivost te lokacije',capSet:'Shrani',spec:'Ostale lokacije',specL:'Ostale lokacije (ena v vrstici)',specH:'Npr. Vani, Nadstrešek, Dule šotor, Šotor. Brez omejitve zmogljivosti. Z glasom: »Vani Romunija 15«.',noFirm:'Brez oznake',noRes:'Ni zadetkov.',pals:'pal.',roleW:'Lahko ureja',roleV:'Samo ogled',viewOnly:'Imate samo ogled – sprememb ne morete vnašati.',role:'Vloga',
+ members:'Člani z dostopom',owner:'Odpremnik',addMember:'Dodaj člana',mEmail:'E-pošta',mName:'Ime',removeQ:'Odstraniti dostop za {0}?',onlyOwner:'Za druge nastavitve nimate dovoljenja.',yes:'Da',no:'Ne',updated:'Nova različica – osvežujem …',dupN:'{0}× dvojna',dupChk:'Dvojne palete (število = dvojnih)',dupAdd:'+ dvojna',lastChB:'🕘 Zadnje spremembe ({0})',capB:'⚙️ Zmogljivost',undo:'↩',undoQ:'Razveljaviti: {0}?',undone:'razveljavljeno',undoFix:'↩ popravek',undoDone:'Razveljavljeno',mvNoDup:'Na {0} ni dvojnih palet {1}.',repPerm:'Lahko vidi poročila',repB:'📈 Poročila',repT:'Poročila',pToday:'Danes',pYest:'Včeraj',pWeek:'Ta teden',pLWeek:'Prejšnji teden',pMonth:'Ta mesec',pRange:'Od – do',pShow:'Prikaži',rIn:'Vneseno',rOut:'Odvzeto / naloženo',rMv:'Premaknjeno',rByFirm:'Po podjetjih (kupcih)',rByW:'Po delavcih',rByDay:'Po dnevih',rDet:'Podrobno',rFirmF:'Filter: podjetje (neobvezno)',rWF:'Vsi delavci',rLoading:'Nalagam …',rNone:'Ni sprememb v tem obdobju.',rFix:'popravki (ne štejejo)',rDate:'Datum',rFirm:'Podjetje',rWk:'Delavec',rMore:'Prikazanih prvih {0} vrstic.',loadedB:'🚚 Naloži',moveAllB:'⇄ Premakni vse',delLocB:'🗑 Izbriši lokacijo (ni naloženo)',loadedQ:'Vse z lokacije {0} je naloženo?',loadedFQ:'{0} z lokacije {1} – kaj se je zgodilo?',loadedF:'🚚 Naloženo ({0})',delF:'🗑 Izbriši (ni naloženo)',delQ:'Izbrisati vse z lokacije {0}? (ni naloženo)',loadedAll:'🚚 Naloženo – vse z lokacije',loadedFirm:'🚚 Naloženo: {0} (vse palete)',delAll:'🗑 Izbriši vse z lokacije',delFirm:'🗑 Izbriši: {0}',loaded:'naloženo',deleted:'izbrisano',rDel:'izbrisano (ne šteje)',mvAllT:'Premakni vse z lokacije {0}',exitQ:'Za izhod pritisnite Nazaj še enkrat',ovUse:'Zasedenost regalov',ovPlaces:'mest',ovLocs:'Lokacije',kOcc:'zasedeno',kFree:'prosto',kPal:'palet',kPlaces:'prostih mest',pickFirm:'Izberite podjetje:',newFirm:'novo',firmsB:'🏢 Podjetja',fmT:'Seznam podjetij',fmSearch:'Išči podjetje, kratko ime ali šifro…',fmNew:'+ Novo podjetje',fmName:'Naziv (kot na pack listi)',fmAlias:'Kratko ime za glas (več ločite z vejico)',fmCode:'Šifra kupca',fmSave:'Shrani',fmDel:'Izbriši podjetje',fmDelQ:'Izbrisati podjetje {0} s seznama?',fmOnLoc:'Podjetje je trenutno na lokacijah: {0}. Izbrisati s seznama vseeno? (Na lokacijah ostane.)',fmDup:'Podjetje s tem imenom že obstaja.',fmDupCode:'Šifra {0} že pripada podjetju {1}.',fmNeedName:'Vpišite naziv.',fmSaved:'✓ Shranjeno',fmIzg:'izgovor',fmCodeL:'šifra',fmNow:'zdaj {0} na {1} lok.',fmNone:'Ni podjetij. Dodajte prvo.',fmPerm:'Lahko dodaja in ureja podjetja',fmRen:'Preimenovano tudi na lokacijah.',primName:'Odpremni regal',dodBoxes:'škatle',dodAdd:'Dodaj na paleto',dodNow:'zdaj',dodDone:'Dodano na paleto',dodDoneGo:'Dodano – nadaljuj naklad',dodCancel:'Prekliči naklad',dodAlready:'Že dodano: {0}, {1}',dodFirst:'Najprej dodaj!',dodWait:'Pred nakladom čaka dodatek:',dodLock:'Brez potrditve »Dodano« naklada ni mogoče potrditi.',dodT:'Odprti dodatki',dodNew:'Nov dodatek',dodNone:'Ni odprtih dodatkov.',optional:'neobvezno',dodWhat:'Kaj dodati (število + opis)',dodOpisPh:'škatle – neoznačene',dodWhere:'Kje je zdaj',dodWherePh:'ali vpišite, npr. na mizi, ob rampi',dodPhoto:'Slika',dodPhotoNew:'Nova slika',dodSave:'Shrani dodatek',dodBig:'Slika je prevelika – poskusite znova.',dodNeedFirm:'Vpišite podjetje.',dodNeedWhat:'Vpišite število ali opis.',dodSaved:'Dodatek shranjen',dodDupT:'Že čaka dodatek',dodDupQ:'Za {0} že čaka spodnji dodatek. So to iste stvari ali nove?',dodSame:'To so iste – ne dodaj',dodNewToo:'Nove – dodaj',dodNotAdded:'Ni dodano (že vpisano)',dodOpenN:'{0} odprti dodatki – dodaj na paleto',dodRep:'ODPRTI DODATKI',dodDoneH:'dodano na paleto',dodNewH:'nov dodatek',hQ:'📌 Dodatki in posebno',dodNoWhere:'kje – ni vpisano',dodDel:'Izbriši dodatek',dodDelQ:'Res izbrišem?',dodDeleted:'Dodatek izbrisan',dodDelH:'izbrisan dodatek',verL:'različica',verNew:'✓ Nameščena različica {0}',hoT:'Predaja',hoHead:'PREDAJA IZMENE',hoBy:'Predal',hoPrev:'prejšnja predaja',hoLoc:'Stanje lokacij',hoEmptyN:'… prazne lokacije niso naštete',hoTot:'Vse skupaj',hoFirms:'Po podjetjih',hoCh:'Spremembe v izmeni',hoOpen:'Odprto',nzL:'Naziv',mColor:'Barva v zgodovini',nzNew:'+ Nov naziv …',nzPh:'npr. Vodja izmene',nzDef:'Odpremnik',fT:'Slike za mail',fSetSub:'naslovi in vrste',fCam:'Slikaj',fCamMore:'Slikaj še',fGal:'Iz galerije',fEmpty:'Še ni slik. Pritisnite 📷 Slikaj.',fVrsta:'Vrsta',fFirm:'Podjetje (neobvezno)',fOp:'Opomba (neobvezno)',fOpPh:'npr. Kitajska, poškodovan vogal',fSubj:'Zadeva maila',fTo:'Prejemniki',fPrev:'Predogled maila',fLokL:'Lokacija',fByL:'poslal',fHint:'Ob pošiljanju se izbrani naslovi kopirajo – v Gmailu v polju »Za« pridržite prst in izberite Prilepi. Nasvet: v meniju za deljenje Gmail pridržite in izberite »Pripni« – potem je vedno prvi.',fSend:'Pošlji po mailu',fNoImg:'Najprej naredite vsaj eno sliko.',fSlike:'Slike',fBy:'Poslal',fLokS:'lok.',fDone:'Poslano – zapis je v zgodovini.',fDoneTo:'Naslovi so kopirani – v Gmailu jih prilepite v »Za«.',fSent:'Poslano: {0}',fSetT:'Naslovi in vrste',fAddr:'Naslovi prejemnikov',fAddrH:'★ = vedno izbran (stalni naslov).',fDef:'stalni',fNoAddr:'Ni shranjenih naslovov – dodajte ga spodaj.',fVrste:'Vrste slik',fNewV:'Nova vrsta',fBadMail:'Vpišite pravi e-poštni naslov.',fFall:'Slike so prenesene – dodajte jih v mail.',pFoto:'Slike za mail',pFotoS:'Slike',pOnl:'Vidi, kdo je online',pOnlS:'Online',pCil:'🎯 Cilji – postavlja cilje in zaključi dobavo',pCilS:'Cilji',pNav:'📢 Navodila – piše navodila za vse',pNavS:'Navodila',pIme:'👤 Vidi imena – v zgodovini in poročilih vidi, kdo je delal',pImeS:'Imena',pRek:'⚠ Reklamacije – vnaša reklamacije pri nakladih',pRekS:'Reklamacije',pNal:'📋 Nalogi – prijavnica: vnaša naloge za naklad (tablica, firme, palete)',pNalS:'Nalogi',pPrev:'🗺 Prevozi – načrtuje prevoze (koledar, kupci, izvoz)',pPrevS:'Prevozi',pSkup:'📊 Skupine firm – ustvarja in ureja skupine firm za poročila',pSkupS:'Skupine',prOn:'online',prNow:'pravkar',prNever:'še ni bil aktiven',prAgo:'pred {0} min',prToday:'danes {0}',prYday:'včeraj {0}',prLast:'zadnjič',onN:'{0} online',today:'Danes',yday:'Včeraj',hAll:'Vse',hG:'➕ Dodano',hO:'🚚 Naloženo',hB:'⇄ Premiki',hR:'➖ Odvzeto',hD:'🗑 Izbrisano',hP:'📷 Slike',pAll:'Vse',pD:'Danes',pY:'Včeraj',pW:'Teden',hMine:'Samo moje',hMore:'⬇ Naloži starejše',hSearch:'Išči: podjetje, lokacija, K1, delavec …',hRem:'odvzeto',kont:'Kontejner',kOther:'drugo',kNone:'brez',kPh:'npr. K5 ali KINA',ldT:'Naloži',ldHelp:'Vpišite, koliko palet posameznega podjetja je naloženih. Nič ni izbrano vnaprej.',ldOn:'na lokaciji {0}',ldWarn:'Te palete so za {0}!',ldAll:'vse',ldOk:'🚚 Potrdi – naloženo',ldDel:'🗑 Izbriši (ni naloženo)',ldDelQ:'Izbrisati vpisane palete brez nalaganja?',ldWill:'Skupaj {0} palet',ldNone:'Vpišite količino pri podjetju.',prej:'prej',rMsgs:'ODPRTA SPOROČILA',fmRenH:'Če popravite ime, stanje na lokacijah ostane enako. Zgodovina si zapomni staro ime.',fmMergeQ:'Podjetje »{1}« že obstaja. Združiti »{0}« z »{1}«? Vse palete se prenesejo na »{1}«.',fmMerged:'Združeno v {0}',fmNoDel:'Podjetja ni mogoče izbrisati, ker ima palete na lokacijah:',back:'← Nazaj',sMoje:'Moje',sDelo:'Delo',sClani:'Člani',sOwn:'Upravljanje',profT:'Moj profil',profSub:'tema, velikost pisave, odjava',profH:'Velja samo za ta telefon.',thT:'Tema',thDark:'Temna',thLight:'Svetla',fsT:'Velikost pisave',fsN:'Normalna',fsB:'Večja',fsX:'Največja',memT:'Člani in pravice',memN:'{0} članov',memDup:'Ta član že obstaja.',roleL:'Dovoljenje',permL:'Pravice',mRemove:'Odstrani dostop',roleWs:'Lahko ureja',roleVs:'Samo ogled',pSadm:'Administrator sporočil (vidi vsa sporočila, piše vsem)',pSadmS:'Admin sporočil',pMsg:'Sporočila (vidi sporočila zanj, odgovarja administratorjem)',pMsgS:'Sporočila',fmPermS:'Podjetja',pFirmDel:'Lahko briše podjetja',pFirmDelS:'Briše podjetja',repPermS:'Poročila',pLoc:'Lokacije in regali, zmogljivosti',pLocS:'Lokacije',conT:'Povezava',oldT:'Stare lokacije',oldN:'{0} s paletami',oldH:'Lokacije, ki jih ni več na seznamu, a imajo še palete. Palete premaknite na pravo lokacijo ali jih izbrišite.',oldNone:'Ni starih lokacij s paletami.',oldMv:'Premakni',oldDel:'Izbriši palete',oldDelQ:'Izbrisati vse palete s stare lokacije {0}?',msgT:'Sporočila',mNewB:'Novo sporočilo',mOpen:'Odprta',mDoneT:'Opravljena',mDelT:'🗑 Izbrisana',mNone:'Ni sporočil.',mAll:'Vsi',mTo:'Za',mTxt:'Sporočilo',mLok:'Lokacija (neobvezno)',mImpC:'Pomembno',mSend:'Pošlji',mSent:'Poslano',mNoRcp:'Ni prejemnikov – sporočila še niso dodeljena.',mDone:'Opravljeno',mDoneBy:'Opravljeno: {0}, {1}',mDelBy:'Izbrisal: {0}, {1}',mReopen:'Ponovno odpri',mReply:'Odgovori',mDelQ:'Izbrisati sporočilo?',mImp:'Pomembno sporočilo',mRead:'Prebrano',mAllB:'Vsa sporočila',rgT:'Lokacije in regali',rgNew:'+ Nov regal',rgName:'Ime regala',rgPrim:'⭐ Odpremni (glavni) regal – zgoraj, z okenci zasedeno/prosto',rgCols:'Število stolpcev na zaslonu (višine)',rgLocs:'Lokacije (ločene z vejico)',rgLocsH:'Lokacijo lahko dopišete ali izbrišete. Lokacije s paletami ni mogoče izbrisati.',rgDel:'Izbriši regal',rgDelQ:'Izbrisati regal {0}?',rgHasPal:'Na lokacijah so palete: {0}',rgClash:'Te lokacije že obstajajo: {0}',rgStyle:'Oblika oznake',rgNum:'Številka regala',rgPos:'Pozicije od – do',rgNoPos:'Regal nima pozicij (samo višine)',rgHei:'Višine od – do',rgCap:'Zmogljivost lokacije v tem regalu (neobvezno)',rgCErr:'Pri obliki 520 so pozicije in višine lahko samo 0–9.',rgWill:'Ustvarjenih bo {0} lokacij:',rgCapS:'zmogljivost {0}',spPh:'Nova lokacija, npr. SVEA',spDup:'Lokacija že obstaja.',spDelQ:'Izbrisati lokacijo {0}?',capT:'Zmogljivosti',capRg:'Privzeto za ta regal =',capHelp2:'Velja za vse lokacije, ki nimajo svoje številke.',capLow:'Vse najnižje višine =',capSetB:'Nastavi',capLowDone:'Nastavljeno za {0} lokacij – pritisnite Shrani',capSpH:'Prazno = brez omejitve.',pend:'⏳ Čaka na povezavo: {0} lok. – shrani se samodejno',pendOld:'⚠ Spremembe še niso poslane ({0} lok.). Pojdite na mesto s signalom.',loadingW:'Še nalagam … poskusite čez trenutek',done:'✓ Končano',qAdd:'Hitro dodaj',mvT:'Premik',mvTo:'Premakni v',mvQty:'Število palet',mvBtn:'⇄ Premakni',mvDone:'Premaknjeno: {0} → {1}',mvNone:'Na lokaciji {0} ni {1}.',mvEmpty:'Lokacija {0} je prazna.',mvCap:'Na voljo samo {0} – premaknem {0}.',eSame:'Lokaciji sta isti.',eMoveFirm:'Na lokaciji {0} je več podjetij – povejte katero, npr. »Zunaj Romunija 20 v Šotor kupci«.',capsL:'Posebna zmogljivost (regal ali lokacija)',capsH:'Ena v vrstici, npr.<br><b>05 = 4</b> (cel regal 05)<br><b>06-02 = 5</b> (samo lokacija 06-02)<br><b>07-04 = 5</b> (vse višine pozicije 07-04)<br><b>Vani = 30</b><br>Ostalo uporablja zmogljivost zgoraj.',capLoc:'Zmogljivost te lokacije',capSet:'Shrani',spec:'Ostale lokacije',specL:'Ostale lokacije (ena v vrstici)',specH:'Npr. Vani, Nadstrešek, Dule šotor, Šotor. Brez omejitve zmogljivosti. Z glasom: »Vani Romunija 15«.',noFirm:'Brez oznake',noRes:'Ni zadetkov.',pals:'pal.',roleW:'Lahko ureja',roleV:'Samo ogled',viewOnly:'Imate samo ogled – sprememb ne morete vnašati.',role:'Vloga',
  loginT:'Prijava',email:'E-pošta',pass:'Geslo',login:'Prijava',register:'Nov račun',forgot:'Pozabljeno geslo',resetSent:'Poslali smo e-pošto za novo geslo.',
  verifyT:'Potrdite e-pošto',verifyTxt:'Poslali smo povezavo na {0}. Kliknite jo (preverite tudi vsiljeno pošto), nato pritisnite »Potrdil sem«.',verified:'Potrdil sem',resend:'Pošlji ponovno',sentAgain:'Poslano',notYet:'E-pošta še ni potrjena.',logout:'Odjava',
  noAccess:'Nimate dostopa do tega skladišča. Prosite odpremnika, naj v Nastavitvah doda vaš e-naslov:',retry:'Poskusi znova',
@@ -1979,7 +1991,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='75',APP_DATE='23.12.2026';
+const APP_VER='76',APP_DATE='24.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -4390,16 +4402,17 @@ function renderNalPage(){const el=$('#dPage');if(!el)return;el.innerHTML='<div c
 function renderNal(box,page){if(!box)return;const q=x=>box.querySelector(x);const F=NAL.F;
   const row=(x,i)=>'<div class="nlIt"><span class="nlNo">'+(i+1)+'</span><b>'+esc(x.f)+(x.pvf?' <span class="nlPvT">prevoz</span>':'')+'</b><input class="in nlN" type="number" inputmode="numeric" min="1" data-nln="'+i+'" value="'+esc(x.n)+'"><span class="nlLb" data-nll="'+i+'">'+nalLab(x,1)+'</span><button class="nlRm" data-nlr="'+i+'" title="Odstrani">✕</button></div>';
   const form='<div class="nlBox"><h3>'+(NAL.ed?'Uredi nalog':'Nov nalog')+'</h3>'+
-    nalPvNoH()+nalPvH()+'<div class="nlTbR"><div><label class="nlL">Tablica</label><input class="in nlTb" id="nlTb" placeholder="LJ CE-001" value="'+esc(NAL.tb)+'" autocomplete="off"></div><div><label class="nlL">Država</label><input class="in nlDrI" id="nlDr" placeholder="SLO" maxlength="3" value="'+esc(NAL.dr||'')+'" autocomplete="off" title="Oznaka države (neobvezno), npr. SLO, RO, MD"></div><div><label class="nlL">Prikolica (neobvezno)</label><input class="in nlTb" id="nlTp" placeholder="LJ 12-PRK" value="'+esc(NAL.tp||'')+'" autocomplete="off"></div></div><div class="vozS" id="nlVs"></div>'+
+    nalPvNoH()+nalPvH()+'<div class="nlTbR"><div><label class="nlL">Tablica</label><input class="in nlTb" id="nlTb" placeholder="LJ CE-001" value="'+esc(NAL.tb)+'" autocomplete="off"></div><div><label class="nlL">Država</label><input class="in nlDrI" id="nlDr" placeholder="SLO" maxlength="3" value="'+esc(NAL.dr||'')+'" autocomplete="off" title="Oznaka države (neobvezno), npr. SLO, RO, MD"></div><div><label class="nlL">Prikolica (neobvezno)</label><input class="in nlTb" id="nlTp" placeholder="LJ 12-PRK" value="'+esc(NAL.tp||'')+'" autocomplete="off"></div>'+(page&&isDesk()?'<div><label class="nlL">Prevoznik (neobvezno)</label><input class="in" id="nlPr" value="'+esc(NAL.pr)+'" placeholder="npr. Intereuropa" autocomplete="off"></div>':'')+'</div><div class="vozS" id="nlVs"></div>'+
     '<label class="nlL">Dodaj firmo</label><div class="nlAdd"><input class="in" id="nlQ" placeholder="Vpiši firmo …" value="'+esc(NAL.qf)+'" autocomplete="off"><input class="in nlN" id="nlQn" type="number" inputmode="numeric" min="1" placeholder="pal" value="'+esc(NAL.qn)+'"><button class="rpB p" id="nlQa">+ Dodaj</button></div><div class="nlQi" id="nlQi"></div><div class="nlSg" id="nlSg"></div>'+((()=>{try{return (NAL.F||[]).filter(x=>!x.pvf).map(x=>nalPvAsk(x.f)).find(Boolean)||''}catch(e){return ''}})())+
     '<div class="nlList">'+(F.length?F.map(row).join('')+'<div class="nlTot">Skupaj: '+pal(F.reduce((a,x)=>a+(+x.n||0),0))+'</div>':'<p class="mut">Še ni dodanih firm.</p>')+'</div>'+
+    (page&&isDesk()?'<div class="nlOpR"><div><label class="nlL">Opomba (neobvezno)</label><input class="in" id="nlOp" value="'+esc(NAL.op)+'" placeholder="npr. naklad s strani, 1 paleta pride iz Kamnika čez 20 min" autocomplete="off"></div><button class="btn p nlGo" id="nlGo">'+(NAL.ed?'✓ Shrani spremembe':'Pošlji na rampo')+'</button></div>':
     '<label class="nlL">Prevoznik (neobvezno)</label><input class="in" id="nlPr" value="'+esc(NAL.pr)+'" placeholder="npr. Intereuropa" autocomplete="off">'+
     '<label class="nlL">Opomba (neobvezno)</label><input class="in" id="nlOp" value="'+esc(NAL.op)+'" placeholder="npr. naklad s strani, 1 paleta pride iz Kamnika čez 20 min" autocomplete="off">'+
-    '<button class="btn p nlGo" id="nlGo">'+(NAL.ed?'✓ Shrani spremembe':'Pošlji na rampo')+'</button>'+(NAL.ed?'<button class="btn" id="nlEdX">Prekliči urejanje</button>':'')+'</div>';
+    '<button class="btn p nlGo" id="nlGo">'+(NAL.ed?'✓ Shrani spremembe':'Pošlji na rampo')+'</button>')+(NAL.ed?'<button class="btn" id="nlEdX">Prekliči urejanje</button>':'')+'</div>';
   const d0=new Date();d0.setHours(0,0,0,0);
   const L=(state.nal||[]).filter(n=>!(n.auto&&n.st==='x')&&(n.st==='c'||n.st==='v'||n.kad>=d0.getTime()||(n.nt||0)>=d0.getTime())).sort((a,b)=>{const o={c:0,v:1,n:2,x:3};return (o[a.st]-o[b.st])||(b.kad-a.kad)});
-  const list='<div class="nlBox"><h3>Danes</h3>'+(L.length?L.map(n=>'<button class="nlLi s'+n.st+(nalDiff(n)?' nd':'')+'" data-nlo="'+esc(n.id)+'">'+nalPl(n)+nalLfH(n)+nalSt(n)+'</button>').join(''):'<p class="mut">Danes še ni nalogov.</p>')+'<p class="mut" style="font-size:13px">Klik na nalog: popravi, prekliči, poglej, kaj je bilo naloženo.</p></div>';
-  box.innerHTML='<div class="nlGrid">'+form+list+'</div>';
+  const W1=page&&isDesk();const list='<div class="nlBox"><h3>Danes'+(W1&&L.length?' <span class="mut" style="font-size:13px;font-weight:500">· '+L.length+'</span>':'')+'</h3>'+(L.length?(W1?'<div class="nlDanes">':'')+L.map(n=>'<button class="nlLi s'+n.st+(nalDiff(n)?' nd':'')+'" data-nlo="'+esc(n.id)+'">'+nalPl(n)+nalLfH(n)+nalSt(n)+'</button>').join('')+(W1?'</div>':''):'<p class="mut">Danes še ni nalogov.</p>')+'<p class="mut" style="font-size:13px">Klik na nalog: popravi, prekliči, poglej, kaj je bilo naloženo.</p></div>';
+  box.innerHTML='<div class="nlGrid'+(W1?' nlW1':'')+'">'+form+list+'</div>';
   const re=(foc)=>{renderNal($('#nlW')||box,page);const e=foc&&$(foc);if(e)e.focus()};
   try{nalPvNoBind(box,re);nalPvBind(box,()=>re());box.querySelectorAll('[data-nlpva]').forEach(b=>b.onclick=()=>{NAL.pv=b.dataset.nlpva;NAL.pvp=null;re()})}catch(e){}
   const inF=f=>NAL.F.findIndex(x=>norm(x.f)===norm(f));
@@ -5352,7 +5365,7 @@ function trPerLabel(){const s=TR.d;if(TR.v==='day')return trDayH(s)+' '+trD(s).g
   return 'Teden '+wn+' · '+da.getDate()+'. '+(da.getMonth()+1)+'. – '+db.getDate()+'. '+(db.getMonth()+1)+'. '+db.getFullYear()}
 function trRangeV(){if(TR.v==='day')return [TR.d,TR.d];if(TR.v==='month'){const d=trD(TR.d);const a=ymd(new Date(d.getFullYear(),d.getMonth(),1,12));const b=ymd(new Date(d.getFullYear(),d.getMonth()+1,0,12));return [a,b]}const a=trWk(TR.d);return [a,pkAdd(a,6)]}
 function trPaint(full){const el=$('#dPage');if(!el||DPAGE!=='prev')return;const fe=document.activeElement;if(!full&&fe&&fe.closest&&fe.closest('#dPage .trDet'))full=false;
-  if(full||!$('#trBody')){el.innerHTML='<div class="trTop"><h1>🗺 Prevozi</h1><div class="trSeg" id="trTab"><button data-tt="plan"'+(TR.tab==='plan'?' class="on"':'')+'>Načrt</button><button data-tt="hist"'+(TR.tab==='hist'?' class="on"':'')+'>Zgodovina</button></div>'+
+  if(full||!$('#trBody')){el.innerHTML='<div class="trTop"><h1>Prevozi</h1><div class="trSeg" id="trTab"><button data-tt="plan"'+(TR.tab==='plan'?' class="on"':'')+'>Načrt</button><button data-tt="hist"'+(TR.tab==='hist'?' class="on"':'')+'>Zgodovina</button></div>'+
     (TR.tab==='plan'?'<div class="trSeg" id="trV">'+[['day','Dan'],['week','Teden'],['month','Mesec']].map(([k,l])=>'<button data-tv="'+k+'"'+(TR.v===k?' class="on"':'')+'>'+l+'</button>').join('')+'</div><div class="trWk"><button id="trPv" aria-label="Nazaj">‹</button><b id="trPer">'+esc(trPerLabel())+'</b><button id="trNx" aria-label="Naprej">›</button></div><button class="trB g" id="trTd">Danes</button>':'')+
     '<span class="trSp"></span><button class="trB g" id="trSt" title="Podatki za naročilo prevoza">⚙️</button><button class="trB g" id="trCa" title="Kalkulator LDM">🧮</button>'+(TR.tab==='plan'?'<button class="trB g" id="trPw" title="Natisni ali shrani kot PDF – za izbrani dan, teden ali mesec">🖨</button><button class="trB g" id="trMl" title="Pošlji načrt po mailu">✉</button><button class="trB" id="trNw">＋ Nov prevoz</button>':'')+'</div><div id="trBody" class="trBody'+(TR.tab==='hist'?' h':'')+'"></div>';
     el.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{if(!trLeaveOk())return;TR.tab=b.dataset.tt;TR.sel=null;TR.ed=null;trPaint(true)});
