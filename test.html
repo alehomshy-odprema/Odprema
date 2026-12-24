@@ -2007,7 +2007,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='78',APP_DATE='24.12.2026';
+const APP_VER='79',APP_DATE='24.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -5788,7 +5788,7 @@ async function trNarPages(t){const N=await trNast(),EN=N.en!==false,en=s=>EN?' �
   for(let i=0;i<KM.length;i++){const k=KM[i],code=(t.no||'')+(k.c&&KM.length>1||(t.KM||[]).length?k.c:''),qr=await trQr('ODPREMA:'+code);const rows=(t.K||[]).filter(x=>trN((k.F||{})[x.f])>0);let P=0,KG=0,M=0;
     const tr=rows.map((x,ri)=>{const v=trN(k.F[x.f]),tot=trN(x.n),kg=x.kg&&tot?trN(x.kg)*v/tot:0,m=trLdm({...x,n:v});P+=v;KG+=kg;M+=m;return '<tr><td>'+(ri+1)+'</td><td><b>'+esc(x.f)+'</b></td><td>'+esc(x.kraj||'')+'</td><td class="tpn"><b>'+v+'</b></td><td class="tpn">'+(kg?Math.round(kg).toLocaleString('sl'):'')+'</td><td>'+esc(trVpS(x))+'</td><td class="tpn">'+trF1(m)+'</td></tr>'}).join('');
     const box=(l,e,v)=>'<div><small>'+l+(EN?' · '+e:'')+'</small><b>'+(v||'—')+'</b></div>';
-    pages.push('<div class="tpNt"><div class="co"><b>'+ph(N.ime,'Ime podjetja')+'</b>'+ph(N.nas,'Ulica in hišna številka')+'<br>'+ph(N.kraj,'Poštna številka, kraj')+'<br>Odprema / prijavnica: '+ph(N.tel,'telefon')+' · '+ph(N.mail,'e-pošta')+'</div>'+
+    pages.push('<div class="tpNt"><div class="co">'+trCoH()+'</div>'+
       '<div class="no"><div class="t"><small>Številka naloga'+(EN?' · Order no.':'')+'</small><b>'+esc(code)+'</b><span>prevoz »'+esc(t.ime||'')+'«'+(KM.length>1?' · kamion '+k.c+' od '+KM.length:'')+'</span></div>'+(qr?'<img src="'+qr+'" alt="QR">':'')+'</div></div>'+
       '<h1 class="tpNh">NAROČILO PREVOZA – NALOG ZA NAKLAD'+(EN?'<small>Transport order – loading order</small>':'')+'</h1>'+
       '<div class="tpm3">'+box('Datum nakladanja','Loading date',esc(trDayLong(t.d).toLowerCase()))+box('Predviden prihod','Arrival',esc([t.ura,t.ud].filter(Boolean).join(' – ')))+box('Prevoznik','Carrier',esc(t.pr||''))+box('Tablica','Truck / trailer',esc(k.tb||t.tb||''))+box('Šofer','Driver',esc([X.sof,X.tel].filter(Boolean).join(' · ')))+box('Referenca / CMR','Reference',esc([X.ref,X.cmr].filter(Boolean).join(' · ')))+'</div>'+
@@ -5801,10 +5801,10 @@ async function trNarPages(t){const N=await trNast(),EN=N.en!==false,en=s=>EN?' �
   return pages}
 async function trNarGo(mail){if(!TR.ed)return;if(TR.dirty||TR.sel==='new'){trSaveEd();if(TR.dirty)return}const t=TR.ed;if(!(t.K||[]).length){toast('Prevoz nima kupcev');return}
   const pages=await trNarPages(t);const fname='Narocilo-prevoza-'+(t.no||'')+'.pdf';
-  if(!mail){$('#print').innerHTML=dpDoc('#print',pages);setTimeout(()=>window.print(),120);return}
+  if(!mail){$('#print').innerHTML=trDoc('#print',pages);setTimeout(()=>window.print(),120);return}
   const key='lk_trCar_'+norm(t.pr||'brez');const subj='Naročilo prevoza '+(t.no||'')+' – '+(t.ime||'')+' – '+trDayLong(t.d).toLowerCase();
   const KM=(t.KM||[]).length?t.KM:null;const text='Pozdravljeni,\n\nv prilogi je naročilo prevoza '+(t.no||'')+' za '+trDayLong(t.d).toLowerCase()+(t.ura?' (prihod '+[t.ura,t.ud].filter(Boolean).join('–')+')':'')+'.\n'+(KM?KM.map(k=>'Kamion '+(t.no||'')+k.c+': '+Object.entries(k.F||{}).map(([f,v])=>f+' '+v).join(', ')).join('\n')+'\n':'')+'\nŠofer naj se ob prihodu javi v prijavnici s številko naloga.\nNakladanje '+((TRN&&TRN.dc)||'pon–pet 6:00–18:00')+', zadnji prihod ob '+((TRN&&TRN.zp)||'17:30')+'.\n\nLep pozdrav,\n'+(me||'');
-  trMailDlg(null,null,{key,subj,title:'✉ Pošlji naročilo prevozniku'+(t.pr?' – '+t.pr:''),build:async()=>({html:dpDoc('#trPdf',pages),text,fname}),done:()=>{const o=trById(TR.sel);if(o&&o.st==='p'){trSave(TR.sel,{st:'s',zg:[...(o.zg||[]),{k:me||'',t:Date.now(),a:'Poslano prevozniku'}].slice(-80)});if(TR.ed)TR.ed.st='s';if(TR.org)TR.org.st='s'}}})}
+  trMailDlg(null,null,{key,subj,title:'✉ Pošlji naročilo prevozniku'+(t.pr?' – '+t.pr:''),build:async()=>({html:trDoc('#trPdf',pages),text,fname}),done:()=>{const o=trById(TR.sel);if(o&&o.st==='p'){trSave(TR.sel,{st:'s',zg:[...(o.zg||[]),{k:me||'',t:Date.now(),a:'Poslano prevozniku'}].slice(-80)});if(TR.ed)TR.ed.st='s';if(TR.org)TR.org.st='s'}}})}
 /* prijavnica: številka naloga prevoza */
 function nalPvFind(s){const m=String(s||'').toUpperCase().replace(/^ODPREMA:/,'').replace(/\s+/g,'').match(/^(\d{4})-(\d{1,2})([A-H])?$/);if(!m)return null;const t=trAll().find(x=>x.no===m[1]+'-'+m[2]);if(!t)return {err:'Prevoza s številko '+m[1]+'-'+m[2]+' ni (ali je starejši od 60 dni).'};
   const KM=t.KM||[];if(m[3]){const k=KM.find(k=>k.c===m[3]);if(!k)return {err:'Prevoz '+t.no+' nima kamiona '+m[3]+'.'};return {t,k}}if(KM.length===1)return {t,k:KM[0]};return {t,k:null}}
@@ -6073,7 +6073,7 @@ async function trNastDlg(){const N=await trNast();let o=$('#trCalcOv');if(!o){o=
   $('#tnOk').onclick=()=>{const x=Object.assign({},N);o.querySelectorAll('[data-tn]').forEach(i=>x[i.dataset.tn]=i.value.trim());x.en=$('#tnEn').checked;trNastSave(x);o.remove();toast('✓ Shranjeno')}}
 
 /* Naročilo prevoza – enotni dokument */
-async function trNarPages(t){const N=await trNast(),EN=N.en!==false;const KM=(t.KM||[]).length?t.KM:[{c:'',F:Object.fromEntries((t.K||[]).map(x=>[x.f,trN(x.n)])),tb:t.tb}];const X=t.x||{};const co=dpCo();const out=[];
+async function trNarPagesDp(t){const N=await trNast(),EN=N.en!==false;const KM=(t.KM||[]).length?t.KM:[{c:'',F:Object.fromEntries((t.K||[]).map(x=>[x.f,trN(x.n)])),tb:t.tb}];const X=t.x||{};const co=dpCo();const out=[];
   const L=(s,e)=>s+(EN?' · '+e:''),dc=N.dc||'pon–pet 6:00–18:00',zp=N.zp||'17:30',em=s=>EN?' <span class="mut">'+s+'</span>':'';
   for(let i=0;i<KM.length;i++){const k=KM[i],code=(t.no||'')+(k.c&&KM.length>1||(t.KM||[]).length?k.c:''),qr=await trQr('ODPREMA:'+code);const rows=(t.K||[]).filter(x=>trN((k.F||{})[x.f])>0);let P=0,KG=0,M=0;
     const R=rows.map((x,ri)=>{const v=trN(k.F[x.f]),tot=trN(x.n),kg=x.kg&&tot?trN(x.kg)*v/tot:0,m=trLdm({...x,n:v});P+=v;KG+=kg;M+=m;
@@ -6145,6 +6145,10 @@ function konOk(l,done){const it=locItems(l).filter(s=>(+s.palete||0)>0);const Z=
   o.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>{const d=new Date();d.setHours(8,0,0,0);put(d.getTime()-(+b.dataset.kd)*864e5)});
   $('#koS').onclick=()=>{const v=$('#koDt').value;if(!v){toast('Izberi datum');return}const ts=new Date(v+'T08:00').getTime();if(!(ts>0)||ts>Date.now()){toast('Datum ne more biti v prihodnosti');return}put(ts)};
   $('#koN').onclick=()=>{close();fin(null)}}
+
+/* ================= v79: naročilo prevoza – prvotni izgled; glava iz Nastavitev (brez praznih polj) ================= */
+function trCoH(){const c=dpCo();if(!c)return '<b>Skladišče Odprema</b>';const a=[c.ul,c.kraj].filter(Boolean).map(esc).join('<br>');const k=[c.tel,c.mail].filter(Boolean).map(esc).join(' · ');
+  return '<b>'+esc(c.ime)+'</b>'+a+(k?(a?'<br>':'')+'Odprema / prijavnica: '+k:'')+(c.ddv?'<br>ID za DDV: '+esc(c.ddv):'')}
 </script>
 </body>
 </html>
