@@ -1387,6 +1387,8 @@ html.dsk .nlDanes .nlLi .nlSt{margin-left:auto;white-space:normal;text-align:rig
 .koOd .koP{margin:0 0 10px;color:var(--mut);font-size:13.5px}.koIt{padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14px}.koIt span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .koB{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.koB button,.koN{background:var(--sf2,var(--hl));color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:inherit;font-weight:700;cursor:pointer}.koB button:hover,.koN:hover{border-color:var(--acc)}
 .koD{display:flex;gap:8px;margin-bottom:8px}.koD .in{flex:1;min-width:0}.koN{width:100%;font-weight:600;color:var(--mut)}
+/* v80 */
+.trCalc.dgW{width:min(760px,94vw)}.dgP{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,Consolas,monospace;max-height:60vh;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:0 0 10px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1896,7 +1898,7 @@ function doWrite(changes,logs){
   try{cilApply(CB)}catch(e){console.warn(e)}
   return true;
 }
-async function applyDelta(lok,firma,delta,dd,k){
+async function applyDelta0(lok,firma,delta,dd,k){
   if(!writable())return false;
   const ch={lok,firma,d:delta,dd:dd||0};if(k)ch.k=k;
   const lg={kad:Date.now(),ko:me,lok,firma,delta};if(dd)lg.dup=dd;
@@ -2007,7 +2009,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='79',APP_DATE='24.12.2026';
+const APP_VER='80',APP_DATE='24.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -2062,7 +2064,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')goBack()});
 const ready=()=>!!me;
 
 /* lokacija */
-function openLoc(lok){
+function openLoc0(lok){
   if(!ready())return;const ed=canEdit();const has=locItems(lok).length>0;
   openSheet('<h2>'+t('loc')+' '+esc(lok)+'</h2><div id="locDod"></div><div id="locPos"></div><div id="locBody"></div>'+
    (ed?(has?'<button class="btn p" id="aTog">+ Dodaj</button>':'')+'<div id="aForm"'+(has?' hidden':'')+'><div class="add"><input class="in" id="aF" list="firmList" placeholder="'+t('firm')+'" autocomplete="off"><input class="in num" id="aN" type="number" inputmode="numeric" min="1" value="1"></div><label class="chk"><input type="checkbox" id="aDup">'+t('dupChk')+'</label>'+
@@ -6149,6 +6151,34 @@ function konOk(l,done){const it=locItems(l).filter(s=>(+s.palete||0)>0);const Z=
 /* ================= v79: naročilo prevoza – prvotni izgled; glava iz Nastavitev (brez praznih polj) ================= */
 function trCoH(){const c=dpCo();if(!c)return '<b>Skladišče Odprema</b>';const a=[c.ul,c.kraj].filter(Boolean).map(esc).join('<br>');const k=[c.tel,c.mail].filter(Boolean).map(esc).join(' · ');
   return '<b>'+esc(c.ime)+'</b>'+a+(k?(a?'<br>':'')+'Odprema / prijavnica: '+k:'')+(c.ddv?'<br>ID za DDV: '+esc(c.ddv):'')}
+
+/* ================= v80: popravek zalBtnH ob zagonu + diagnostika lokacije (samo lastnik, računalnik) ================= */
+function zalBtnH(ZL,ZU){if(!isDesk())return '';const Z=window.ZAL||{};
+  if(!Z.m)return '<button class="zalL zalW" id="zalL">⏳ Dolgo na zalogi · '+(Z.err?'napaka – poskusi znova':'računam …')+'</button>';
+  return (ZL.length||ZU)?'<button class="zalL" id="zalL">⏳ Dolgo na zalogi · '+ZL.length+(ZU?' <span class="mut">· '+ZU+' brez datuma</span>':'')+'</button>':''}
+var DG={err:[],t:[],w:[]};
+window.addEventListener('error',e=>{try{DG.err.unshift(ft(Date.now())+' '+String(e.message||e.error||'')+(e.filename?' @'+String(e.filename).split('/').pop()+':'+e.lineno:''));DG.err.length=Math.min(DG.err.length,12)}catch(x){}});
+window.addEventListener('unhandledrejection',e=>{try{DG.err.unshift(ft(Date.now())+' (promise) '+String((e.reason&&e.reason.message)||e.reason||''));DG.err.length=Math.min(DG.err.length,12)}catch(x){}});
+(function(){const o=window.toast;if(typeof o!=='function')return;window.toast=toast=function(m){try{DG.t.unshift(ft(Date.now())+' '+String(m));DG.t.length=Math.min(DG.t.length,12)}catch(x){}return o.apply(this,arguments)}})();
+async function applyDelta(lok,firma,delta,dd,k){const rec={t:ft(Date.now()),lok,firma,delta,k:k||''};DG.w.unshift(rec);DG.w.length=Math.min(DG.w.length,12);
+  try{const r=await applyDelta0(lok,firma,delta,dd,k);rec.r=r;return r}catch(e){rec.r='NAPAKA: '+(e&&e.message||e);throw e}}
+function openLoc(lok){openLoc0(lok);try{dgAdd(lok)}catch(e){}}
+function dgU(s){return String(s).replace(/[^\x20-\x7e]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))}
+function dgAdd(lok){if(!isDesk()||!isOwner())return;const v=$('#vecB');if(!v||$('#dgB'))return;const b=document.createElement('button');b.className='btn';b.id='dgB';b.textContent='🔧 Podatki lokacije';b.onclick=()=>dgShow(lok);v.appendChild(b)}
+function dgData(lok){const id=idOf(lok),d=state.lok[id];const its=locItems(lok);let pend=0;try{pend=Object.keys(FireStore.pend||{}).length}catch(e){}
+  const sim=its.map(s=>({firma:s.firma,k:s.k,palete:s.palete,kljuc_zapisa:itemKey(s.firma,s.k)}));
+  const lk=Object.keys(state.lok||{}).filter(x=>norm(x)===norm(lok)||x.toLowerCase().includes(String(lok).toLowerCase().slice(0,5)));
+  let zo={};try{its.forEach(s=>{zo[s.firma]=zalOf(lok,s)})}catch(e){}
+  return {ver:APP_VER,test:typeof TEST!=='undefined'&&!!TEST,lok,lok_u:dgU(lok),id,id_u:dgU(id),dokument:d||null,kljuci_v_dokumentu:d&&d.p?Object.keys(d.p).map(dgU):null,ima_stavke:!!(d&&d.stavke),
+    postavke:sim,podobni_dokumenti:lk.map(dgU),posebne:(state.post.posebne||[]).map(dgU),firme:Object.fromEntries(its.map(s=>[s.firma,firmInfo(s.firma)])),
+    cilji:(state.cil||[]).filter(c=>its.some(s=>norm(curName(c.f||''))===norm(curName(s.firma)))),zaklep:its.map(s=>{try{return !!lockAt(lok,s.firma)}catch(e){return 'napaka'}}),
+    starost:zo,kontrola:(state.kon||{})[lok]||null,pravice:{lastnik:isOwner(),urejanje:canEdit(),nadzor:(()=>{try{return nzMe()}catch(e){return 'napaka'}})(),nacin:store.mode,caka_na_posiljanje:pend},
+    zadnji_poskusi:DG.w,zadnja_sporocila:DG.t,napake:DG.err}}
+function dgShow(lok){const txt=JSON.stringify(dgData(lok),null,1);let o=$('#trCalcOv');if(!o){o=document.createElement('div');o.id='trCalcOv';o.className='trCalcOv';document.body.appendChild(o)}
+  o.innerHTML='<div class="trCalc dgW" role="dialog" aria-label="Podatki lokacije"><div class="trCcH"><b>🔧 Podatki lokacije '+esc(lok)+'</b><button class="trX" id="dgX" aria-label="Zapri">✕</button></div><p class="mut" style="font-size:12.5px;margin:0 0 8px">Samo za ogled – nič se ne spremeni. Klikni »Kopiraj« in prilepi v pogovor.</p><pre class="dgP">'+esc(txt)+'</pre><div class="trBtns"><button class="trB" id="dgC">📋 Kopiraj</button></div></div>';
+  $('#dgX').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};
+  $('#dgC').onclick=()=>{const done=()=>toast('✓ Kopirano – prilepi v pogovor');try{navigator.clipboard.writeText(txt).then(done,()=>{dgSel()})}catch(e){dgSel()}};
+  function dgSel(){const r=document.createRange();r.selectNodeContents(o.querySelector('.dgP'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast('✓ Kopirano – prilepi v pogovor')}catch(e){toast('Označeno – pritisni Ctrl+C')}}}
 </script>
 </body>
 </html>
