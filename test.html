@@ -2009,7 +2009,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='80',APP_DATE='24.12.2026';
+const APP_VER='81',APP_DATE='24.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -6179,6 +6179,17 @@ function dgShow(lok){const txt=JSON.stringify(dgData(lok),null,1);let o=$('#trCa
   $('#dgX').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};
   $('#dgC').onclick=()=>{const done=()=>toast('✓ Kopirano – prilepi v pogovor');try{navigator.clipboard.writeText(txt).then(done,()=>{dgSel()})}catch(e){dgSel()}};
   function dgSel(){const r=document.createRange();r.selectNodeContents(o.querySelector('.dgP'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast('✓ Kopirano – prilepi v pogovor')}catch(e){toast('Označeno – pritisni Ctrl+C')}}}
+
+/* ================= v81: diagnostika brez klika v oknu (F9) + preverjanje, kaj prekriva gumbe ================= */
+function dgCover(){const sh=$('#sheet');if(!sh)return null;const out=[];sh.querySelectorAll('button').forEach(b=>{const r=b.getBoundingClientRect();if(!r.width||!r.height)return;const x=r.left+r.width/2,y=r.top+r.height/2;const e=document.elementFromPoint(x,y);
+    if(e&&e!==b&&!b.contains(e)){const d=n=>n?(n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(n.className&&typeof n.className==='string'?'.'+n.className.trim().split(/\s+/).join('.'):'')):'-';out.push({gumb:(b.textContent||'').trim().slice(0,24)||b.id||b.className,prekriva:d(e),stars:d(e.parentElement),zIndex:getComputedStyle(e).zIndex,pos:getComputedStyle(e).position})}});
+  return {gumbov:sh.querySelectorAll('button').length,prekritih:out.length,seznam:out.slice(0,12)}}
+const dgData0=dgData;
+dgData=function(lok){const o=dgData0(lok);try{o.prekrito=dgCover()}catch(e){o.prekrito='napaka: '+e.message}o.odprto=((typeof sheetState!=='undefined'&&sheetState)||{}).lok||null;o.dock=(()=>{const ov=$('#ov');return ov?{hidden:ov.hidden,cls:ov.className}:null})();return o};
+function openLoc(lok){try{openLoc0(lok)}catch(e){DG.err.unshift(ft(Date.now())+' openLoc('+lok+'): '+(e&&e.stack||e));toast('⚠ Lokacije '+lok+' ni mogoče odpreti: '+(e&&e.message||e))}try{dgAdd(lok)}catch(e){}}
+const renderLocBody0=renderLocBody;
+renderLocBody=function(){try{return renderLocBody0.apply(this,arguments)}catch(e){DG.err.unshift(ft(Date.now())+' renderLocBody: '+(e&&e.stack||e));toast('⚠ Napaka v oknu lokacije: '+(e&&e.message||e))}};
+document.addEventListener('keydown',e=>{if(e.key!=='F9'||!isDesk()||!isOwner())return;e.preventDefault();const l=((typeof sheetState!=='undefined'&&sheetState)||{}).lok||'';if(!l){toast('Najprej odpri lokacijo, nato F9');return}dgShow(l)},true);
 </script>
 </body>
 </html>
