@@ -2066,7 +2066,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='84',APP_DATE='25.12.2026';
+const APP_VER='85',APP_DATE='25.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -5954,7 +5954,7 @@ function dpCss(P){const S=P+' .dpw';return '<style>@page{size:A4;margin:0}'+S+'{
   S+' .dpLn{padding:4px}'+S+' .dpLn div{border-bottom:1px solid #c9d2e0;height:22px}'+S+' .dpNo span{font-size:10px}'+S+' .dpNo{font-size:10px;color:#445;background:#f6f9ff;border:1px solid #d5dce8;border-radius:6px;padding:7px 10px;margin-bottom:12px}'+
   S+' .tag{display:inline-block;border-radius:3px;padding:1px 6px;font-size:9.5px;font-weight:700;margin-top:3px}'+S+' .tag.o{background:#fff4ed;color:#9a3412;border:1px solid #f3c6a8}'+S+' .tag.ok{background:#ecfdf3;color:#067647;border:1px solid #abefc6}'+
   S+' .dpSig{display:grid;gap:26px;padding-top:30px}'+S+' .dpSig div{border-top:1px solid #333;padding-top:4px;color:#555;font-size:10.5px}'+
-  S+' .anB{height:10px;background:#eef2f8;border-radius:2px;min-width:120px}'+S+' .anB i{display:block;height:10px;background:#4c8df6;border-radius:2px}'+S+' .dpFt{position:absolute;left:44px;right:44px;bottom:22px;display:flex;justify-content:space-between;color:#8a94a6;font-size:9.5px;border-top:1px solid #e1e6ee;padding-top:5px}'+S+' .dpT .ca{font-size:9.5px;color:#667085;margin:1px 0 2px}</style>'}
+  S+' .anB{height:10px;background:#eef2f8;border-radius:2px;min-width:120px}'+S+' .anB i{display:block;height:10px;background:#4c8df6;border-radius:2px}'+S+' .dpFt{position:absolute;left:44px;right:44px;bottom:22px;display:flex;justify-content:space-between;color:#8a94a6;font-size:9.5px;border-top:1px solid #e1e6ee;padding-top:5px}'+S+' .dpT .ca{font-size:9.5px;color:#667085;margin:1px 0 2px}'+S+' .dpK.kp div{text-align:center;padding:9px 6px 8px;border-radius:7px;background:#fbfcfe}'+S+' .dpK.kp b{display:block;font-size:22px;line-height:1.05;font-weight:800;color:#1f3a5f}'+S+' .dpK.kp b.sm{font-size:15px;line-height:1.3}'+S+' .dpK.kp b em{font-style:normal;font-size:12px;font-weight:700;margin-left:2px}'+S+' .dpK.kp small{display:block;margin-top:5px;font-size:9px;font-weight:700;color:#556274;text-transform:uppercase;letter-spacing:.04em}'+S+' .dpK.kp i{display:block;font-style:normal;font-size:8.5px;color:#8a94a6;margin-top:2px}'+S+' .dpK.kp .wb{border:1.5px solid #e8a35a;background:#fff7ef}'+S+' .dpK.kp .wb small{color:#9a3b0b}'+S+' .dpK.kp .w b,'+S+' .dpK.kp .wb b{color:#c2410c}'+S+' .dpK.kp .g b{color:#0d8a52}'+S+' table.dpt td.n,'+S+' table.dpt th.n{text-align:center}'+'</style>'}
 function dpRight(){const n=Date.now();return '<div>Izpis '+dmyF(n)+' ob '+ft(n)+'<br>natisnil '+esc(me||'')+'</div>'}
 function dpHead(o,first){return '<div class="dpT"><div><div class="b">'+esc(dpBrandU())+' · '+esc(o.kind)+'</div>'+(first&&dpCoLine()?'<div class="ca">'+dpCoLine()+'</div>':'')+'<h1>'+esc(o.title)+(first?'':'<small>nadaljevanje</small>')+'</h1><div class="s">'+(o.sub||'')+'</div></div><div class="r">'+(o.right!=null?o.right:dpRight())+(o.qrImg?'<img src="'+o.qrImg+'" alt="QR">':'')+'</div></div>'}
 function dpKpi(K,bx){return K&&K.length?'<div class="dpK'+(bx?' bx':'')+'" style="grid-template-columns:repeat('+K.length+',1fr)">'+K.map(([l,v,c])=>'<div'+(c?' class="'+c+'"':'')+'><small>'+esc(l)+'</small><b>'+v+'</b></div>').join('')+'</div>':''}
@@ -5984,7 +5984,7 @@ async function dpPrint(o,fname){const pg=await dpPages(o);$('#print').innerHTML=
 function dpMail(o,M){trMailDlg(null,null,{key:M.key,subj:M.subj,title:M.title,build:async()=>({html:dpDoc('#trPdf',await dpPages(o)),text:M.text||'',fname:M.fname})})}
 const dpTb=a=>'<tbody>'+(Array.isArray(a)?a.join(''):a)+'</tbody>';
 const dpTr=c=>'<tr>'+c.join('')+'</tr>';
-const dpTh=c=>'<thead><tr>'+c.map(x=>typeof x==='string'?'<th>'+x+'</th>':'<th class="'+x[1]+'"'+(x[2]?' style="width:'+x[2]+'px"':'')+'>'+x[0]+'</th>').join('')+'</tr></thead>';
+const dpTh=c=>dpTh2(c);
 const dpPl=(n,c)=>{n=+n||0;const w=c||(n>0?'p':'m');return '<td class="n '+w+'">'+(n>0?'+':'−')+Math.abs(n)+'</td>'};
 function dpFn(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w.-]+/g,'-').replace(/-+/g,'-')}
 
@@ -6352,7 +6352,7 @@ async function zpPages(o){if(o.v!=='lok')return zpPages0(o);
   const D=zpData(o),dn=zalDni(),now=Date.now(),rp=!!o.rp;let qr='';try{qr=await trQr(location.href.split('#')[0].split('?')[0])}catch(e){}
   const odOf=x=>{try{const it=locItems(x.l).find(s=>norm(curName(s.firma))===norm(x.f)&&norm(s.k||'')===norm(x.k||''));const z=it&&zalOf(x.l,it);return z&&z.od?z.od:null}catch(e){return null}};
   const nRows=D.R.length+D.G.length*2;
-  const K=[['Zasedene lokacije',D.locs],['Palet skupaj',D.pal],['Firm',D.firms],['Dolgo na zalogi (več kot '+dn+' dni)',new Set(D.oldR.map(x=>norm(x.f))).size+' firm · '+D.oldR.reduce((s,x)=>s+x.n,0)+' pal','w'],['Proste lokacije',o.f||o.old?'—':D.free]];
+  const oF=new Set(D.oldR.map(x=>norm(x.f))).size,oP=D.oldR.reduce((s,x)=>s+x.n,0);const K=[['Zasedene lokacije',D.locs,'',o.f||o.old?'':'od '+(D.locs+D.free)],['Palet skupaj',D.pal,'','na zalogi'],['Firm',D.firms,'','na zalogi'],['Dolgo na zalogi',oP+'<em>pal</em>',oP?'wb':'',oF+' '+(oF===1?'firma':oF===2?'firmi':oF<5?'firme':'firm')+' · več kot '+dn+' dni'],['Proste lokacije',o.f||o.old?'—':D.free,'','za novo blago']];
   const leg='<div class="zpLg2"><span class="bad">Oranžno</span> = več kot '+dn+' dni na zalogi · ≥ = vsaj toliko dni (roba je bila tu že pred začetkom evidence) · ? = starost neznana'+(rp?' · ✓ = preverjeno na lokaciji; razliko vpiši zraven':'')+'</div>';
   const qb='<div class="dpNo" style="display:flex;gap:12px;align-items:center;margin-top:6px">'+(qr?'<img src="'+qr+'" style="width:46px;height:46px;image-rendering:pixelated">':'')+'<div><b>Kontrolo stanja potrdi v aplikaciji</b> – Kontrola stanja na telefonu: ✓ stanje se ujema, Prazno ali ✎ Popravi. Vsaka potrditev se zapiše z uro in imenom.</div></div>';
   if(!D.R.length){const P=dpPagesSync({kind:'STANJE ZALOGE',title:'Stanje zaloge – po lokacijah',foot:'Stanje zaloge',sub:esc(zpFiltTxt(o)),qrImg:qr,right:'<div><small>Stanje na dan</small><span class="no">'+dmyF(now)+' · '+ft2(now)+'</span>natisnil '+esc(me||'')+'</div>',blocks:[{t:'html',h:'<div class="dpNo">Za izbrani filter ni blaga na zalogi.</div>'}]});P.dp=1;return P}
@@ -6367,7 +6367,7 @@ async function zpPages(o){if(o.v!=='lok')return zpPages0(o);
   const H='<table class="zpt"><thead><tr><th>Lok.</th><th>Firma</th><th class="n">Pal</th><th class="n">Dni</th>'+(rp?'<th class="c">✓</th>':'')+'</tr></thead><tbody>';
   const col=c=>!c.length?'':H+c.map(r=>r.t==='g'?'<tr class="rg"><td colspan="'+(rp?5:4)+'">'+esc(r.s)+'</td></tr>':'<tr><td><b>'+esc(r.x.l)+'</b></td><td>'+esc(r.x.f)+(r.x.k?' <span class="zpk">· '+esc(r.x.k)+'</span>':'')+'</td><td class="n"><b>'+r.x.n+'</b></td><td class="n'+(zpOld(r.x.d)?' zpO':'')+'">'+(r.x.d==null?'?':(r.x.pre?'≥':'')+r.x.d)+'</td>'+(rp?'<td class="c"><span class="zpCk"></span></td>':'')+'</tr>').join('')+'</tbody></table>';
   const top=first=>'<div class="zpT"><div class="zpCo"><b>'+esc(dpBrand())+'</b>stanje zaloge</div><div class="zpNo"><div class="t"><small>Stanje na dan</small><b>'+dmyF(now)+' · '+ft2(now)+'</b><span style="font-size:10.5px;color:#555">natisnil '+esc(me||'')+'</span></div>'+(qr?'<img src="'+qr+'" alt="QR">':'')+'</div></div><h1 class="zpH">STANJE ZALOGE – PO LOKACIJAH'+(first?'<small>za pisarno in vodjo</small>':'<small>nadaljevanje</small>')+'</h1><div class="zpF">'+esc(zpFiltTxt(o))+'</div>'+
-    (first?'<div class="zpK">'+K.map(([l,v,c])=>'<div'+(c?' class="w"':'')+'><small>'+esc(l)+'</small><b>'+v+'</b></div>').join('')+'</div>':'');
+    (first?'<style>.zpK div{text-align:center!important;padding:9px 6px 8px!important;border-radius:7px!important;background:#fbfcfe}.zpK b{display:block;font-size:22px!important;line-height:1.05;font-weight:800;color:#1f3a5f}.zpK b em{font-style:normal;font-size:12px;margin-left:2px}.zpK small{display:block;margin-top:5px;font-size:9px!important;font-weight:700;color:#556274!important;text-transform:uppercase}.zpK i{display:block;font-style:normal;font-size:8.5px;color:#8a94a6;margin-top:2px}.zpK .w{border:1.5px solid #e8a35a!important;background:#fff7ef!important}.zpK .w b{color:#c2410c!important}</style><div class="zpK">'+K.map(([l,v,c,sub])=>'<div'+(c?' class="w"':'')+'><b>'+v+'</b><small>'+esc(l)+'</small>'+(sub?'<i>'+sub+'</i>':'')+'</div>').join('')+'</div>':'');
   const n=pages.length;const foot=k=>'<div class="zpFt"><span>'+esc(dpBrandU())+' · Stanje zaloge · '+fdt(now)+'</span><span>QR odpre živo stanje v aplikaciji</span><span>stran '+k+' / '+n+'</span></div>';
   return pages.map((P,k)=>top(k===0)+'<div class="zpC"><div>'+col(P[0])+'</div><div>'+col(P[1])+'</div></div>'+(k===n-1?'<div class="zpLg">'+leg.replace(/<\/?div[^>]*>/g,'')+'</div>'+(rp?'<div class="zpS"><div>Pregledal</div><div>Datum in ura</div><div>Opombe / razlike</div></div>':'<div class="zpLg"><b>Kontrolo stanja potrdi v aplikaciji</b> (Kontrola stanja na telefonu).</div>'):'')+foot(k+1))}
 {const z0=zpDoc;zpDoc=function(P,pages){return pages&&pages.dp?dpDoc(P,pages):z0(P,pages)}}
@@ -6421,6 +6421,17 @@ function trPrintKm(V,a,b){if(cenOk())return trPrintKm0(V,a,b);if(!V.length){toas
     V.map(x=>'<tr><td>'+esc(trDayH(x.t.d))+'</td><td><b>'+esc(x.code||'')+'</b></td><td>'+esc(x.t.ime||'')+'</td><td>'+esc([x.t.pr,x.tb].filter(Boolean).join(' · '))+'</td><td>'+x.ku.map(k=>esc(k.f)+' ('+k.n+')').join(', ')+'</td><td class="tpn">'+x.p+'</td><td class="tpn">'+(x.nl==null?'':x.nl)+'</td><td>'+(x.r.no?esc(x.r.no):x.miss?'<b style="color:#c2410c">brez računa</b>':'')+'</td></tr>').join('')+
     '</tbody><tfoot><tr><td colspan="5">Skupaj</td><td class="tpn">'+V.reduce((s,x)=>s+x.p,0)+'</td><td class="tpn">'+V.reduce((s,x)=>s+(x.nl||0),0)+'</td><td></td></tr></tfoot></table>';
   $('#print').innerHTML=trDoc('#print',[h]);setTimeout(()=>window.print(),80)}
+
+/* ================= v85: dokumenti – enotne širine stolpcev in kvadratki s številkami ================= */
+function dpTh2(c){const W=706;const fx=c.filter(x=>typeof x!=='string'&&x[2]&&x[2]>34),nr=c.filter(x=>typeof x!=='string'&&x[2]&&x[2]<=34),fr=c.filter(x=>typeof x==='string'||!x[2]);
+  const nW=nr.reduce((a,x)=>a+x[2],0),rest=W-nW,fs=fr.length?Math.min(.34+.14*(fr.length-1),.7):0,fxS=fx.reduce((a,x)=>a+x[2],0)||1;
+  const pct=x=>(x/W*100).toFixed(1)+'%';
+  return '<thead><tr>'+c.map(x=>{const s=typeof x==='string',lab=s?x:x[0],cls=s?'':x[1],w=s?0:x[2];let st;
+    if(w&&w<=34)st=w+'px';else if(w)st=pct(rest*(fr.length?(1-fs):1)*w/fxS);else st=pct(rest*fs/fr.length);
+    return '<th'+(cls?' class="'+cls+'"':'')+' style="width:'+st+'">'+lab+'</th>'}).join('')+'</tr></thead>'}
+function dpKpi(K,bx){if(!K||!K.length)return '';
+  if(bx)return '<div class="dpK bx" style="grid-template-columns:repeat('+K.length+',1fr)">'+K.map(([l,v,c])=>'<div'+(c?' class="'+c+'"':'')+'><small>'+esc(l)+'</small><b>'+v+'</b></div>').join('')+'</div>';
+  return '<div class="dpK kp" style="grid-template-columns:repeat('+K.length+',1fr)">'+K.map(([l,v,c,sub])=>{const tx=String(v==null?'':v).replace(/<[^>]+>/g,'');return '<div'+(c?' class="'+c+'"':'')+'><b'+(tx.length>9?' class="sm"':'')+'>'+v+'</b><small>'+esc(l)+'</small>'+(sub?'<i>'+sub+'</i>':'')+'</div>'}).join('')+'</div>'}
 </script>
 </body>
 </html>
