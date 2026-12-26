@@ -2082,7 +2082,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='89',APP_DATE='25.12.2026';
+const APP_VER='90',APP_DATE='26.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -3551,19 +3551,6 @@ function rkSave(E,o,extra){const now=Date.now();
     if(extra&&extra.tb&&!E.tb){u.tb=extra.tb;u.nko=extra.nko}store.rekSet(E.id,u);toast('Reklamacija posodobljena');return}
   const x={...o,...extra,ko:rkMe(),koE:myEmail||'',kad:now,zg:[{ko:rkMe(),kad:now,a:'vnesel reklamacijo ('+(RK_V[o.v]||o.v)+')'+(o.odg?' · odgovoren: '+o.odg:'')}]};if(o.st==='r')x.rt={ko:rkMe(),kad:now};
   if(!x.tb){delete x.tb;delete x.nko}try{x.no=rkNo(x)}catch(e){}store.rekAdd(x);toast('⚠ Reklamacija shranjena')}
-function rpExportCsv(){if(!RP.rows){toast('Počakaj, da se podatki naložijo');return}const[a,b]=rpRange(RP.k);const C=rpCalc();const q=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const L=[['Poročilo',rpLabel(RP.k,a,b)+(RP.firm?' · '+RP.firm:'')],[],['Pospravljeno palet',C.pos],['Naloženo palet',C.tot],['Skupaj promet',C.pos+C.tot],['Premaknjeno palet',C.mov],['Nakladov',C.G.length],['Reklamacij',C.RK.length],[],['PO FIRMAH'],['Firma','Pospravljeno','Nakladov','Naloženo','Lani (isto obdobje)','Reklamacije']];
-  C.F.forEach(x=>L.push([x.f,x.p,x.k,x.n,RP.ly?x.ly:'',x.r]));
-  L.push([],['NAKLADI'],['Datum','Ura','Firma','Lokacije','Palet','Kdo','Opomba','Reklamacija','Palete (kg · višina · vrsta · SSCC)']);
-  C.G.forEach(g=>{const R=C.rkOf(g),tr=palTr(g.f);L.push([dmyF(g.kad),ft(g.kad),g.f,[...new Set(g.L.map(x=>x.lok))].join(', '),g.n,KO(g.L[0]),[...new Set(g.L.map(x=>x.o).filter(Boolean))].join(' · '),R.map(r=>RK_V[r.v]||r.v).join(', '),
-    g.L.flatMap(x=>(x.pd||[]).filter(e=>e&&e.kad).map(e=>palLine(e,tr))).join(' | ')])});
-  if(C.RK.length){L.push([],['REKLAMACIJE'],['Datum naklada','Firma','Vrsta','Status','Odgovoren','Prijavil','Datum prijave','Št.','Količina','Opis','Vnesel']);
-    C.RK.forEach(r=>L.push([dmyF(r.kadN||r.kad),r.f,RK_V[r.v]||r.v,r.st==='r'?'rešena':'odprta',r.odg||'',RK_P[r.prij]||'',r.datP?r.datP.split('-').reverse().join('.'):'',r.ref||'',r.cnt||'',r.opis||'',rkKo(r)+' · '+fdt(r.kad)]))}
-  const csv='﻿'+L.map(r=>r.map(q).join(';')).join('\r\n');const bl=new Blob([csv],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(bl);const x=document.createElement('a');
-  x.href=u;x.download='Odprema-porocilo-'+rpLabel(RP.k,a,b).replace(/[^\wčšžČŠŽ.-]+/g,'_')+'.csv';document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(u);x.remove()},1500);toast('📥 Datoteka za Excel prenesena')}
-
-/* ================= v46: navodila (računalnik) in zgodovina kot stran ================= */
-var NVD={t:'n',f:'due',c:'o'};
 function navIni(s){return String(s||'?').trim().split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase()}
 function navWhen(x){const d=new Date(x),t0=new Date();t0.setHours(0,0,0,0);const dd=new Date(d);dd.setHours(0,0,0,0);const df=Math.round((t0-dd)/864e5);
   return (df===0?'danes':df===1?'včeraj':d.getDate()+'.'+(d.getMonth()+1)+'.')+' ob '+ft(x)}
@@ -3813,9 +3800,9 @@ function renderNavList(){const L0=$('#npL');if(!L0)return;if(NVD.f==='old'){if(!
   L0.querySelectorAll('[data-nx]').forEach(b=>b.onclick=()=>ask('Izbrišem navodilo?',()=>{store.navDel(b.dataset.nx);closeSheet();setTimeout(renderNavList,150)},()=>closeSheet()))}
 
 /* ================= v53: izvoz v Excel (.xlsx) – brez knjižnic ================= */
-function xlsxBlob(SH){const enc=new TextEncoder(),xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+function xlsxBlob0(SH){const enc=new TextEncoder(),xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
   const fonts=['<font><sz val="11"/><name val="Calibri"/></font>'],fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'],
-    borders=['<border><left/><right/><top/><bottom/><diagonal/></border>'],NF={d:164,t:165,p1:166,pd:167,m:4},xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'],XM={};
+    borders=['<border><left/><right/><top/><bottom/><diagonal/></border>'],NF={d:164,t:165,p1:166,pd:167,m:4,dt:168},xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'],XM={};
   const idx=(arr,x)=>{let i=arr.indexOf(x);if(i<0){arr.push(x);i=arr.length-1}return i};
   const sty=s=>{if(!s)return 0;const k=JSON.stringify(s);if(XM[k]!=null)return XM[k];
     const f=idx(fonts,'<font>'+(s.b?'<b/>':'')+'<sz val="'+(s.sz||11)+'"/>'+(s.c?'<color rgb="FF'+s.c+'"/>':'')+'<name val="Calibri"/></font>');
@@ -3833,10 +3820,11 @@ function xlsxBlob(SH){const enc=new TextEncoder(),xe=s=>String(s).replace(/[&<>"
         if(o.v==null||o.v===''){if(s)x+='<c r="'+r+'" s="'+s+'"/>';return}
         if(typeof o.v==='number'&&isFinite(o.v))x+='<c r="'+r+'" s="'+s+'"><v>'+o.v+'</v></c>';
         else x+='<c r="'+r+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+xe(o.v)+'</t></is></c>'});x+='</row>'});
-    x+='</sheetData>'+(S.af?'<autoFilter ref="'+S.af+'"/>':'')+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+    x+='</sheetData>'+(S.af?'<autoFilter ref="'+S.af+'"/>':'')+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+(S.pt?'<headerFooter><oddFooter>'+xe('&L&8'+String(xlBrand()).replace(/&/g,'&&')+'&C&8'+String(S.ft||S.n).replace(/&/g,'&&')+'&R&8Stran &P od &N')+'</oddFooter></headerFooter>':'')+'</worksheet>';
+    if(S.pt)dn.push('<definedName name="_xlnm.Print_Titles" localSheetId="'+si+'">\''+xe(S.n)+'\'!$'+S.pt+':$'+S.pt+'</definedName>');
     if(S.af){const [p,q]=S.af.split(':');dn.push('<definedName name="_xlnm._FilterDatabase" localSheetId="'+si+'" hidden="1">\''+xe(S.n)+'\'!$'+p.replace(/(\d+)/,'$$$1')+':$'+q.replace(/(\d+)/,'$$$1')+'</definedName>')}
     files.push(['xl/worksheets/sheet'+(si+1)+'.xml',x])});
-  const st='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="4"><numFmt numFmtId="164" formatCode="dd.mm.yyyy"/><numFmt numFmtId="165" formatCode="hh:mm"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="+0%;-0%;0%"/></numFmts>'+
+  const st='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="5"><numFmt numFmtId="168" formatCode="dd.mm.yyyy hh:mm"/><numFmt numFmtId="164" formatCode="dd.mm.yyyy"/><numFmt numFmtId="165" formatCode="hh:mm"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="+0%;-0%;0%"/></numFmts>'+
     '<fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="'+fills.length+'">'+fills.join('')+'</fills><borders count="'+borders.length+'">'+borders.join('')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+xfs.join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   files.unshift(['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+SH.map((S,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
     ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
@@ -3873,7 +3861,7 @@ function rpExport(){if(!RP.rows){toast('Počakaj, da se podatki naložijo');retu
   const K=[['Pospravljeno palet',C.pos,ly&&ly.pos],['Naloženo palet',C.tot,ly&&ly.tot],['Skupaj promet',C.pos+C.tot,ly&&(ly.pos+ly.tot)],['Premaknjeno palet',C.mov,ly&&ly.mov],['Nakladov',C.G.length,ly&&ly.k],['Firm (naklad)',C.F.filter(x=>x.n).length,ly&&ly.f],['Reklamacij',RKA.length,null]];
   const s1=top('Poročilo – '+lbl,['Kazalnik','Vrednost','Lani (isto obdobje)','Razlika']);
   K.forEach(([n,v,l],i)=>s1.push([{v:n,s:cs({b:1},i%2)},{v,s:cs(Nn,i%2)},{v:l==null?'':l,s:cs(Nn,i%2)},{v:l?v/l-1:'',s:cs({al:'center',f:'pd'},i%2)}]));
-  s1.push(null,[{v:'Stopnja reklamacij (na naklad)',s:{b:1}},{v:C.G.length?gR/C.G.length:'',s:P1}]);if(C.BN.length)s1.push([{v:'Reklamacije brez naklada',s:{b:1}},{v:C.BN.length,s:Nn}]);
+  s1.push([{v:'Stopnja reklamacij (na naklad)',s:{b:1}},{v:C.G.length?gR/C.G.length:'',s:P1},{v:''},{v:''}]);if(C.BN.length)s1.push([{v:'Reklamacije brez naklada',s:{b:1}},{v:C.BN.length,s:Nn},{v:''},{v:''}]);
   /* 2 po podjetjih */
   const tn=C.F.reduce((s,x)=>s+x.n,0);const s2=top('Po podjetjih',['Firma','Pospravljeno','Nakladov','Naloženo','Lani','Reklamacije','Delež naloženega']);
   s2.push(...body(C.F.map(x=>[x.f,x.p,x.k,x.n,RP.ly?x.ly:'',x.r,tn?x.n/tn:'']),[L(),Nn,Nn,Nn,Nn,Nn,P1]));
@@ -3955,7 +3943,7 @@ function rpvPdf(){if(!DR.L||!DR.rows){toast('Počakaj, da se podatki naložijo')
   if(R.N.length)h+='<h2>Opombe pri nakladu</h2><table class="nh">'+R.N.map(x=>'<tr><td>'+(M?dmy(x.kad)+' · ':'')+esc(x.lok)+' · '+esc(curName(x.firma))+'</td><td>'+esc(x.o)+'</td></tr>').join('')+'</table>';
   h+='<div class="rqf">ODPREMA · '+esc(me||'')+'</div></div>';
   $('#print').innerHTML=h;const T0=document.title;document.title=rpvFile();const back=()=>{document.title=T0;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);setTimeout(()=>{window.print();setTimeout(back,3000)},100)}
-function rpvXlsx(){if(!DR.L||!DR.rows){toast('Počakaj, da se podatki naložijo');return}const{R,F,Dy,O,M,sub}=rpvData(),now=Date.now();
+function rpvXlsx0(){if(!DR.L||!DR.rows){toast('Počakaj, da se podatki naložijo');return}const{R,F,Dy,O,M,sub}=rpvData(),now=Date.now();
   const NAV='1F3A5F',HD={b:1,c:'FFFFFF',bg:NAV,al:'center',w:1},Nn={al:'center'},z=i=>i%2?{bg:'F3F6FA'}:{};
   const rows=[[{v:'Poročilo – '+drPer(),s:{b:1,sz:15,c:NAV}}],[{v:sub+' · izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null];
   if(!O)rows.push([{v:'Pospravljeno',s:{b:1}},{v:R.T.in,s:{b:1,sz:13,al:'center',c:'1765D8'}}]);rows.push([{v:'Naloženo',s:{b:1}},{v:R.T.out,s:{b:1,sz:13,al:'center',c:'0D8A52'}}],null);
@@ -4144,8 +4132,8 @@ function openZalList0(){const L=zalList();
     L.map(x=>'<tr class="ck" data-zl="'+esc(x.l)+'"><td><b>'+esc(x.l)+'</b></td><td>'+esc(x.f)+(x.k?tagH(x.k):'')+'</td><td class="n">'+x.n+'</td><td class="m">'+(x.pre?'pred '+dmy(x.od):dmy(x.od))+'</td><td class="n b">'+(x.pre?'>':'')+x.d+'</td></tr>').join('')+'</tbody></table>':'<div class="rpEm">Nič ne stoji dlje kot '+zalDni()+' dni.</div>')+zalUnkH()+
     '<button class="btn p" id="zlX" style="margin-top:12px">📊 Izvozi v Excel</button><button class="btn" id="zlB">'+t('back')+'</button>','zal');
   $('#zlB').onclick=()=>closeSheet();$('#sheet').querySelectorAll('[data-zl]').forEach(r=>r.onclick=()=>openLoc(r.dataset.zl));zalUnkBind();
-  $('#zlX').onclick=()=>{const HD={b:1,c:'FFFFFF',bg:'1F3A5F',al:'center',w:1},z=i=>i%2?{bg:'F3F6FA'}:{};const rows=[[{v:'Dolgo na zalogi',s:{b:1,sz:15,c:'1F3A5F'}}],[{v:'več kot '+zalDni()+' dni · stanje '+dmyF(Date.now())+' '+ft(Date.now())+' · ODPREMA',s:{c:'667085'}}],null,{h:26,c:['Lokacija','Firma','Kontejner','Palet','Na zalogi od','Dni'].map(v=>({v,s:HD}))}];
-    L.forEach((x,i)=>rows.push([{v:x.l,s:{bb:1,b:1,...z(i)}},{v:x.f,s:{bb:1,...z(i)}},{v:x.k,s:{bb:1,...z(i)}},{v:x.n,s:{bb:1,al:'center',...z(i)}},{v:x.pre?'pred '+dmy(x.od):xlD(x.od),s:{bb:1,al:'center',f:x.pre?undefined:'d',...z(i)}},{v:x.d,s:{bb:1,b:1,al:'center',...z(i)}}]));
+  $('#zlX').onclick=()=>{const HD={b:1,c:'FFFFFF',bg:'1F3A5F',al:'center',w:1},z=i=>i%2?{bg:'F3F6FA'}:{};const rows=[[{v:'Dolgo na zalogi',s:{b:1,sz:15,c:'1F3A5F'}}],[{v:'več kot '+zalDni()+' dni · stanje '+dmyF(Date.now())+' '+ft(Date.now())+' · ODPREMA',s:{c:'667085'}}],null,{h:26,c:['Lokacija','Firma','Kontejner','Palet','Na zalogi od','Dni','Opomba'].map(v=>({v,s:HD}))}];
+    L.forEach((x,i)=>rows.push([{v:x.l,s:{bb:1,b:1,...z(i)}},{v:x.f,s:{bb:1,...z(i)}},{v:x.k,s:{bb:1,...z(i)}},{v:x.n,s:{bb:1,al:'center',...z(i)}},{v:xlD(x.od),s:{bb:1,al:'center',f:'d',...z(i)}},{v:x.d,s:{bb:1,b:1,al:'center',...z(i)}},{v:x.pre?'najmanj – datum pred začetkom evidence':'',s:{bb:1,...z(i)}}]));
     const bl=xlsxBlob([{n:'Dolgo na zalogi',w:[12,28,12,8,14,8],rows,fz:4,af:L.length?'A4:F'+(4+L.length):null}]),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='Odprema-dolgo-na-zalogi-'+ymd(Date.now())+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);toast('📥 Excel datoteka prenesena')}}
 
 function zalUnkH(){const U=zalUnk();if(!U.length)return '';const ce=canEdit()&&!isKioUser();
@@ -5140,9 +5128,9 @@ function nhPrint(TT){if(!TT.length){toast('Ni nakladov');return}const D=nhDays(T
       d.T.slice().reverse().map(T=>T.G.map((g,i)=>'<tr><td>'+(i?'':ft(T.kad))+'</td><td>'+(i?'':esc(T.tk||'—'))+'</td><td>'+(i?'':esc(T.tp))+'</td><td>'+(i?'':esc(T.tv))+'</td><td>'+esc(g.f)+'</td><td>'+esc(nhLoks(g).join(', '))+'</td><td>'+g.n+'</td><td>'+(i?'':esc(T.ko))+'</td></tr>').join('')).join('')+'</tbody></table>').join('');
   setTimeout(()=>window.print(),80)}
 function nhXlsx(TT){if(!TT.length){toast('Ni nakladov');return}const NAV='1F3A5F',HD={b:1,c:'FFFFFF',bg:NAV,al:'center',w:1};const now=Date.now();
-  const rows=[[{v:'Nakladi',s:{b:1,sz:15,c:NAV}}],[{v:(NH.q?'Iskanje: '+NH.q+' · ':'')+'izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Ura','Kamion','Prikolica','Prevoznik','Firma','Lokacije','Palet','Tovoril','Reklamacija'].map(x=>({v:x,s:HD}))}];
+  const rows=[[{v:'Nakladi',s:{b:1,sz:15,c:NAV}}],[{v:(NH.q?'Iskanje: '+NH.q+' · ':'')+'izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Ura','Kamion','Prikolica','Prevoznik','Firma','Lokacije','Palet','Tovoril','Prevoz','Reklamacija'].map(x=>({v:x,s:HD}))}];
   let i=0;TT.slice().sort((a,b)=>a.kad-b.kad).forEach(T=>T.G.forEach(g=>{const z=i++%2?{bg:'F3F6FA'}:{};const c=(v,o)=>({v,s:Object.assign({bb:1},z,o||{})});
-    rows.push([c(xlD(T.kad),{al:'center',f:'d'}),c(ft(T.kad),{al:'center'}),c(T.tk||''),c(T.tp||''),c(T.tv||''),c(g.f,{b:1}),c(nhLoks(g).join(', ')),c(g.n,{al:'center'}),c(T.ko),c(nhRk(g).map(r=>RK_V[r.v]||r.v).join(', '))])}));
+    rows.push([c(xlD(T.kad),{al:'center',f:'d'}),c(ft(T.kad),{al:'center'}),c(T.tk||''),c(T.tp||''),c(T.tv||''),c(g.f,{b:1}),c(nhLoks(g).join(', ')),c(g.n,{al:'center'}),c(T.ko),c((()=>{try{return canPrev()?pvLinked(T).map(t=>t.no||'').filter(Boolean).join(', '):''}catch(e){return ''}})()),c(nhRk(g).map(r=>RK_V[r.v]||r.v).join(', '))])}));
   const bl=xlsxBlob([{n:'Nakladi',w:[12,8,14,14,18,26,18,8,14,22],rows,fz:4,af:rows.length>4?'A4:J'+rows.length:null}]),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='Odprema-nakladi-'+ymd(now)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);toast('📥 Excel datoteka prenesena')}
 /* pregled firme (poročila) */
 function nhFirm(f){const F=norm(f);const G=(RP.Gall||rpNak(RP.rows||[])).filter(g=>norm(g.f)===F).slice().sort((a,b)=>b.kad-a.kad);const[a,b]=rpRange(RP.k);
@@ -5254,9 +5242,9 @@ function renderRkBody(){const el=$('#rkOut');if(!el)return;setTimeout(()=>{try{r
   const byId=id=>(state.rek||[]).find(x=>x.id===id);
   el.querySelectorAll('tr[data-ri]').forEach(tr=>tr.onclick=e=>{const r=byId(tr.dataset.ri);if(!r)return;const n=e.target.closest('[data-rn]'),l=e.target.closest('[data-rl]');if(n){rkNak(r);return}if(l){rkLinkOpen(r);return}rkOpen(r)})}
 function rkXlsx(V){if(!V.length){toast('Ni reklamacij');return}const NAV='1F3A5F',HD={b:1,c:'FFFFFF',bg:NAV,al:'center',w:1};const now=Date.now();
-  const rows=[[{v:'Reklamacije',s:{b:1,sz:15,c:NAV}}],[{v:'izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Status','Datum prijave','Prijavil','Firma','Vrsta','Opis','Datum naklada','Kamion','Tovoril','Odgovoren','Št. dokumenta','Količina','Vnesel','Vneseno','Rešeno'].map(x=>({v:x,s:HD}))}];
+  const rows=[[{v:'Reklamacije',s:{b:1,sz:15,c:NAV}}],[{v:'izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Status','Datum prijave','Prijavil','Firma','Vrsta','Opis','Datum naklada','Kamion','Tovoril','Odgovoren','Št. dokumenta','Količina','Vnesel','Vneseno','Rešeno','Rešil'].map(x=>({v:x,s:HD}))}];
   V.forEach((r,i)=>{const z=i%2?{bg:'F3F6FA'}:{};const c=(v,o)=>({v,s:Object.assign({bb:1},z,o||{})});
-    rows.push([c(r.st==='r'?'rešena':'odprta',{b:1,c:r.st==='r'?'1E7B45':'B42318'}),c(xlD(rkWhen(r)),{al:'center',f:'d'}),c(RK_P[r.prij]||''),c(curName(r.f||''),{b:1}),c(RK_V[r.v]||r.v||''),c(r.opis||'',{w:1}),c(r.nk||r.kadN?new Date(r.kadN||r.kad):'',{al:'center',f:'d'}),c(r.tb||''),c(r.nko||''),c(r.odg||''),c(r.ref||''),c(+r.cnt||'',{al:'center'}),c(rkKo(r)),c(fdt(r.kad)),c(r.rt&&r.rt.kad?fdt(r.rt.kad)+' · '+(r.rt.ko||''):'')])});
+    rows.push([c(r.st==='r'?'rešena':'odprta',{b:1,c:r.st==='r'?'1E7B45':'B42318'}),c(xlD(rkWhen(r)),{al:'center',f:'d'}),c(RK_P[r.prij]||''),c(curName(r.f||''),{b:1}),c(RK_V[r.v]||r.v||''),c(r.opis||'',{w:1}),c(r.nk||r.kadN?xlD(r.kadN||r.kad):'',{al:'center',f:'d'}),c(r.tb||''),c(r.nko||''),c(r.odg||''),c(r.ref||''),c(+r.cnt||'',{al:'center'}),c(rkKo(r)),c(xlD(r.kad)+xlT(r.kad),{al:'center',f:'dt'}),c(r.rt&&r.rt.kad?xlD(r.rt.kad)+xlT(r.rt.kad):'',{al:'center',f:'dt'}),c(r.rt&&r.rt.ko||'')])});
   const bl=xlsxBlob([{n:'Reklamacije',w:[10,12,11,24,22,40,12,13,14,14,14,9,14,16,20],rows,fz:4,af:rows.length>4?'A4:O'+rows.length:null}]),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='Odprema-reklamacije-'+ymd(now)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500);toast('📥 Excel datoteka prenesena')}
 var RK_BF={done:new Set(),busy:false,n:0};
 async function rkBackfill(){if(RK_BF.busy||RK_BF.n>=25)return;const L=(state.rek||[]).filter(r=>r.nk&&!r.nko&&!RK_BF.done.has(r.id)).sort((a,b)=>(a.st==='r')-(b.st==='r')||b.kad-a.kad).slice(0,25-RK_BF.n);if(!L.length)return;RK_BF.busy=true;let ch=false;
@@ -5680,10 +5668,10 @@ function trHistKmBody(o){const all=trKmItems(),V=all.filter(x=>trHfOk(x,TR.hf));
       '</tbody><tfoot><tr><td colspan="8">Skupaj '+V.length+' '+(V.length===1?'kamion':'kamionov')+'</td><td class="r">'+V.reduce((a,x)=>a+x.p,0)+'</td><td class="r">'+V.reduce((a,x)=>a+(x.nl||0),0)+'</td><td></td>'+(cenOk()?'<td class="r">'+trEur(zn)+'</td><td></td>':'')+'</tr></tfoot></table>':'<p class="mut" style="margin-top:14px">Ni kamionov'+(TR.hf||TR.H.q?' za ta filter':' v tem obdobju')+'.</p>');
   o.querySelectorAll('[data-thf]').forEach(b=>b.onclick=()=>{TR.hf=b.dataset.thf;trHistBody()});trHistRowBind(o)}
 function trXlsxKm0(V,a,b){if(!V.length){toast('Ni kamionov');return}const NAV='1F3A5F',HD={b:1,c:'FFFFFF',bg:NAV,al:'center',w:1};const now=Date.now();const fl=(TR_HF.find(x=>x[0]===TR.hf)||['',''])[1];
-  const r=[[{v:'Kamioni in računi prevoznikov',s:{b:1,sz:15,c:NAV}}],[{v:trDmy(a)+' – '+trDmy(b)+(TR.hf?' · '+fl:'')+(TR.H.q?' · iskanje: '+TR.H.q:'')+' · izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Kamion','Prevoz','Status','Prevoznik','Tablica','Šofer','Kupci','Palet','Naloženo','Razlika','Št. računa','Datum računa','Znesek €','Plačano'].map(v=>({v,s:HD}))}];
+  const r=[[{v:'Kamioni in računi prevoznikov',s:{b:1,sz:15,c:NAV}}],[{v:trDmy(a)+' – '+trDmy(b)+(TR.hf?' · '+fl:'')+(TR.H.q?' · iskanje: '+TR.H.q:'')+' · izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Kamion','Prevoz','Status','Prevoznik','Tablica','Vozilo','Šofer','Kupci','Palet','Naloženo','Razlika','Št. računa','Datum računa','Znesek €','Plačano'].map(v=>({v,s:HD}))}];
   V.forEach((x,i)=>{const z=i%2?{bg:'F3F6FA'}:{};const c=(v,o)=>({v,s:Object.assign({bb:1},z,o||{})});const t=x.t;
-    r.push([c(xlD(+trD(t.d)),{al:'center',f:'d'}),c(x.code||'',{b:1}),c(t.ime||''),c(trStL(t.st).replace(/^\S+\s/,'')),c(t.pr||''),c(x.tb||''),c(x.sof||''),c(x.ku.map(k=>k.f+' '+k.n).join(', ')),c(x.p,{al:'center'}),c(x.nl==null?'':x.nl,{al:'center'}),c(x.nl==null?'':x.nl-x.p,{al:'center'}),c(x.r.no||(x.miss?'BREZ RAČUNA':'')),c(x.r.dt?xlD(+trD(x.r.dt)):'',x.r.dt?{al:'center',f:'d'}:{}),c(x.r.zn||'',{f:'m'}),c(x.r.pl?'da':x.r.no?'ne':'',{al:'center'})])});
-  const zn=V.reduce((s,x)=>s+(+x.r.zn||0),0),op=V.reduce((s,x)=>s+(x.r.pl?0:(+x.r.zn||0)),0);const E={v:'',s:{bt:1}};r.push([{v:'Skupaj',s:{b:1,bt:1}},{v:V.length+' kamionov',s:{bt:1}},E,E,E,E,E,E,{v:V.reduce((s,x)=>s+x.p,0),s:{b:1,bt:1,al:'center'}},{v:V.reduce((s,x)=>s+(x.nl||0),0),s:{b:1,bt:1,al:'center'}},E,E,{v:'neplačano',s:{bt:1,c:'667085'}},{v:zn,s:{b:1,bt:1,f:'m'}},{v:op,s:{b:1,bt:1,f:'m',c:'C2410C'}}]);
+    r.push([c(xlD(+trD(t.d)),{al:'center',f:'d'}),c(x.code||'',{b:1}),c(t.ime||''),c(trStL(t.st).replace(/^\S+\s/,'')),c(t.pr||''),c(x.tb||''),c(xlVzOf(t,x.code)),c(x.sof||''),c(x.ku.map(k=>k.f+' '+k.n).join(', ')),c(x.p,{al:'center'}),c(x.nl==null?'':x.nl,{al:'center'}),c(x.nl==null?'':x.nl-x.p,{al:'center'}),c(x.r.no||(x.miss?'BREZ RAČUNA':'')),c(x.r.dt?xlD(+trD(x.r.dt)):'',x.r.dt?{al:'center',f:'d'}:{}),c(x.r.zn||'',{f:'m'}),c(x.r.pl?'da':x.r.no?'ne':'',{al:'center'})])});
+  const zn=V.reduce((s,x)=>s+(+x.r.zn||0),0),op=V.reduce((s,x)=>s+(x.r.pl?0:(+x.r.zn||0)),0);const E={v:'',s:{bt:1}};r.push([{v:'Skupaj',s:{b:1,bt:1}},{v:V.length+' kamionov',s:{bt:1}},E,E,E,E,E,E,E,{v:V.reduce((s,x)=>s+x.p,0),s:{b:1,bt:1,al:'center'}},{v:V.reduce((s,x)=>s+(x.nl||0),0),s:{b:1,bt:1,al:'center'}},E,E,{v:'neplačano',s:{bt:1,c:'667085'}},{v:zn,s:{b:1,bt:1,f:'m'}},{v:op,s:{b:1,bt:1,f:'m',c:'C2410C'}}]);
   const bl=xlsxBlob([{n:'Kamioni',w:[12,10,24,13,20,14,16,40,8,10,9,16,13,12,9],rows:r,fz:4,af:'A4:O'+(r.length-1)}]);
   const u=URL.createObjectURL(bl),el=document.createElement('a');el.href=u;el.download='Odprema-kamioni-racuni-'+a+'_'+b+'.xlsx';document.body.appendChild(el);el.click();setTimeout(()=>{URL.revokeObjectURL(u);el.remove()},1500);toast('📥 Excel datoteka prenesena')}
 function trPrintKm0(V,a,b){if(!V.length){toast('Ni kamionov');return}const fl=(TR_HF.find(x=>x[0]===TR.hf)||['',''])[1];const zn=V.reduce((s,x)=>s+(+x.r.zn||0),0),op=V.reduce((s,x)=>s+(x.r.pl?0:(+x.r.zn||0)),0);
@@ -5694,9 +5682,9 @@ function trPrintKm0(V,a,b){if(!V.length){toast('Ni kamionov');return}const fl=(T
   $('#print').innerHTML=trDoc('#print',[h]);setTimeout(()=>window.print(),80)}
 /* ---------- izvoz ---------- */
 function trXlsx(V,a,b){if(!V.length){toast('Ni prevozov');return}const NAV='1F3A5F',HD={b:1,c:'FFFFFF',bg:NAV,al:'center',w:1};const now=Date.now();
-  const r1=[[{v:'Prevozi',s:{b:1,sz:15,c:NAV}}],[{v:trDmy(a)+' – '+trDmy(b)+(TR.H.q?' · iskanje: '+TR.H.q:'')+' · izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Ura','Prevoz','Status','Prevoznik','Tablica','Načrt palet','Teža kg','LDM m','Naloženo palet','Razlika','CMR','Referenca','Šofer','Opomba'].map(v=>({v,s:HD}))}];
+  const r1=[[{v:'Prevozi',s:{b:1,sz:15,c:NAV}}],[{v:trDmy(a)+' – '+trDmy(b)+(TR.H.q?' · iskanje: '+TR.H.q:'')+' · izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Ura','Prevoz','Status','Prevoznik','Tablica','Vozilo','Načrt palet','Teža kg','LDM m','Naloženo palet','Razlika','CMR','Referenca','Šofer','Opomba'].map(v=>({v,s:HD}))}];
   V.forEach(({t,S,ld},i)=>{const z=i%2?{bg:'F3F6FA'}:{};const c=(v,o)=>({v,s:Object.assign({bb:1},z,o||{})});const X=t.x||{};
-    r1.push([c(xlD(+trD(t.d)),{al:'center',f:'d'}),c(t.ura||'',{al:'center'}),c(t.ime||'',{b:1}),c(trStL(t.st).replace(/^\S+\s/,'')),c(t.pr||''),c(t.tb||ld.L.map(T=>T.tk).filter(Boolean).join(', ')),c(S.p,{al:'center'}),c(Math.round(S.kg)||'',{al:'center'}),c(Math.round(S.m*10)/10,{al:'center'}),c(ld.L.length?ld.n:'',{al:'center'}),c(ld.L.length?ld.n-S.p:'',{al:'center'}),c(X.cmr||''),c(X.ref||''),c(X.sof||''),c(t.op||'')])});
+    r1.push([c(xlD(+trD(t.d)),{al:'center',f:'d'}),c(t.ura||'',{al:'center'}),c(t.ime||'',{b:1}),c(trStL(t.st).replace(/^\S+\s/,'')),c(t.pr||''),c(t.tb||ld.L.map(T=>T.tk).filter(Boolean).join(', ')),c(xlVzOf(t)),c(S.p,{al:'center'}),c(Math.round(S.kg)||'',{al:'center'}),c(Math.round(S.m*10)/10,{al:'center'}),c(ld.L.length?ld.n:'',{al:'center'}),c(ld.L.length?ld.n-S.p:'',{al:'center'}),c(X.cmr||''),c(X.ref||''),c(X.sof||''),c(t.op||'')])});
   const r2=[[{v:'Kupci po prevozih',s:{b:1,sz:15,c:NAV}}],null,null,{h:30,c:['Datum','Prevoz','Kupec','Dostava','Palet','Teža kg','Paleta','2 v višino','LDM m','Naloženo','Lokacije (naklad)'].map(v=>({v,s:HD}))}];let i=0;
   V.forEach(({t,ld})=>(t.K||[]).forEach(k=>{const z=i++%2?{bg:'F3F6FA'}:{};const c=(v,o)=>({v,s:Object.assign({bb:1},z,o||{})});const L=ld.m[norm(curName(k.f))];
     r2.push([c(xlD(+trD(t.d)),{al:'center',f:'d'}),c(t.ime||''),c(k.f,{b:1}),c(k.kraj||''),c(trN(k.n),{al:'center'}),c(k.kg!==''&&k.kg!=null?trN(k.kg):'',{al:'center'}),c((TR_VP.find(x=>x[0]===(k.vp||'e'))||TR_VP[0])[1]),c(+k.sl===2?'da':'',{al:'center'}),c(Math.round(trLdm(k)*10)/10,{al:'center'}),c(L?L.n:'',{al:'center'}),c(L?[...L.lok].join(', '):'')])}));
@@ -6425,10 +6413,10 @@ function trRcH(t){if(!t.R)t.R=trRcMap(t);const keys=trInvKeys(t),R=t.R,C=cenOk()
 
 /* izvoz in izpis brez cen za tiste brez kvačice */
 function trXlsxKm(V,a,b){if(cenOk())return trXlsxKm0(V,a,b);if(!V.length){toast('Ni kamionov');return}const NAV='1F3A5F',HD={b:1,c:'FFFFFF',bg:NAV,al:'center',w:1};const now=Date.now();const fl=(TR_HF.find(x=>x[0]===TR.hf)||['',''])[1];
-  const r=[[{v:'Kamioni in računi prevoznikov',s:{b:1,sz:15,c:NAV}}],[{v:trDmy(a)+' – '+trDmy(b)+(TR.hf?' · '+fl:'')+(TR.H.q?' · iskanje: '+TR.H.q:'')+' · izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Kamion','Prevoz','Status','Prevoznik','Tablica','Šofer','Kupci','Palet','Naloženo','Razlika','Št. računa'].map(v=>({v,s:HD}))}];
+  const r=[[{v:'Kamioni in računi prevoznikov',s:{b:1,sz:15,c:NAV}}],[{v:trDmy(a)+' – '+trDmy(b)+(TR.hf?' · '+fl:'')+(TR.H.q?' · iskanje: '+TR.H.q:'')+' · izvoz '+dmyF(now)+' '+ft(now)+' · ODPREMA',s:{c:'667085'}}],null,{h:30,c:['Datum','Kamion','Prevoz','Status','Prevoznik','Tablica','Vozilo','Šofer','Kupci','Palet','Naloženo','Razlika','Št. računa'].map(v=>({v,s:HD}))}];
   V.forEach((x,i)=>{const z=i%2?{bg:'F3F6FA'}:{};const c=(v,o)=>({v,s:Object.assign({bb:1},z,o||{})});const t=x.t;
-    r.push([c(xlD(+trD(t.d)),{al:'center',f:'d'}),c(x.code||'',{b:1}),c(t.ime||''),c(trStL(t.st).replace(/^\S+\s/,'')),c(t.pr||''),c(x.tb||''),c(x.sof||''),c(x.ku.map(k=>k.f+' '+k.n).join(', ')),c(x.p,{al:'center'}),c(x.nl==null?'':x.nl,{al:'center'}),c(x.nl==null?'':x.nl-x.p,{al:'center'}),c(x.r.no||(x.miss?'BREZ RAČUNA':''))])});
-  const E={v:'',s:{bt:1}};r.push([{v:'Skupaj',s:{b:1,bt:1}},{v:V.length+' kamionov',s:{bt:1}},E,E,E,E,E,E,{v:V.reduce((s,x)=>s+x.p,0),s:{b:1,bt:1,al:'center'}},{v:V.reduce((s,x)=>s+(x.nl||0),0),s:{b:1,bt:1,al:'center'}},E,E]);
+    r.push([c(xlD(+trD(t.d)),{al:'center',f:'d'}),c(x.code||'',{b:1}),c(t.ime||''),c(trStL(t.st).replace(/^\S+\s/,'')),c(t.pr||''),c(x.tb||''),c(xlVzOf(t,x.code)),c(x.sof||''),c(x.ku.map(k=>k.f+' '+k.n).join(', ')),c(x.p,{al:'center'}),c(x.nl==null?'':x.nl,{al:'center'}),c(x.nl==null?'':x.nl-x.p,{al:'center'}),c(x.r.no||(x.miss?'BREZ RAČUNA':''))])});
+  const E={v:'',s:{bt:1}};r.push([{v:'Skupaj',s:{b:1,bt:1}},{v:V.length+' kamionov',s:{bt:1}},E,E,E,E,E,E,E,{v:V.reduce((s,x)=>s+x.p,0),s:{b:1,bt:1,al:'center'}},{v:V.reduce((s,x)=>s+(x.nl||0),0),s:{b:1,bt:1,al:'center'}},E,E]);
   const bl=xlsxBlob([{n:'Kamioni',w:[12,10,24,13,20,14,16,40,8,10,9,16],rows:r,fz:4,af:'A4:L'+(r.length-1)}]);
   const u=URL.createObjectURL(bl),el=document.createElement('a');el.href=u;el.download='Odprema-kamioni-'+a+'_'+b+'.xlsx';document.body.appendChild(el);el.click();setTimeout(()=>{URL.revokeObjectURL(u);el.remove()},1500);toast('📥 Excel datoteka prenesena')}
 function trPrintKm(V,a,b){if(cenOk())return trPrintKm0(V,a,b);if(!V.length){toast('Ni kamionov');return}const fl=(TR_HF.find(x=>x[0]===TR.hf)||['',''])[1];
@@ -6519,6 +6507,57 @@ function nlPvExtra(box,re){const t=NAL.pv&&trById(NAL.pv);if(!t)return;const KM=
   const k=NAL.pvk?KM.find(x=>x.c===NAL.pvk):null;const P=nlPlanOf(t,k);const inp=box.querySelector('#nlTb');
   if(inp&&P.tb&&NAL.tb&&nlPlN(NAL.tb)!==nlPlN(P.tb)&&!box.querySelector('.nlTbPl')){const d=document.createElement('div');d.className='nlTbPl';d.innerHTML='V načrtu je tablica <b>'+esc(P.tb)+'</b> <button type="button" class="rpB">Zamenjaj</button>';
     const row=inp.closest('.nlTbR')||inp.parentNode;row.after(d);d.querySelector('button').onclick=()=>{NAL.tb=P.tb;NAL._atb=P.tb;re()}}}
+
+/* ================= v90: enoten videz Excel izvozov ================= */
+const XL_NAV='1F3A5F',XL_ZB='F3F6FA';
+function xlBrand(){try{return dpBrand()}catch(e){return 'Skladišče Odprema'}}
+function xlStCol(v){const s=String(v||'').toLowerCase();if(!s)return null;if(/rešen|naložen|dostavljen|potrjen|^da$/.test(s))return '1E7B45';if(/odprt|brez računa|^ne$/.test(s))return 'B42318';if(/načrt|poslan|čaka/.test(s))return 'B54708';return null}
+function xlsxBlob(SH0){let lastSub='';const SH=SH0.map(S0=>{try{return xlStdSheet(S0,()=>lastSub,v=>lastSub=v)}catch(e){console.warn('xlStd',e);return S0}});return xlsxBlob0(SH)}
+function xlStdSheet(S0,getSub,setSub){const S={...S0,rows:S0.rows.map(r=>r==null?null:(Array.isArray(r)?r.slice():{...r,c:r.c.slice()}))};const R=S.rows;
+  const hi=R.findIndex(r=>r&&!Array.isArray(r)&&r.c);if(hi<0)return S0;
+  /* naslov in podnaslov */
+  const tt=R[0]&&R[0][0];if(tt)R[0]=[{v:tt.v,s:{b:1,sz:16,c:XL_NAV}}];R[0]={h:24,c:R[0]||[]};
+  let sub=R[1]&&R[1][0]&&R[1][0].v;if(sub){sub=String(sub).replace(/\s*·\s*ODPREMA\s*$/,'');setSub(sub)}else sub=getSub();
+  const br=xlBrand();R[1]=[{v:br+(sub?' · '+sub:''),s:{c:'667085',sz:10}}];
+  const H=R[hi].c.map(c=>String(c&&c.v!=null?c.v:''));let nC=H.length;
+  /* podatkovne vrstice */
+  let end=hi+1;while(end<R.length&&R[end]&&!(Array.isArray(R[end])&&R[end][0]&&R[end][0].v==='Skupaj'))end++;
+  const hasTot=end<R.length&&R[end]&&R[end][0]&&R[end][0].v==='Skupaj';const D=R.slice(hi+1,end);
+  const cellOf=(r,j)=>{const c=r[j];return c==null?{v:''}:(typeof c==='object'?c:{v:c})};
+  D.forEach(r=>{for(let j=0;j<nC;j++){const c={...cellOf(r,j)};c.s={...(c.s||{})};const v=c.v;
+    if(v instanceof Date){c.v=xlD(+v);c.s.f='d';c.s.al='center'}
+    else if(typeof v==='string'&&/^\d{2}\.\d{2}\.\d{4}$/.test(v)){const [d,m,y]=v.split('.').map(Number);c.v=Date.UTC(y,m-1,d)/864e5+25569;c.s.f='d';c.s.al='center'}
+    else if(typeof v==='string'&&/^ura$/i.test(H[j])&&/^\d{1,2}:\d{2}$/.test(v)){const [h,mi]=v.split(':').map(Number);c.v=(h*60+mi)/1440;c.s.f='t';c.s.al='center'}
+    if(/^status$/i.test(H[j])){const col=xlStCol(c.v);if(col){c.s.c=col;c.s.b=1}}
+    r[j]=c}});
+  /* prazni stolpci ven */
+  const empty=j=>D.every(r=>{const v=cellOf(r,j).v;return v===''||v==null});
+  const zero=j=>D.every(r=>{const v=cellOf(r,j).v;return v===''||v==null||v===0});
+  const drop=new Set();if(D.length)for(let j=1;j<nC;j++){if(empty(j))drop.add(j);else if(/^lani/i.test(H[j])&&zero(j)){drop.add(j);if(/^razlika/i.test(H[j+1]||'')&&empty(j+1))drop.add(j+1)}}
+  const keep=[...Array(nC).keys()].filter(j=>!drop.has(j));
+  const pick=r=>keep.map(j=>r[j]);
+  /* Skupaj */
+  const numCol=j=>j>0&&D.length>1&&D.some(r=>typeof cellOf(r,j).v==='number')&&D.every(r=>{const c=cellOf(r,j);return c.v===''||(typeof c.v==='number'&&!['d','t','p1','pd','dt'].includes(c.s&&c.s.f))})&&!/dni|povp|\/|najdlje|delež|zased|%|ura|^dan$/i.test(H[j]);
+  let tot=null;if(!hasTot&&D.length>1&&!/povzetek|zasedenost/i.test(S.n)&&keep.some(numCol)){tot=keep.map((j,k)=>k===0?{v:'Skupaj',s:{b:1,bt:1}}:numCol(j)?{v:Math.round(D.reduce((a,r)=>a+(+cellOf(r,j).v||0),0)*10)/10,s:{b:1,bt:1,al:'center'}}:{v:'',s:{bt:1}})}
+  /* širine */
+  const len=(c,j)=>{const v=c&&c.v;if(v==null||v==='')return 0;const f=c.s&&c.s.f;if(f==='dt')return 16;if(f==='d')return 10;if(f==='t')return 5;if(typeof v==='number')return String(Math.round(v*10)/10).length+(f==='m'?3:0);return String(v).length*(c.s&&c.s.b?1.08:1)};
+  const W=keep.map(j=>{const hw=Math.max(...H[j].split(/\s+/).map(w=>w.length))+4.5,hl=H[j].length/2+4;let m=0;D.forEach(r=>{m=Math.max(m,len(r[j],j))});return Math.round(Math.min(48,Math.max(8,hw,hl,m+2))*10)/10});
+  const wrapJ=new Set(keep.filter((j,k)=>D.some(r=>len(r[j],j)>46)).map(j=>j));
+  /* sestavi */
+  const out=[R[0],R[1],null,{h:34,c:keep.map(j=>({v:H[j],s:{b:1,c:'FFFFFF',bg:XL_NAV,al:'center',w:1}}))}];
+  D.forEach((r,i)=>{const z=i%2;out.push(keep.map(j=>{const c=r[j]||{v:''},s={...(c.s||{})};delete s.bt;s.bb=1;if(z)s.bg=XL_ZB;else delete s.bg;if(wrapJ.has(j)){s.w=1;s.vt='top'}if(typeof c.v==='number'&&!s.al)s.al='center';return {v:c.v,s}}))});
+  if(hasTot)out.push(pick(R[end]).map((c,k)=>{c=c==null?{v:''}:(typeof c==='object'?c:{v:c});const st={...(c.s||{}),bt:1,b:1};if(k&&typeof c.v==='number')st.al='center';return {v:c.v,s:st}}));else if(tot)out.push(tot);
+  for(let i=(hasTot?end+1:end);i<R.length;i++)out.push(R[i]?(Array.isArray(R[i])?R[i]:{...R[i]}):null);
+  const lc=(()=>{let i=keep.length,s='';while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s})();
+  return {n:S.n,w:W,rows:out,fz:4,pt:4,ft:tt?tt.v:S.n,af:D.length?'A4:'+lc+(4+D.length):null}}
+/* Poročila – Pregled: dva enaka lista */
+function rpvXlsx(){if(!DR.L||!DR.rows){toast('Počakaj, da se podatki naložijo');return}const{R,F,Dy,O,M,sub}=rpvData(),now=Date.now();
+  const top=(t,h)=>[[{v:t}],[{v:sub+' · izvoz '+dmyF(now)+' '+ft(now)}],null,{h:30,c:h.map(v=>({v}))}];
+  const s1=top('Poročilo – '+drPer(),O?['Kupec','Naloženo']:['Kupec','Pospravljeno','Naloženo']);F.forEach(([f,v])=>s1.push([{v:f},...(O?[]:[{v:v.in||0}]),{v:v.out||0,s:{b:1}}]));
+  const SH=[{n:'Po kupcih',w:[30,14,14],rows:s1}];
+  if(M&&Dy.length){const s2=top('Po dnevih – '+drPer(),O?['Dan','Naloženo']:['Dan','Pospravljeno','Naloženo']);Dy.forEach(([d,v])=>s2.push([{v:new Date(d+'T12:00')},...(O?[]:[{v:v.in||0}]),{v:v.out||0,s:{b:1}}]));SH.push({n:'Po dnevih',w:[14,14,14],rows:s2})}
+  const bl=xlsxBlob(SH),u=URL.createObjectURL(bl),x=document.createElement('a');x.href=u;x.download=rpvFile()+'.xlsx';document.body.appendChild(x);x.click();setTimeout(()=>{URL.revokeObjectURL(u);x.remove()},1500)}
+function xlVzOf(t,code){try{const KM=t.KM||[];if(code){const k=KM.find(k=>(t.no||'')+k.c===code);if(k)return trVzN(k.vz)}return KM.length?[...new Set(KM.map(k=>trVzN(k.vz)))].join(', '):trVzN(t.vz)}catch(e){return ''}}
 </script>
 </body>
 </html>
