@@ -2084,7 +2084,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='92',APP_DATE='26.12.2026';
+const APP_VER='93',APP_DATE='26.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -3590,10 +3590,10 @@ function openNavD(){const N=(state.nav||[]).slice(),can=canNav()&&!!me,cc=canCil
 /* ---- zgodovina kot stran ---- */
 var HPQ='';
 function renderHistPage(){const el=$('#dPage');if(!el)return;const d=new Date();
-  el.innerHTML='<div class="rpTop"><h1>Zgodovina</h1><span class="per">'+SL_DAN[d.getDay()].replace(/^./,c=>c.toUpperCase())+', '+d.getDate()+'. '+SL_MES[d.getMonth()]+' '+d.getFullYear()+'</span><div class="rpSeg">'+HP.map(([k,l])=>'<button data-hp="'+k+'"'+(hP===k?' class="on"':'')+'>'+(k==='w'?'Ta teden':t(l))+'</button>').join('')+'</div></div>'+
+  el.innerHTML='<div class="rpTop"><h1>Zgodovina</h1><span style="margin-left:auto;display:flex;gap:8px;order:9"><button class="rpB" id="zhPr">🖨 Natisni / PDF</button><button class="rpB p" id="zhXl">📊 Excel</button></span><span class="per">'+SL_DAN[d.getDay()].replace(/^./,c=>c.toUpperCase())+', '+d.getDate()+'. '+SL_MES[d.getMonth()]+' '+d.getFullYear()+'</span><div class="rpSeg">'+HP.map(([k,l])=>'<button data-hp="'+k+'"'+(hP===k?' class="on"':'')+'>'+(k==='w'?'Ta teden':t(l))+'</button>').join('')+'</div></div>'+
     '<div class="rpBody"><div class="rpRow2"><input class="in" id="zhQ" placeholder="'+t('hSearch')+'" value="'+esc(HPQ)+'" autocomplete="off" style="width:360px"><div class="zhF">'+HF.map(([k,l])=>'<button data-hf="'+k+'" class="zk-'+k+(hF===k?' on':'')+'">'+(k==='all'?'':'<i></i>')+esc(t(l).replace(/^[^\wČŠŽčšž]+\s*/,''))+'</button>').join('')+'</div>'+
     (canEdit()?'<label class="chk zhM"><input type="checkbox" id="zhMine"'+(hMine?' checked':'')+'>'+t('hMine')+'</label>':'')+'</div><div id="zhOut"></div><button class="rpB" id="zhMore" style="justify-self:center">'+t('hMore')+'</button></div>';
-  el.querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{hP=b.dataset.hp;renderHistPage()});
+  el.querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{hP=b.dataset.hp;renderHistPage()});if($('#zhPr'))$('#zhPr').onclick=zhPrint;if($('#zhXl'))$('#zhXl').onclick=zhXlsx;
   el.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{hF=b.dataset.hf;renderHistPage()});
   $('#zhQ').oninput=e=>{HPQ=e.target.value;clearTimeout(window._zhT);window._zhT=setTimeout(renderHistRows,150)};
   if($('#zhMine'))$('#zhMine').onchange=e=>{hMine=e.target.checked;renderHistRows()};
@@ -6540,7 +6540,7 @@ function xlStdSheet(S0,getSub,setSub){const S={...S0,rows:S0.rows.map(r=>r==null
   const pick=r=>keep.map(j=>r[j]);
   /* Skupaj */
   const numCol=j=>j>0&&D.length>1&&D.some(r=>typeof cellOf(r,j).v==='number')&&D.every(r=>{const c=cellOf(r,j);return c.v===''||(typeof c.v==='number'&&!['d','t','p1','pd','dt'].includes(c.s&&c.s.f))})&&!/dni|povp|\/|najdlje|delež|zased|%|ura|^dan$/i.test(H[j]);
-  let tot=null;if(!hasTot&&D.length>1&&!/povzetek|zasedenost/i.test(S.n)&&keep.some(numCol)){tot=keep.map((j,k)=>k===0?{v:'Skupaj',s:{b:1,bt:1}}:numCol(j)?{v:Math.round(D.reduce((a,r)=>a+(+cellOf(r,j).v||0),0)*10)/10,s:{b:1,bt:1,al:'center'}}:{v:'',s:{bt:1}})}
+  let tot=null;if(!hasTot&&D.length>1&&!/povzetek|zasedenost|zgodovina/i.test(S.n)&&keep.some(numCol)){tot=keep.map((j,k)=>k===0?{v:'Skupaj',s:{b:1,bt:1}}:numCol(j)?{v:Math.round(D.reduce((a,r)=>a+(+cellOf(r,j).v||0),0)*10)/10,s:{b:1,bt:1,al:'center'}}:{v:'',s:{bt:1}})}
   /* širine */
   const len=(c,j)=>{const v=c&&c.v;if(v==null||v==='')return 0;const f=c.s&&c.s.f;if(f==='dt')return 16;if(f==='d')return 10;if(f==='t')return 5;if(typeof v==='number')return String(Math.round(v*10)/10).length+(f==='m'?3:0);return String(v).length*(c.s&&c.s.b?1.08:1)};
   const W=keep.map(j=>{const hw=Math.max(...H[j].split(/\s+/).map(w=>w.length))+4.5,hl=H[j].length/2+4;let m=0;D.forEach(r=>{m=Math.max(m,len(r[j],j))});return Math.round(Math.min(48,Math.max(8,hw,hl,m+2))*10)/10});
@@ -6569,6 +6569,79 @@ function renderPrevPage(){document.documentElement.classList.toggle('trRO',trRO(
 function trDetH(){const r=trDetH0();if(trRO()){const box=$('#trDet');if(box){box.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('.trRoOk'))e.disabled=true});if(!box.querySelector('.trRoN')){const n=document.createElement('div');n.className='trRoN';n.textContent='👁 Samo ogled – '+TR_RO_MSG;box.prepend(n)}}}return r}
 function trOpenNew(d,ime){if(!canPrevEd()){toast(TR_RO_MSG);return}return trOpenNew0(d,ime)}
 {const _ts=trSave;trSave=function(id,o){if(!canPrevEd()){toast(TR_RO_MSG);return Promise.resolve()}return _ts.apply(this,arguments)}}
+
+/* ================= v93: Zgodovina – izpis (PDF) in Excel ================= */
+function zhVis(){const q=norm(HPQ);const mine=hMine&&canEdit();const ids=new Set(state.hist.map(x=>x.id));const all=[...state.hist,...hOld.filter(x=>!ids.has(x.id))].sort((a,b)=>b.kad-a.kad);
+  const U=new Set(all.filter(x=>x.tip==='undo'&&x.ref).map(x=>x.ref));const t0=new Date();t0.setHours(0,0,0,0);const T0=t0.getTime();
+  const L=all.filter(x=>{if(x.tip==='undo')return false;if(hP==='d'&&x.kad<T0)return false;if(hP==='y'&&(x.kad<T0-864e5||x.kad>=T0))return false;if(hP==='w'&&x.kad<T0-6*864e5)return false;
+    const k=hKind(x);if(hF!=='all'&&k!==hF)return false;if(mine&&!(x.u?x.u===myUid:x.ko===me))return false;
+    return !q||norm([canNames()?x.ko:'',x.firma,curName(x.firma||''),x.k,x.lok,x.do,x.naslov].filter(Boolean).join(' ')).includes(q)});return {L,U}}
+const ZH_V={g:['＋','Dodano','p'],r:['−','Odvzeto','m'],o:['🚚','Naloženo','m'],b:['⇄','Premik','mv'],d:['🗑','Izbrisano','m'],p:['📷','Slike',''],q:['📌','Dodatek','']};
+function zhFilt(){const P={d:'danes',y:'včeraj',w:'zadnjih 7 dni',all:'vse naloženo'}[hP]||'';const F=hF!=='all'?(ZH_V[hF]||['',''])[1].toLowerCase():'vse vrste';return [P,F,HPQ?'iskanje: '+HPQ:'',hMine&&canEdit()?'samo moji vnosi':''].filter(Boolean).join(' · ')}
+function zhRange(L){if(!L.length)return '';const a=L[L.length-1].kad,b=L[0].kad;return ymd(a)===ymd(b)?dmyF(a):dmyF(a)+' – '+dmyF(b)}
+function zhStat(L,U){let pl=0,ld=0,od=0,mv=0;L.forEach(x=>{if(x.tip||U.has(x.id))return;const k=hKind(x),d=Math.abs(+x.delta||0);if(k==='g')pl+=d;else if(k==='o')ld+=d;else if(k==='r'||k==='d')od+=d;else if(k==='b')mv+=d});return {pl,ld,od,mv}}
+function zhDays(L){const D=[];let c=null;L.forEach(x=>{const d=ymd(x.kad);if(!c||c.d!==d){c={d,kad:x.kad,items:[]};D.push(c)}c.items.push(x)});return D}
+function zhDayT(kad){const d=new Date(kad);return (SL_DAN[d.getDay()]+', '+d.getDate()+'. '+SL_MES[d.getMonth()]+' '+d.getFullYear()).toUpperCase()}
+function zhGrp(g){const x=g.x,k=g.k,n=g.items.length,sum=g.items.reduce((a,y)=>a+(+y.delta||0),0);const V=ZH_V[k]||['','',''];
+  let lok='',firm='',pal='',note='';
+  if(k==='q'){lok=x.lok||'';firm=x.firma||'';note=(x.n?x.n+' ':'')+(x.opis||'')+(x.kje?' ('+x.kje+')':'')}
+  else if(k==='p'){firm='slike'+(x.n?' ('+x.n+')':'');note=x.naslov||''}
+  else{lok=k==='b'?x.lok+' → '+x.do:x.lok;firm=curName(x.firma||'')+(x.k?' · '+x.k:'');pal=k==='b'?'⇄ '+x.delta:(sum>0?'+':'−')+Math.abs(sum);note=[x.o||'',x.dup?t('dupN',Math.abs(x.dup)):''].filter(Boolean).join(' · ')}
+  const when=n>1?ft(g.items[n-1].kad)+'–'+ft(x.kad):ft(x.kad);return {k,V,when,lok,firm,pal,n,note,ko:KO(x),un:g.un}}
+function zhHead(L,U,sum){const S=zhStat(L,U);return {kind:'ZGODOVINA',title:sum?'Zgodovina – povzetek':'Zgodovina sprememb',foot:'Zgodovina',sub:esc(zhRange(L))+' · '+esc(zhFilt()),
+  kpi:[['Vnosov',L.length],['Dodano palet',S.pl?'+'+S.pl:0],['Naloženo palet',S.ld],['Premaknjeno',S.mv],['Odvzeto / izbrisano',S.od]]}}
+/* Podrobno */
+function zhDocDet(L,U){const o=zhHead(L,U,false);const D=zhDays(L);const G=D.map(d=>({d,R:hGroup(d.items,U).map(zhGrp)}));const nR=G.reduce((a,x)=>a+x.R.length+1,0);
+  const leg='<div class="dpNo" style="margin-top:6px;font-size:9.5px;color:#667085">＋ dodano (pospravljeno) · 🚚 naloženo · − odvzeto · ⇄ premik · 🗑 izbrisano · 📌 dodatek · prečrtano = razveljavljeno · 3× = zaporedni enaki vnosi združeni</div>';
+  if(nR<=34){const th=dpTh([['Ura','',62],['Vrsta','',78],['Lokacija','',96],'Firma',['Pal','n',40],['Kdo','',84],'Opomba']);
+    o.blocks=G.map(({d,R})=>{const S=zhStat(d.items,U);return {title:zhDayT(d.kad),right:d.items.length+' vnosov'+(S.pl?' · +'+S.pl:'')+(S.ld?' · naloženo '+S.ld:''),thead:th,
+      rows:R.map(r=>dpTb('<tr'+(r.un?' style="text-decoration:line-through;color:#98a2b3"':'')+'><td class="nw">'+r.when+'</td><td class="nw">'+r.V[0]+' '+r.V[1]+'</td><td><b>'+esc(r.lok)+'</b></td><td>'+esc(r.firm)+(r.n>1?' <span class="mut">'+r.n+'×</span>':'')+'</td><td class="n '+r.V[2]+'">'+esc(r.pal)+'</td><td class="mut">'+esc(r.ko)+'</td><td class="mut">'+esc(r.note)+'</td></tr>'))}});
+    o.tail=leg;const P=dpPagesSync(o);P.dp=1;return P}
+  /* dva stolpca */
+  const items=[];const notes=[];G.forEach(({d,R})=>{const S=zhStat(d.items,U);const g=zhDayT(d.kad);items.push({t:'g',s:g,r:d.items.length+' · '+(S.pl?'+'+S.pl:'')+(S.ld?' 🚚'+S.ld:'')});R.forEach(r=>{if(r.note){notes.push({d:dmyF(d.kad),r});r.ni=notes.length}items.push({t:'r',r,g})})});
+  const css=dpCss('#dpM');let M=document.getElementById('dpM');if(!M){M=document.createElement('div');M.id='dpM';M.style.cssText='position:fixed;left:-20000px;top:0;visibility:hidden;pointer-events:none;z-index:-1';document.body.appendChild(M)}
+  const box=h=>{M.innerHTML=css+zhCss()+'<div class="dpw"><div class="dpX">'+h+'</div></div>';return M.querySelector('.dpX')};
+  const LIM=DP_H-DP_BOT-6;const y1=40+box(dpHead(o,true)+dpIntro(o)).offsetHeight,y2=40+box(dpHead(o,false)).offsetHeight;
+  const rowH=box(zhCss()+'<table class="zh2"><tbody><tr><td>08:00</td><td>571</td><td>Firma</td><td>+1</td><td>MM</td></tr></tbody></table>').querySelector('tr').offsetHeight,thH=box(zhCss()+'<table class="zh2"><thead><tr><th>Ura</th></tr></thead></table>').offsetHeight;
+  const cap=first=>Math.max(8,Math.floor(((first?LIM-y1:LIM-y2)-thH-14)/rowH)-1);
+  const H='<table class="zh2"><thead><tr><th style="width:62px">Ura</th><th style="width:22px"></th><th style="width:78px">Lok.</th><th>Firma</th><th class="n" style="width:38px">Pal</th><th style="width:34px">Kdo</th></tr></thead><tbody>';
+  const ini=s=>String(s||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,3).toUpperCase();
+  const KOs=new Map();
+  const col=c=>!c.length?'':H+c.map(x=>{if(x.t==='g')return '<tr class="rg"><td colspan="6">'+esc(x.s)+(x.r?'<span>'+esc(x.r)+'</span>':'')+'</td></tr>';const r=x.r;const kk=ini(r.ko);if(r.ko)KOs.set(kk,r.ko);
+    return '<tr'+(r.un?' class="un"':'')+'><td class="nw">'+r.when+'</td><td class="c">'+r.V[0]+'</td><td><b>'+esc(r.lok)+'</b></td><td>'+esc(r.firm)+(r.n>1?' <span class="mut">'+r.n+'×</span>':'')+(r.ni?' <sup>✎'+r.ni+'</sup>':'')+'</td><td class="n '+r.V[2]+'">'+esc(r.pal)+'</td><td class="mut">'+kk+'</td></tr>'}).join('')+'</tbody></table>';
+  const pages=[];let i=0;
+  const build=(first,c)=>{let j=i;const it=items.slice();const A=[],B=[];const fill=arr=>{while(j<it.length&&arr.length<c){if(it[j].t==='g'&&arr.length>=c-1)break;arr.push(it[j]);j++}if(arr.length&&arr[arr.length-1].t==='g'){j--;arr.pop()}};
+    fill(A);if(j<it.length&&it[j].t==='r')B.push({t:'g',s:it[j].g+' (nad.)',r:''});fill(B);return {A,B,j}};
+  while(i<items.length){const first=!pages.length,room=(first?LIM-y1:LIM-y2)-10;let c=cap(first)+4,P;const rem=items.length-i;if(rem<2*c)c=Math.min(c,Math.ceil(rem/2)+1);
+    while(true){P=build(first,c);const h=box(zhCss()+'<div class="zhC"><div>'+col(P.A)+'</div><div>'+col(P.B)+'</div></div>').offsetHeight;if(h<=room||c<=6)break;c--}
+    if(!P.A.length&&!P.B.length)break;pages.push([P.A,P.B]);i=P.j;if(i<items.length&&items[i].t==='r')items.splice(i,0,{t:'g',s:items[i].g+' (nad.)',r:''})}
+  const body=pages.map(P=>zhCss()+'<div class="zhC"><div>'+col(P[0])+'</div><div>'+col(P[1])+'</div></div>');
+  const nt=notes.length?'<div class="dpS"><div class="dpSh"><b>OPOMBE</b><span>'+notes.length+'</span></div><table class="dpt">'+dpTh([['✎','',30],['Dan','',72],['Ura','',62],['Lokacija','',96],'Firma','Opomba'])+notes.map((x,j)=>dpTb('<tr><td>'+(j+1)+'</td><td>'+x.d+'</td><td>'+x.r.when+'</td><td>'+esc(x.r.lok)+'</td><td>'+esc(x.r.firm)+'</td><td>'+esc(x.r.note)+'</td></tr>')).join('')+'</table></div>':'';
+  const lg=leg.replace('</div>',' · Kdo: '+[...KOs].map(([k,v])=>k+' = '+esc(v)).join(', ')+'</div>');
+  M.innerHTML='';const blocks=body.map(h=>({t:'html',h}));blocks.push({t:'html',h:lg});if(nt)blocks.push({t:'html',h:nt});
+  const P=dpPagesSync({...o,blocks,css:zhCss()});P.dp=1;return P}
+function zhCss(){return '<style>.dpw .zhC{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;padding-bottom:6px}.dpw table.zh2{border-collapse:collapse;width:100%;table-layout:fixed}.dpw table.zh2 th{background:#e8edf5;color:#1f3a5f;font-size:8.5px;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:3px 4px;border-bottom:1px solid #c9d2e0}.dpw table.zh2 td{font-size:9.5px;padding:2.4px 4px;border-bottom:1px solid #e9edf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dpw table.zh2 tr.rg td{background:#1f3a5f;color:#fff;font-weight:700;font-size:9px;letter-spacing:.03em;padding:3px 5px}.dpw table.zh2 tr.rg td span{float:right;font-weight:400;opacity:.85}.dpw table.zh2 tr.un td{text-decoration:line-through;color:#98a2b3}.dpw table.zh2 sup{font-size:7.5px;color:#c2410c}.dpw table.zh2 .n{text-align:right}.dpw table.zh2 .c{text-align:center}</style>'}
+/* Povzetek */
+function zhDocSum(L,U){const o=zhHead(L,U,true);const D=zhDays(L);const th1=dpTh(['Dan',['Vnosov','n',60],['Dodano','n',70],['Naloženo','n',70],['Odvzeto','n',70],['Premaknjeno','n',84]]);
+  const tot={n:0,pl:0,ld:0,od:0,mv:0};const r1=D.slice().reverse().map(d=>{const S=zhStat(d.items,U);tot.n+=d.items.length;tot.pl+=S.pl;tot.ld+=S.ld;tot.od+=S.od;tot.mv+=S.mv;const dd=new Date(d.kad);
+    return dpTb('<tr><td><b>'+SL_DAN[dd.getDay()].replace(/^./,c=>c.toUpperCase())+'</b> '+dmyF(d.kad)+'</td><td class="n">'+d.items.length+'</td><td class="n p">'+(S.pl?'+'+S.pl:'–')+'</td><td class="n m">'+(S.ld||'–')+'</td><td class="n">'+(S.od||'–')+'</td><td class="n mv">'+(S.mv||'–')+'</td></tr>')});
+  const sr=(lab,T)=>dpTb('<tr class="sum"><td>'+lab+'</td><td class="n">'+T.n+'</td><td class="n">'+(T.pl?'+'+T.pl:'–')+'</td><td class="n">'+(T.ld||'–')+'</td><td class="n">'+(T.od||'–')+'</td><td class="n">'+(T.mv||'–')+'</td></tr>');
+  if(D.length>1)r1.push(sr('Skupaj',tot));
+  const F={};L.forEach(x=>{if(x.tip||U.has(x.id)||!x.firma)return;const k=hKind(x),f=curName(x.firma),d=Math.abs(+x.delta||0);const o=F[f]||(F[f]={f,n:0,pl:0,ld:0,od:0,mv:0});o.n++;if(k==='g')o.pl+=d;else if(k==='o')o.ld+=d;else if(k==='r'||k==='d')o.od+=d;else if(k==='b')o.mv+=d});
+  const FL=Object.values(F).sort((a,b)=>(b.pl+b.ld)-(a.pl+a.ld)||a.f.localeCompare(b.f,'sl'));const th2=dpTh(['Firma',['Vnosov','n',60],['Dodano','n',70],['Naloženo','n',70],['Odvzeto','n',70],['Premaknjeno','n',84]]);
+  const r2=FL.map(x=>dpTb('<tr><td><b>'+esc(x.f)+'</b></td><td class="n">'+x.n+'</td><td class="n p">'+(x.pl?'+'+x.pl:'–')+'</td><td class="n m">'+(x.ld||'–')+'</td><td class="n">'+(x.od||'–')+'</td><td class="n mv">'+(x.mv||'–')+'</td></tr>'));if(FL.length>1)r2.push(sr('Skupaj',FL.reduce((a,x)=>({n:a.n+x.n,pl:a.pl+x.pl,ld:a.ld+x.ld,od:a.od+x.od,mv:a.mv+x.mv}),{n:0,pl:0,ld:0,od:0,mv:0})));
+  o.blocks=[{title:'PO DNEVIH',right:D.length+' '+(D.length===1?'dan':D.length===2?'dneva':'dni'),thead:th1,rows:r1},{title:'PO FIRMAH',right:FL.length+' firm',thead:th2,rows:r2}];const P=dpPagesSync(o);P.dp=1;return P}
+async function zhPrint(){const {L,U}=zhVis();if(!L.length){toast('Ni vnosov za izpis');return}
+  openSheet('<h2>🖨 Zgodovina – izpis</h2><p class="mut">'+L.length+' vnosov · '+esc(zhRange(L))+' · '+esc(zhFilt())+'</p><button class="btn p" id="zhPd">Podrobno – vsak vnos</button><button class="btn" id="zhPs">Povzetek – po dnevih in firmah</button><button class="btn" id="zhPx">'+t('back')+'</button>','zhp');
+  $('#zhPx').onclick=()=>closeSheet();
+  $('#zhPs').onclick=()=>{closeSheet();const P=zhDocSum(L,U);$('#print').innerHTML=dpDoc('#print',P);zhGo('Zgodovina-povzetek')};
+  $('#zhPd').onclick=()=>{if(L.length>500&&!confirm('Izpis bo dolg ('+L.length+' vnosov, več strani). Za krajši izpis zoži obdobje ali filter, ali uporabi Povzetek / Excel. Vseeno natisnem?'))return;closeSheet();const P=zhDocDet(L,U);$('#print').innerHTML=dpDoc('#print',P)+zhCss();zhGo('Zgodovina')}}
+function zhGo(fn){const T0=document.title;document.title=fn+'-'+dpFn(zhFilt());const back=()=>{document.title=T0;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);setTimeout(()=>{window.print();setTimeout(back,3000)},150)}
+function zhXlsx(){const {L,U}=zhVis();if(!L.length){toast('Ni vnosov za izvoz');return}const now=Date.now();
+  const rows=[[{v:'Zgodovina sprememb'}],[{v:zhRange(L)+' · '+zhFilt()+' · izvoz '+dmyF(now)+' '+ft(now)}],null,{h:30,c:['Datum','Ura','Vrsta','Lokacija','Na lokacijo','Firma','Kontejner','Palet','Kdo','Opomba','Razveljavljeno'].map(v=>({v}))}];
+  L.slice().reverse().forEach(x=>{const k=hKind(x),V=ZH_V[k]||['',''];const d=+x.delta||0;const pal=k==='b'?Math.abs(d):k==='g'?Math.abs(d):(k==='p'||k==='q')?'':-Math.abs(d);
+    rows.push([{v:xlD(x.kad),s:{f:'d'}},{v:xlT(x.kad),s:{f:'t'}},{v:V[1]},{v:x.lok||''},{v:x.do||''},{v:curName(x.firma||''),s:{b:1}},{v:x.k||''},{v:pal===''?'':pal},{v:KO(x)},{v:[x.o||'',k==='q'?(x.n?x.n+' ':'')+(x.opis||''):'',k==='p'?x.naslov||'':''].filter(Boolean).join(' · ')},{v:U.has(x.id)?'da':''}])});
+  const bl=xlsxBlob([{n:'Zgodovina',w:[],rows}]),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='Odprema-zgodovina-'+ymd(now)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}
 </script>
 </body>
 </html>
