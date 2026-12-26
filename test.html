@@ -2086,7 +2086,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='91',APP_DATE='26.12.2026';
+const APP_VER='92',APP_DATE='26.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -5879,7 +5879,7 @@ function nalPvOpen0(s){const r=nalPvFind(s);if(!r){toast('Vpiši številko, npr.
   if(k){const ex=(state.nal||[]).find(n=>n.pv===t.id&&n.pvk===k.c&&n.st!=='x');if(ex&&!confirm('Za kamion '+t.no+k.c+' nalog že obstaja ('+(ex.tb||'')+'). Ustvarim še enega?'))return false;
     NAL.pv=t.id;NAL.pvk=k.c;NAL.pvp=null;NAL.F=[...Object.entries(k.F||{}).filter(([f,v])=>v>0).map(([f,v])=>({f,n:String(v),pvf:1})),...(NAL.F||[]).filter(x=>!x.pvf)];if(!NAL.pr&&t.pr)NAL.pr=t.pr;if(k.tb&&!NAL.tb)NAL.tb=k.tb;NAL.pvMsg='✓ '+t.no+k.c+' · '+(t.ime||'')+((t.KM||[]).length>1?' · kamion '+k.c+' od '+t.KM.length:'');return true}
   const P=trProg(t,trTTtoday());NAL.pv=t.id;NAL.pvk='';NAL.pvp=P.rest.map(r=>({f:r.f,rest:r.n,n:r.n,on:r.n>0}));if(!NAL.pr&&t.pr)NAL.pr=t.pr;if(!NAL.tb&&t.tb)NAL.tb=t.tb;nalPvSync();NAL.pvMsg='✓ '+t.no+' · '+(t.ime||'')+' – izberi, kaj pelje ta kamion';return true}
-function nalPvNoH(){try{if(!trVNal()||!(canPrevEd()))return ''}catch(e){return ''}return '<label class="nlL">🔢 Številka naloga prevoza <span class="mut" style="font-weight:500">– šofer jo ima na naročilu (ali skeniraj QR)</span></label><div class="nlAdd nlNoR"><input class="in" id="nlPvN" placeholder="npr. 2312-1A" autocomplete="off" value="'+esc(NAL.pvN||'')+'"><button class="rpB p" id="nlPvGo">Odpri</button></div>'+(NAL.pvMsg?'<div class="nlPvOk">'+esc(NAL.pvMsg)+'</div>':'')}
+function nalPvNoH(){try{if(!trVNal()||!(canPrevEd()))return ''}catch(e){return ''}return '<label class="nlL">🔢 Številka naloga prevoza <span class="mut" style="font-weight:500">– šofer jo ima na naročilu</span></label><div class="nlAdd nlNoR"><input class="in" id="nlPvN" placeholder="npr. 2312-1A" autocomplete="off" value="'+esc(NAL.pvN||'')+'"><button class="rpB p" id="nlPvGo">Odpri</button></div>'+(NAL.pvMsg?'<div class="nlPvOk">'+esc(NAL.pvMsg)+'</div>':'')}
 function nalPvNoBind(box,re){const i=box.querySelector('#nlPvN');if(!i)return;const go=()=>{NAL.pvN=i.value;if(nalPvOpen(i.value)){NAL.pvN='';re('#nlTb')}};i.oninput=()=>{NAL.pvN=i.value};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};box.querySelector('#nlPvGo').onclick=go}
 /* ================= v74: izpis stanja zaloge (po lokacijah / po firmah) ================= */
 var ZP={o:Object.assign({v:'lok',ob:'',old:false,f:''},LS.get('lk_zpOpt',{})||{})};
