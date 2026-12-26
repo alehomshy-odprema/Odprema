@@ -1456,6 +1456,12 @@ html.dsk .nk3S .nk3St,html.dsk .nk3S .nk3St.on{font-size:13.5px!important;line-h
 .trKm .in.s.trVzS{width:150px;max-width:none;padding:4px 6px;font-size:13px;text-align:left}.trKmB .trVzS{width:auto;margin:0 10px 0 auto}
 .trKm td.c.bad{color:var(--red,#f06a60);font-weight:700}
 .vzSet{display:flex;flex-direction:column;gap:10px}.vzT{border-collapse:collapse}.vzT th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:4px 10px 4px 0}.vzT td{padding:3px 10px 3px 0}.vzT .in{width:90px}.vzSet .btn{width:auto;align-self:flex-start;padding:8px 18px}
+/* v89 */
+.nlKmC{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 2px}.nlKmC .h{font-size:13px;color:var(--mut);margin-right:4px}
+.nlKm{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:pointer;font:inherit}
+.nlKm b{color:var(--gold,#e7b84a);letter-spacing:.03em}.nlKm span{font-size:12.5px;color:var(--mut)}.nlKm em{font-style:normal;font-size:11.5px;color:var(--green,#4fd18b)}
+.nlKm.on{border-color:var(--acc,#4c8df6);box-shadow:0 0 0 2px rgba(76,141,246,.35)}
+.nlTbPl{margin:6px 0 0;font-size:13px;color:var(--orange,#ffb547)}.nlTbPl .rpB{margin-left:8px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -2076,7 +2082,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='88',APP_DATE='25.12.2026';
+const APP_VER='89',APP_DATE='25.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -5816,7 +5822,7 @@ function nalPvH(){try{if(!trVNal()||!(canPrev()||canNal()))return '';trLoad()}ca
       '<div class="nlPkF"><span>V tem kamionu: <b>'+pal(tot)+'</b></span><span>Po tem kamionu ostane v prevozu: <b>'+pal(Math.max(0,rest))+'</b></span></div></div>'}
   return h}
 function nalPvSync(){const keep=(NAL.F||[]).filter(x=>!x.pvf);const add=(NAL.pvp||[]).filter(r=>r.on&&+r.n>0&&!keep.some(k=>norm(k.f)===norm(r.f))).map(r=>({f:r.f,n:String(+r.n),pvf:1}));NAL.F=[...add,...keep]}
-function nalPvBind(box,re){box.querySelectorAll('[data-nlpv]').forEach(b=>b.onclick=()=>{const id=b.dataset.nlpv;if(NAL.pv===id){NAL.pv='';NAL.pvp=null;NAL.F=(NAL.F||[]).filter(x=>!x.pvf);re();return}
+function nalPvBind0(box,re){box.querySelectorAll('[data-nlpv]').forEach(b=>b.onclick=()=>{const id=b.dataset.nlpv;if(NAL.pv===id){NAL.pv='';NAL.pvp=null;NAL.F=(NAL.F||[]).filter(x=>!x.pvf);re();return}
     const t=trById(id);if(!t)return;const P=trProg(t,trTTtoday());NAL.pv=id;NAL.pvp=P.rest.map(r=>({f:r.f,rest:r.n,n:r.n,on:r.n>0}));if(!NAL.pr&&t.pr)NAL.pr=t.pr;if(!NAL.tb&&t.tb)NAL.tb=t.tb;nalPvSync();re()});
   box.querySelectorAll('[data-pvc]').forEach(c=>c.onchange=()=>{const r=NAL.pvp[+c.dataset.pvc];r.on=c.checked;if(r.on&&!(+r.n>0))r.n=r.rest;nalPvSync();setTimeout(re,0)});
   box.querySelectorAll('[data-pvn]').forEach(i=>{i.oninput=()=>{const r=NAL.pvp[+i.dataset.pvn];let v=parseInt(i.value)||0;if(v>r.rest){v=r.rest;i.value=v}r.n=v;nalPvSync();const ft=box.querySelector('.nlPk .nlPkF');if(ft){const tot=NAL.pvp.filter(x=>x.on).reduce((a,x)=>a+(+x.n||0),0),rest=NAL.pvp.reduce((a,x)=>a+x.rest,0)-tot;ft.innerHTML='<span>V tem kamionu: <b>'+pal(tot)+'</b></span><span>Po tem kamionu ostane v prevozu: <b>'+pal(Math.max(0,rest))+'</b></span>'}};i.onchange=()=>setTimeout(re,0)})}
@@ -5877,7 +5883,7 @@ async function trNarGo(mail){if(!TR.ed)return;if(TR.dirty||TR.sel==='new'){trSav
 /* prijavnica: številka naloga prevoza */
 function nalPvFind(s){const m=String(s||'').toUpperCase().replace(/^ODPREMA:/,'').replace(/\s+/g,'').match(/^(\d{4})-(\d{1,2})([A-H])?$/);if(!m)return null;const t=trAll().find(x=>x.no===m[1]+'-'+m[2]);if(!t)return {err:'Prevoza s številko '+m[1]+'-'+m[2]+' ni (ali je starejši od 60 dni).'};
   const KM=t.KM||[];if(m[3]){const k=KM.find(k=>k.c===m[3]);if(!k)return {err:'Prevoz '+t.no+' nima kamiona '+m[3]+'.'};return {t,k}}if(KM.length===1)return {t,k:KM[0]};return {t,k:null}}
-function nalPvOpen(s){const r=nalPvFind(s);if(!r){toast('Vpiši številko, npr. 2312-1A');return false}if(r.err){toast(r.err);return false}const {t,k}=r;
+function nalPvOpen0(s){const r=nalPvFind(s);if(!r){toast('Vpiši številko, npr. 2312-1A');return false}if(r.err){toast(r.err);return false}const {t,k}=r;
   if(k){const ex=(state.nal||[]).find(n=>n.pv===t.id&&n.pvk===k.c&&n.st!=='x');if(ex&&!confirm('Za kamion '+t.no+k.c+' nalog že obstaja ('+(ex.tb||'')+'). Ustvarim še enega?'))return false;
     NAL.pv=t.id;NAL.pvk=k.c;NAL.pvp=null;NAL.F=[...Object.entries(k.F||{}).filter(([f,v])=>v>0).map(([f,v])=>({f,n:String(v),pvf:1})),...(NAL.F||[]).filter(x=>!x.pvf)];if(!NAL.pr&&t.pr)NAL.pr=t.pr;if(k.tb&&!NAL.tb)NAL.tb=k.tb;NAL.pvMsg='✓ '+t.no+k.c+' · '+(t.ime||'')+((t.KM||[]).length>1?' · kamion '+k.c+' od '+t.KM.length:'');return true}
   const P=trProg(t,trTTtoday());NAL.pv=t.id;NAL.pvk='';NAL.pvp=P.rest.map(r=>({f:r.f,rest:r.n,n:r.n,on:r.n>0}));if(!NAL.pr&&t.pr)NAL.pr=t.pr;if(!NAL.tb&&t.tb)NAL.tb=t.tb;nalPvSync();NAL.pvMsg='✓ '+t.no+' · '+(t.ime||'')+' – izberi, kaj pelje ta kamion';return true}
@@ -6491,6 +6497,28 @@ function trFloorH(t){const KM=(t.KM||[]).length?t.KM:[{c:'',F:Object.fromEntries
 function vzSetH(){return '<div class="vzSet"><table class="vzT"><thead><tr><th>Vozilo</th><th>EUR palet</th><th>Nosilnost (t)</th></tr></thead><tbody>'+Object.keys(TR_VZ_DEF).map(k=>{const V=TRV(k);return '<tr><td><b>'+esc(V.n)+'</b></td><td><input class="in" type="number" min="1" data-vzp="'+k+'" value="'+V.p+'"></td><td><input class="in" type="number" min="0.5" step="0.5" data-vzk="'+k+'" value="'+(V.kg/1000)+'"></td></tr>'}).join('')+'</tbody></table><button class="btn p" id="vzSave">Shrani</button></div>'}
 function vzSetBind(R){const b=R.querySelector('#vzSave');if(!b)return;b.onclick=()=>{const o={};Object.keys(TR_VZ_DEF).forEach(k=>{const p=+R.querySelector('[data-vzp="'+k+'"]').value,kg=+R.querySelector('[data-vzk="'+k+'"]').value*1000;o[k]={p:p>0?p:TR_VZ_DEF[k].p,kg:kg>0?kg:TR_VZ_DEF[k].kg}});
   const np=clone(state.post);np.vozila=o;store.savePost(np).then(()=>{state.post.vozila=o;toast('✓ Vozila shranjena')}).catch(e=>toast(t('error')+(e&&e.message||e)))}}
+
+/* ================= v89: Nalogi – klik na prevoz izpolni prevoznika in tablico ================= */
+function nlPlanOf(t,k){const KM=(t&&t.KM)||[];if(k)return {tb:String(k.tb||'').toUpperCase(),pr:t.pr||''};if(KM.length===1)return {tb:String(KM[0].tb||t.tb||'').toUpperCase(),pr:t.pr||''};if(KM.length>1)return {tb:'',pr:t.pr||''};return {tb:String(t.tb||'').toUpperCase(),pr:t.pr||''}}
+/* polje, ki ga je izpolnila aplikacija, se zamenja; ročno vpisano ostane */
+function nlAutoClr(){[['tb','_atb'],['pr','_apr']].forEach(([f,a])=>{if(NAL[a]!=null&&NAL[f]===NAL[a])NAL[f]='';NAL[a]=null})}
+function nlAutoSet(P){[['tb','_atb'],['pr','_apr']].forEach(([f,a])=>{const v=P[f]||'';if(!NAL[f]){NAL[f]=v;NAL[a]=v}})}
+function nalPvOpen(s){const r=nalPvFind(s);if(r&&!r.err)nlAutoClr();const ok=nalPvOpen0(s);if(ok&&r&&!r.err){const P=nlPlanOf(r.t,r.k);[['tb','_atb'],['pr','_apr']].forEach(([f,a])=>{if(!NAL[f]&&P[f])NAL[f]=P[f];if(NAL[f]===P[f])NAL[a]=P[f]})}return ok}
+function nalPvBind(box,re){nalPvBind0(box,re);
+  box.querySelectorAll('[data-nlpv]').forEach(b=>b.onclick=()=>{const id=b.dataset.nlpv;
+    if(NAL.pv===id){NAL.pv='';NAL.pvk='';NAL.pvp=null;NAL.pvMsg='';NAL.F=(NAL.F||[]).filter(x=>!x.pvf);nlAutoClr();re();return}
+    const t=trById(id);if(!t)return;nlAutoClr();const P=trProg(t,trTTtoday());NAL.pv=id;NAL.pvk='';NAL.pvMsg='';NAL.F=(NAL.F||[]).filter(x=>!x.pvf);NAL.pvp=P.rest.map(r=>({f:r.f,rest:r.n,n:r.n,on:r.n>0}));nlAutoSet(nlPlanOf(t));nalPvSync();re()});
+  try{nlPvExtra(box,re)}catch(e){}}
+function nlPvExtra(box,re){const t=NAL.pv&&trById(NAL.pv);if(!t)return;const KM=t.KM||[];
+  /* več kamionov: izberi, kateri je prišel */
+  if(KM.length>1){const cs=box.querySelector('.nlPvs');if(cs&&!box.querySelector('.nlKmC')){const d=document.createElement('div');d.className='nlKmC';
+    d.innerHTML='<span class="h">Kateri kamion je prišel?</span>'+KM.map(k=>{const p=Object.values(k.F||{}).reduce((a,v)=>a+trN(v),0);const done=(state.nal||[]).some(n=>n.pv===t.id&&n.pvk===k.c&&n.st!=='x');
+      return '<button type="button" class="nlKm'+(NAL.pvk===k.c?' on':'')+'" data-nlkm="'+esc(k.c)+'"><b>'+esc(t.no+k.c)+'</b><span>'+(k.tb?esc(k.tb):'brez tablice')+' · '+p+' pal</span>'+(done?'<em>✓ nalog že poslan</em>':'')+'</button>'}).join('');
+    cs.after(d);d.querySelectorAll('[data-nlkm]').forEach(b=>b.onclick=()=>{if(nalPvOpen(t.no+b.dataset.nlkm))re()})}}
+  /* ročno vpisana tablica se razlikuje od načrta */
+  const k=NAL.pvk?KM.find(x=>x.c===NAL.pvk):null;const P=nlPlanOf(t,k);const inp=box.querySelector('#nlTb');
+  if(inp&&P.tb&&NAL.tb&&nlPlN(NAL.tb)!==nlPlN(P.tb)&&!box.querySelector('.nlTbPl')){const d=document.createElement('div');d.className='nlTbPl';d.innerHTML='V načrtu je tablica <b>'+esc(P.tb)+'</b> <button type="button" class="rpB">Zamenjaj</button>';
+    const row=inp.closest('.nlTbR')||inp.parentNode;row.after(d);d.querySelector('button').onclick=()=>{NAL.tb=P.tb;NAL._atb=P.tb;re()}}}
 </script>
 </body>
 </html>
