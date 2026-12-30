@@ -1466,6 +1466,10 @@ html.dsk .nk3S .nk3St,html.dsk .nk3S .nk3St.on{font-size:13.5px!important;line-h
 html.trRO #trNw,html.trRO #trDel,html.trRO #trSv,html.trRO #trNm,html.trRO #trKmAdd,html.trRO #trKmEq,html.trRO #trKmOff,html.trRO #trKmOn,html.trRO #trAfB,html.trRO #trSt,html.trRO .trDp[data-tnd],html.trRO .trEm small,html.trRO .trFrB,html.trRO .trAd,html.trRO .trStp [data-tst]:not(.on),html.trRO .trFree,html.trRO .trRm,html.trRO .trAddR{display:none!important}
 html.trRO .trEm{cursor:default}
 .trRoN{background:rgba(76,141,246,.12);border:1px solid rgba(76,141,246,.35);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 10px}
+/* v95 */
+#onlC{display:inline-flex;align-items:center;gap:6px;margin-right:6px}#onlC .pdot{margin:0}
+.stT td.prA{white-space:nowrap;font-size:12.5px}.stT td.prA .prV{display:block;font-size:11px}
+.onR{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.onR>i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#1a1d24}.onR small{display:block;color:var(--mut);font-size:12px}.onR .prs{text-align:right;font-size:13px}.onH{margin:16px 0 4px;font-size:13px;color:var(--mut);font-weight:600}
 </style>
 </head>
 <body>
@@ -1473,7 +1477,7 @@ html.trRO .trEm{cursor:default}
 <header>
   <div class="hrow">
     <h1><span id="logoBox"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#e1e1e8" stroke-width="1.5"/><g fill="#e2007a"><rect x="33.5" y="27" width="10.5" height="46" rx="2.2"/><rect x="33.5" y="27" width="35.5" height="10.5" rx="2.2"/><rect x="33.5" y="44.75" width="31" height="10.5" rx="2.2"/><rect x="33.5" y="62.5" width="35.5" height="10.5" rx="2.2"/></g></svg></span>ODPREMA</h1>
-    <div id="dTitle"></div><span class="hsp"></span><button class="chip mg navc" id="bNav" hidden aria-label="Navodila">📢<span id="navN"></span></button><button class="chip mg pinc" id="bDod" hidden aria-label="Dodatki">📌<span id="dodN"></span></button><button class="chip" id="meChip"><span class="dot" id="syncDot"></span><span id="meName">—</span></button>
+    <div id="dTitle"></div><span class="hsp"></span><button class="chip mg navc" id="bNav" hidden aria-label="Navodila">📢<span id="navN"></span></button><button class="chip mg pinc" id="bDod" hidden aria-label="Dodatki">📌<span id="dodN"></span></button><button class="chip" id="onlC" hidden title="Kdo je online"></button><button class="chip" id="meChip"><span class="dot" id="syncDot"></span><span id="meName">—</span></button>
   </div>
   <div class="kst" id="sum"></div>
   <div id="dodBar"></div>
@@ -2084,7 +2088,7 @@ let lockY=0;
 function lockBody(on){const b=document.body;if(on){if(b.classList.contains('lkb'))return;lockY=window.scrollY||0;b.style.top=(-lockY)+'px';b.classList.add('lkb')}
   else{if(!b.classList.contains('lkb'))return;b.classList.remove('lkb');b.style.top='';window.scrollTo(0,lockY)}}
 let sheetHist=false,ignorePop=false;
-const APP_VER='94',APP_DATE='29.12.2026';
+const APP_VER='95',APP_DATE='30.12.2026';
 const OPENERS={set:()=>openSettings(),firms:()=>openFirms(),members:()=>openMembers(),regals:()=>openRegals(),msgs:()=>openMessages(),hist:()=>openHist(),over:()=>openOver(),reports:()=>openReports(),dayrep:()=>openDayRep(),nakdet:()=>openNakDetail(),drmail:()=>openDayRep(),rep:()=>openReport(),prof:()=>openProfile(),loc:d=>openLoc(d.lok),foto:()=>openFoto(true),rpdet:d=>{const g=(RP.Gall||[]).find(x=>x.id===d.id);if(g)rpDetail(g);else closeSheet()},cilj:d=>openCilj(d.f),nav:()=>openNav(),cilnew:()=>openCilNew()};
 let navStack=[],navBack=false;
 function goBack(){if(sheetState.locked)return;const prev=navStack.pop();if(prev&&OPENERS[prev.type]){navBack=true;try{OPENERS[prev.type](prev)}catch(e){closeSheet()}navBack=false}else closeSheet()}
@@ -3282,7 +3286,7 @@ function presH(email){const P=presOf(email);const vv=P.kad?(P.v?(P.v===APP_VER?'
 function onlineCount(){return state.clani.filter(c=>c.email!==myEmail&&presOf(c.email).on).length}
 function midEmail(mid){const c=state.clani.find(x=>x.mid===mid);return c?c.email:null}
 function midOnline(mid,ime){let e=midEmail(mid);if(!e){const k=Object.entries(state.pris||{}).find(([_,v])=>v.ime===ime);e=k&&k[0]}return e?presOf(e).on:false}
-function updPres(){document.querySelectorAll('[data-pres]').forEach(e=>e.innerHTML=presH(e.dataset.pres));const s=$('#sMemOn');if(s){const n=onlineCount();s.textContent=n?' · 🟢 '+t('onN',n):''}}
+function updPres0(){document.querySelectorAll('[data-pres]').forEach(e=>e.innerHTML=presH(e.dataset.pres));const s=$('#sMemOn');if(s){const n=onlineCount();s.textContent=n?' · 🟢 '+t('onN',n):''}}
 setInterval(()=>{if(presOn())updPres()},30e3);
 
 /* ================= sporočila ================= */
@@ -3668,8 +3672,8 @@ function renderSetPage(open){const el=$('#dPage');if(!el)return;{const SH=$('#sh
   }else if(SETSEC==='mem'){
     if(!cloud){R.innerHTML='<div class="stP"><div class="stH"><h2>'+t('workers')+'</h2></div><div class="stRow"><div><b>'+(state.post.radnici||[]).map(esc).join(', ')+'</b></div><div><button class="dkB" id="spW" style="margin:0">Uredi</button></div></div></div>';$('#spW').onclick=()=>{SETINL=true;openWorkers()};return}
     const C=state.clani.slice().sort((a,b)=>(b.email===state.vlasnik)-(a.email===state.vlasnik)||String(a.ime).localeCompare(String(b.ime)));
-    R.innerHTML='<div class="stP"><div class="stH stHf"><div><h2>'+t('memT')+'</h2><p>Kljukice se shranijo takoj. Klik na ime odpre urejanje (ime, naziv, barva, vloga, odstranitev).</p></div><button class="rkS" id="spAdd" style="background:var(--acc)">+ '+t('addMember')+'</button></div><div class="stTw"><table class="rpT stT"><thead><tr><th>Član</th><th>Naziv · vloga</th>'+FLAGS.map(([k,l])=>'<th class="c" title="'+esc(t(l))+'">'+esc(t(l+'S'))+'</th>').join('')+'<th class="c" title="Nadzor – vnosi gredo v pregled">👁 Nadzor</th><th class="c" title="Pregleduje vnose pod nadzorom">Pregleduje</th></tr></thead><tbody>'+
-      C.map(c=>{const own=c.email===state.vlasnik;return '<tr><td><button class="stNm" data-me="'+esc(c.email)+'"><i style="background:'+(c.barva||avCol(c.ime||c.email))+'">'+esc(navIni(c.ime||c.email))+'</i><span><b>'+esc(c.ime||c.email)+'</b><small>'+esc(c.email)+'</small></span></button></td><td><div class="m" style="white-space:nowrap">'+esc(nazivOf(c))+'</div>'+(own?'<span class="stRo">vlasnik</span>':c.uloga==='pregled'?'<span class="stRo v">ogled</span>':'<span class="stRo e">ureja</span>')+'</div></td>'.replace('</div></td>','</td>')+
+    R.innerHTML='<div class="stP"><div class="stH stHf"><div><h2>'+t('memT')+'</h2><p>Kljukice se shranijo takoj. Klik na ime odpre urejanje (ime, naziv, barva, vloga, odstranitev).</p></div><button class="rkS" id="spAdd" style="background:var(--acc)">+ '+t('addMember')+'</button></div><div class="stTw"><table class="rpT stT"><thead><tr><th>Član</th><th>Naziv · vloga</th>'+(presOn()?'<th>Aktivnost</th>':'')+FLAGS.map(([k,l])=>'<th class="c" title="'+esc(t(l))+'">'+esc(t(l+'S'))+'</th>').join('')+'<th class="c" title="Nadzor – vnosi gredo v pregled">👁 Nadzor</th><th class="c" title="Pregleduje vnose pod nadzorom">Pregleduje</th></tr></thead><tbody>'+
+      C.map(c=>{const own=c.email===state.vlasnik;return '<tr><td><button class="stNm" data-me="'+esc(c.email)+'"><i style="background:'+(c.barva||avCol(c.ime||c.email))+'">'+esc(navIni(c.ime||c.email))+'</i><span><b>'+esc(c.ime||c.email)+'</b><small>'+esc(c.email)+'</small></span></button></td><td><div class="m" style="white-space:nowrap">'+esc(nazivOf(c))+'</div>'+(own?'<span class="stRo">vlasnik</span>':c.uloga==='pregled'?'<span class="stRo v">ogled</span>':'<span class="stRo e">ureja</span>')+'</div></td>'.replace('</div></td>','</td>')+(presOn()?'<td class="prA"><div class="prs" data-pres="'+esc(c.email)+'">'+(c.email===myEmail?'<span class="pdot on"></span><b class="pon">online</b> <span class="mut">(ti)</span>':presH(c.email))+'</div></td>':'')+
         FLAGS.map(([k])=>'<td class="c">'+(own?'<span class="m">✓</span>':'<input type="checkbox" data-fe="'+esc(c.email)+'" data-fk="'+k+'"'+(c[k]?' checked':'')+'>')+'</td>').join('')+['E','P'].map(w=>'<td class="c">'+(own?'<span class="m">'+(w==='P'?'✓':'')+'</span>':'<input type="checkbox" data-nze="'+esc(c.email)+'" data-nzw="'+w+'" data-nzi="'+esc(c.ime||c.email)+'"'+(nzObj()[w][c.email]?' checked':'')+'>')+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div></div>';
     $('#spAdd').onclick=()=>{SETINL=true;openMember(null)};
     R.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{SETINL=true;openMember(b.dataset.me)});
@@ -6642,6 +6646,15 @@ function zhXlsx(){const {L,U}=zhVis();if(!L.length){toast('Ni vnosov za izvoz');
   L.slice().reverse().forEach(x=>{const k=hKind(x),V=ZH_V[k]||['',''];const d=+x.delta||0;const pal=k==='b'?Math.abs(d):k==='g'?Math.abs(d):(k==='p'||k==='q')?'':-Math.abs(d);
     rows.push([{v:xlD(x.kad),s:{f:'d'}},{v:xlT(x.kad),s:{f:'t'}},{v:V[1]},{v:x.lok||''},{v:x.do||''},{v:curName(x.firma||''),s:{b:1}},{v:x.k||''},{v:pal===''?'':pal},{v:KO(x)},{v:[x.o||'',k==='q'?(x.n?x.n+' ':'')+(x.opis||''):'',k==='p'?x.naslov||'':''].filter(Boolean).join(' · ')},{v:U.has(x.id)?'da':''}])});
   const bl=xlsxBlob([{n:'Zgodovina',w:[],rows}]),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='Odprema-zgodovina-'+ymd(now)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}
+
+/* ================= v95: popravek Navodila in cilji; prisotnost na računalniku ================= */
+var NVD=NVD||{t:'n',f:'due',c:'o'};
+function updPres(){updPres0();try{const b=$('#onlC');if(!b)return;const on=presOn()&&isDesk();b.hidden=!on;if(!on)return;const n=onlineCount();b.innerHTML='<span class="pdot'+(n?' on':'')+'"></span>'+(n?n+' online':'nihče online')}catch(e){}}
+function openOnline(){const C=state.clani.filter(c=>c.email!==myEmail).map(c=>({c,P:presOf(c.email)})).sort((a,b)=>(b.P.on-a.P.on)||((b.P.kad||0)-(a.P.kad||0)));
+  const row=x=>'<div class="onR"><i style="background:'+(x.c.barva||avCol(x.c.ime||x.c.email))+'">'+esc(navIni(x.c.ime||x.c.email))+'</i><div><b>'+esc(x.c.ime||x.c.email)+'</b><small>'+esc(nazivOf(x.c))+'</small></div><div class="prs" data-pres="'+esc(x.c.email)+'">'+presH(x.c.email)+'</div></div>';
+  const on=C.filter(x=>x.P.on),off=C.filter(x=>!x.P.on);
+  openSheet('<h2>🟢 Kdo je online</h2>'+(on.length?on.map(row).join(''):'<p class="mut">Trenutno ni nihče drug online.</p>')+(off.length?'<h3 class="onH">Zadnjič aktivni</h3>'+off.map(row).join(''):'')+'<p class="mut" style="font-size:12px;margin-top:10px">»Zadnjič« pomeni, kdaj je imel član aplikacijo nazadnje odprto na zaslonu.</p><button class="btn" id="onX">'+t('back')+'</button>','onl');$('#onX').onclick=()=>closeSheet()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#onlC');if(b)openOnline()});
 </script>
 </body>
 </html>
